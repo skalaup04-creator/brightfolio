@@ -2,6 +2,9 @@
  * Site content. To replace a placeholder picture, drop the new file into
  * src/assets with the same file name, or change the import below.
  */
+import { siteConfig } from "./site-config";
+import studioWebsite from "@/assets/studio-website.jpg";
+import logo from "@/assets/skalaup-logo.png";
 import heroImage from "@/assets/hero-exhibition.jpg";
 import aboutImage from "@/assets/about-studio.jpg";
 import exhibition1 from "@/assets/service-exhibition.jpg";
@@ -27,7 +30,7 @@ import processConcept from "@/assets/process-concept-3d.jpg";
 import processTechnical from "@/assets/process-technical-drawing.jpg";
 import processProduction from "@/assets/process-production-drawing.jpg";
 
-export { heroImage, aboutImage };
+export { heroImage, aboutImage, logo };
 
 export const navLinks = [
   { label: "Home", href: "#home" },
@@ -40,7 +43,10 @@ export const navLinks = [
 
 export const aboutHighlights = [
   { title: "Creative Thinking", text: "Ideas shaped around your brand, space and audience." },
-  { title: "Technical Accuracy", text: "Dimensions, materials and details resolved on paper first." },
+  {
+    title: "Technical Accuracy",
+    text: "Dimensions, materials and details resolved on paper first.",
+  },
   { title: "Client-Focused Solutions", text: "Clear communication and approvals at every stage." },
 ] as const;
 
@@ -182,6 +188,15 @@ export const processStages = [
 
 export const processAppliesTo = services.filter((s) => s.usesProcess).map((s) => s.title);
 
+export const portfolioCopy = {
+  eyebrow: "Portfolio",
+  title: "Selected Work",
+  subtitle:
+    "Explore our studio website and design concepts for exhibition stands, shopfronts, interiors and digital media.",
+  study: "Design concept",
+  inHouse: "In-house project",
+} as const;
+
 export const portfolioCategories = [
   "Exhibition",
   "Signage",
@@ -200,36 +215,186 @@ export type PortfolioItem = {
   category: PortfolioCategory;
   image: string;
   alt: string;
+  inHouse?: boolean;
+  description?: string;
 };
 
-/** Placeholder visuals. Swap `image` and `title` for real project photography. */
+/** Concept studies, plus the separately identified in-house studio website. */
 export const portfolioItems: PortfolioItem[] = [
-  { id: "p1", title: "Island Exhibition Stand", category: "Exhibition", image: exhibition2, alt: "Island exhibition stand with a suspended lighting ring" },
-  { id: "p2", title: "Facade Signage Concept", category: "Signage", image: signage1, alt: "Backlit brass facade signage on dark stone" },
-  { id: "p3", title: "Reception Wall Joinery", category: "Joinery", image: joinery1, alt: "Oak wall cabinetry with a stone reception counter" },
-  { id: "p4", title: "Window Display Concept", category: "Visual Merchandising", image: merch1, alt: "Retail window display with stepped plinths" },
-  { id: "p5", title: "Dining Table and Bench", category: "Custom Furniture", image: furniture2, alt: "Pale oak dining table with a steel base and matching bench" },
-  { id: "p6", title: "Poster Series", category: "Graphic Design", image: graphic2, alt: "Three framed geometric posters on a charcoal wall" },
-  { id: "p7", title: "Responsive Business Website", category: "Website Development", image: web2, alt: "Desktop monitor and tablet showing a responsive website layout" },
-  { id: "p8", title: "Trade Show Stand", category: "Exhibition", image: exhibition1, alt: "Trade show stand with lit display walls" },
-  { id: "p9", title: "Wayfinding Totem", category: "Signage", image: signage2, alt: "Slim charcoal wayfinding totem with brass arrow panels" },
-  { id: "p10", title: "Slatted Lounge Seating", category: "Joinery", image: joinery2, alt: "Dark oak slatted wall with built-in bench seating" },
-  { id: "p11", title: "In-Store Display Island", category: "Visual Merchandising", image: merch2, alt: "Tiered travertine retail display island" },
-  { id: "p12", title: "Lounge Chair and Side Table", category: "Custom Furniture", image: furniture1, alt: "Walnut lounge chair with a side table" },
-  { id: "p13", title: "Brand Print Collateral", category: "Graphic Design", image: graphic1, alt: "Printed brand graphics laid out on a desk" },
-  { id: "p14", title: "Landing Page Layout", category: "Website Development", image: web1, alt: "Laptop and phone showing a landing page layout" },
-  { id: "p15", title: "Convention Hall Stand Concept", category: "Exhibition", image: exhibition3, alt: "Exhibition booth with a timber reception counter in a convention hall" },
-  { id: "p16", title: "Shopfront Sign Concept", category: "Signage", image: signage3, alt: "Charcoal shopfront with halo-lit brass signage at early evening" },
-  { id: "p17", title: "Walnut Reception Concept", category: "Joinery", image: joinery3, alt: "Walnut reception desk and fitted wall joinery in natural daylight" },
-  { id: "p18", title: "Boutique Display Concept", category: "Visual Merchandising", image: merch3, alt: "Boutique shelving and product display under warm track lighting" },
-  { id: "p19", title: "Slatted Sideboard Concept", category: "Custom Furniture", image: furniture3, alt: "Oak sideboard with slatted doors and slim steel legs" },
+  {
+    id: "p1",
+    title: "Island Exhibition Stand",
+    category: "Exhibition",
+    image: exhibition2,
+    alt: "Island exhibition stand with a suspended lighting ring",
+  },
+  {
+    id: "p2",
+    title: "Facade Signage Concept",
+    category: "Signage",
+    image: signage1,
+    alt: "Backlit brass facade signage on dark stone",
+  },
+  {
+    id: "studio-site",
+    title: siteConfig.companyName + " Studio Website",
+    category: "Website Development",
+    image: studioWebsite,
+    alt: "Our homepage with an illuminated studio sign and links to services and project enquiries",
+    inHouse: true,
+    description:
+      "We brought seven services together on one responsive page. Visitors can filter the gallery, review deliverables and start a WhatsApp enquiry with their chosen service already filled in.",
+  },
+  {
+    id: "p3",
+    title: "Reception Wall Joinery",
+    category: "Joinery",
+    image: joinery1,
+    alt: "Oak wall cabinetry with a stone reception counter",
+  },
+  {
+    id: "p4",
+    title: "Window Display Concept",
+    category: "Visual Merchandising",
+    image: merch1,
+    alt: "Retail window display with stepped plinths",
+  },
+  {
+    id: "p5",
+    title: "Dining Table and Bench",
+    category: "Custom Furniture",
+    image: furniture2,
+    alt: "Pale oak dining table with a steel base and matching bench",
+  },
+  {
+    id: "p6",
+    title: "Poster Series",
+    category: "Graphic Design",
+    image: graphic2,
+    alt: "Three framed geometric posters on a charcoal wall",
+  },
+  {
+    id: "p7",
+    title: "Responsive Business Website",
+    category: "Website Development",
+    image: web2,
+    alt: "Desktop monitor and tablet showing a responsive website layout",
+  },
+  {
+    id: "p8",
+    title: "Trade Show Stand",
+    category: "Exhibition",
+    image: exhibition1,
+    alt: "Trade show stand with lit display walls",
+  },
+  {
+    id: "p9",
+    title: "Wayfinding Totem",
+    category: "Signage",
+    image: signage2,
+    alt: "Slim charcoal wayfinding totem with brass arrow panels",
+  },
+  {
+    id: "p10",
+    title: "Slatted Lounge Seating",
+    category: "Joinery",
+    image: joinery2,
+    alt: "Dark oak slatted wall with built-in bench seating",
+  },
+  {
+    id: "p11",
+    title: "In-Store Display Island",
+    category: "Visual Merchandising",
+    image: merch2,
+    alt: "Tiered travertine retail display island",
+  },
+  {
+    id: "p12",
+    title: "Lounge Chair and Side Table",
+    category: "Custom Furniture",
+    image: furniture1,
+    alt: "Walnut lounge chair with a side table",
+  },
+  {
+    id: "p13",
+    title: "Brand Print Collateral",
+    category: "Graphic Design",
+    image: graphic1,
+    alt: "Printed brand graphics laid out on a desk",
+  },
+  {
+    id: "p14",
+    title: "Landing Page Layout",
+    category: "Website Development",
+    image: web1,
+    alt: "Laptop and phone showing a landing page layout",
+  },
+  {
+    id: "p15",
+    title: "Convention Hall Stand Concept",
+    category: "Exhibition",
+    image: exhibition3,
+    alt: "Exhibition booth with a timber reception counter in a convention hall",
+  },
+  {
+    id: "p16",
+    title: "Shopfront Sign Concept",
+    category: "Signage",
+    image: signage3,
+    alt: "Charcoal shopfront with halo-lit brass signage at early evening",
+  },
+  {
+    id: "p17",
+    title: "Walnut Reception Concept",
+    category: "Joinery",
+    image: joinery3,
+    alt: "Walnut reception desk and fitted wall joinery in natural daylight",
+  },
+  {
+    id: "p18",
+    title: "Boutique Display Concept",
+    category: "Visual Merchandising",
+    image: merch3,
+    alt: "Boutique shelving and product display under warm track lighting",
+  },
+  {
+    id: "p19",
+    title: "Slatted Sideboard Concept",
+    category: "Custom Furniture",
+    image: furniture3,
+    alt: "Oak sideboard with slatted doors and slim steel legs",
+  },
 ];
 
 export const whyChooseUs = [
-  { icon: "sparkles", title: "Creative Excellence", text: "Original concepts that give every space and brand a distinct presence." },
-  { icon: "ruler", title: "Technical Precision", text: "Accurate dimensions, specifications and detailing in every drawing." },
-  { icon: "file-check", title: "Production-Ready Documentation", text: "Drawings prepared with the detail fabricators need to build." },
-  { icon: "layers", title: "Multiple Services Under One Roof", text: "Design, technical drawings, graphics and websites from one team." },
-  { icon: "handshake", title: "Client-Focused Approach", text: "Your requirements, feedback and approvals guide each stage." },
-  { icon: "badge-check", title: "Quality and Attention to Detail", text: "Careful review of every line, finish and deliverable." },
+  {
+    icon: "sparkles",
+    title: "Creative Excellence",
+    text: "Original concepts that give every space and brand a distinct presence.",
+  },
+  {
+    icon: "ruler",
+    title: "Technical Precision",
+    text: "Accurate dimensions, specifications and detailing in every drawing.",
+  },
+  {
+    icon: "file-check",
+    title: "Production-Ready Documentation",
+    text: "Drawings prepared with the detail fabricators need to build.",
+  },
+  {
+    icon: "layers",
+    title: "Multiple Services Under One Roof",
+    text: "Design, technical drawings, graphics and websites from one team.",
+  },
+  {
+    icon: "handshake",
+    title: "Client-Focused Approach",
+    text: "Your requirements, feedback and approvals guide each stage.",
+  },
+  {
+    icon: "badge-check",
+    title: "Quality and Attention to Detail",
+    text: "Careful review of every line, finish and deliverable.",
+  },
 ] as const;
