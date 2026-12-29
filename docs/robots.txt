@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://skalaup04-creator.github.io/brightfolio/sitemap.xml
+Sitemap: https://skalaup.com/sitemap.xml
