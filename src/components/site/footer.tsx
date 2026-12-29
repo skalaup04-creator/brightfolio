@@ -11,7 +11,8 @@ const socialIcons: Record<string, LucideIcon> = {
   YouTube: Youtube,
 };
 
-const linkClass = "inline-flex min-h-9 items-center text-sm text-ink-muted transition-colors hover:text-gold";
+const linkClass =
+  "inline-flex min-h-9 items-center text-sm text-ink-muted transition-colors hover:text-gold";
 
 export function SiteFooter() {
   return (
@@ -40,7 +41,7 @@ export function SiteFooter() {
           <ul className="mt-4">
             {services.map((service) => (
               <li key={service.id}>
-                <a href="#services" className={linkClass}>
+                <a href={`#${service.id}`} className={linkClass}>
                   {service.title}
                 </a>
               </li>
@@ -80,7 +81,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
           <ul className="flex gap-2">
-            {siteConfig.social.map((entry) => {
+            {siteConfig.social.map((entry: { name: string; url: string }) => {
               const Icon = socialIcons[entry.name];
               if (!Icon) return null;
               const box =
