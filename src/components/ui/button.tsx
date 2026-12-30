@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full text-sm font-bold cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -16,9 +16,8 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gold text-accent-foreground hover:bg-gold/85 focus-visible:ring-2",
+        gold: "bg-gold text-ink hover:bg-gold-light focus-visible:ring-2",
         ink: "bg-ink text-ink-foreground hover:bg-ink/85 focus-visible:ring-2",
-        whatsapp: "bg-whatsapp-deep text-ink-foreground hover:bg-whatsapp-deep/85 focus-visible:ring-2",
         outlineLight:
           "border border-ink-foreground/40 text-ink-foreground hover:border-gold hover:text-gold focus-visible:ring-2",
         outlineDark:
@@ -29,8 +28,8 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
-        cta: "h-12 px-6 text-[0.8rem] font-semibold uppercase tracking-[0.14em] [&_svg]:size-[1.1rem]",
-        xl: "h-14 px-8 text-sm font-semibold uppercase tracking-[0.14em] [&_svg]:size-5",
+        cta: "h-11 px-5 text-sm font-bold [&_svg]:size-[1.1rem]",
+        xl: "h-[3.375rem] px-7 text-[0.9375rem] font-bold [&_svg]:size-5",
       },
     },
     defaultVariants: {
@@ -55,4 +54,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
-export { Button, buttonVariants };
+export { Button };

@@ -21,13 +21,12 @@ const serviceKeywords = [
   "concept 3D drawing",
   "technical drawing for client approval",
   "production drawing for fabrication",
-  "Skalaup",
+  siteConfig.companyName,
 ];
 
 export const homeSeo = {
   title: `${siteConfig.companyName} | Exhibition Design, Signage & Web Development`,
-  description:
-    "Skalaup delivers website development, graphic design, exhibition design, signage, joinery, visual merchandising, custom furniture & technical 3D drawings.",
+  description: `${siteConfig.companyName} delivers website development, graphic design, exhibition design, signage, joinery, visual merchandising, custom furniture & technical 3D drawings.`,
   keywords: serviceKeywords.join(", "),
   canonicalUrl: `${siteConfig.siteUrl}/`,
   ogImageUrl: `${siteConfig.siteUrl}/og-image.jpg`,

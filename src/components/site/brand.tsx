@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function Logo({ className }: { className?: string }) {
   return (
     <img
-      {...responsiveImage(logo, "(max-width: 850px) min(56vw, 312px), min(33vw, 580px)")}
+      {...responsiveImage(logo, "(max-width: 640px) 138px, 174px")}
       width={1024}
       height={367}
       className={cn("studio-logo", className)}

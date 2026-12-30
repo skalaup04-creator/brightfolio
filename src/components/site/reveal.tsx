@@ -65,7 +65,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <Reveal className={cn("max-w-3xl", className)}>
+    <Reveal className={cn("section-heading", subtitle && "with-subtitle", className)}>
       <p
         className={cn(
           "label-tech flex items-center gap-3",
@@ -75,11 +75,11 @@ export function SectionHeading({
         <span className="h-px w-10 bg-current" aria-hidden="true" />
         {eyebrow}
       </p>
-      <h2 className="mt-5 font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h2>
+      <h2 className="section-title">{title}</h2>
       {subtitle ? (
         <p
           className={cn(
-            "mt-5 text-base leading-relaxed sm:text-lg",
+            "section-description",
             tone === "dark" ? "text-ink-muted" : "text-muted-foreground",
           )}
         >

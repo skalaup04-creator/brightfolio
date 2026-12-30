@@ -57,7 +57,17 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className={cn("studio-header", scrolled && "studio-header-scrolled")}>
+    <header
+      onBlur={(event) => {
+        if (
+          open &&
+          event.relatedTarget instanceof Node &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setOpen(false);
+      }}
+      className={cn("studio-header", (scrolled || open) && "studio-header-scrolled")}
+    >
       <div className="container-site studio-nav">
         <a
           href="#home"
@@ -78,7 +88,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild variant="gold" className="studio-nav-cta hidden sm:inline-flex">
+          <Button asChild variant="outlineLight" className="studio-nav-cta">
             <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               Let’s talk <ArrowUpRight />
             </a>

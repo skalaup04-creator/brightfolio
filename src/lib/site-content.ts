@@ -30,7 +30,34 @@ import processConcept from "@/assets/process-concept-3d.jpg";
 import processTechnical from "@/assets/process-technical-drawing.jpg";
 import processProduction from "@/assets/process-production-drawing.jpg";
 
-export { heroImage, aboutImage, logo };
+export { aboutImage, logo };
+
+export const heroCopy = {
+  eyebrow: "Creative & technical studio",
+  heading: "Spaces, signage",
+  secondLine: "& digital",
+  accent: "experiences.",
+  description:
+    "We design exhibition stands, signage and websites, and prepare the technical drawings that bring spaces to life.",
+  enquiry: "Discuss your project",
+  services: "Explore services",
+  discover: "Discover the studio",
+} as const;
+
+export const designStudies = [
+  {
+    title: "Exhibition environments",
+    image: heroImage,
+    alt: "Exhibition interior with stone plinths, a timber ceiling and brass lighting",
+  },
+  { title: "Illuminated signage", image: signage1, alt: "Backlit brass facade signage" },
+  {
+    title: "Joinery design",
+    image: joinery1,
+    alt: "Fitted oak panels and a stone reception counter",
+  },
+  { title: "Digital experiences", image: web1, alt: "Responsive website on a laptop and phone" },
+] as const;
 
 export const navLinks = [
   { label: "Home", href: "#home" },
@@ -236,16 +263,6 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Backlit brass facade signage on dark stone",
   },
   {
-    id: "studio-site",
-    title: siteConfig.companyName + " Studio Website",
-    category: "Website Development",
-    image: studioWebsite,
-    alt: "Our homepage with an illuminated studio sign and links to services and project enquiries",
-    inHouse: true,
-    description:
-      "We brought seven services together on one responsive page. Visitors can filter the gallery, review deliverables and start a WhatsApp enquiry with their chosen service already filled in.",
-  },
-  {
     id: "p3",
     title: "Reception Wall Joinery",
     category: "Joinery",
@@ -321,6 +338,16 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Graphic Design",
     image: graphic1,
     alt: "Printed brand graphics laid out on a desk",
+  },
+  {
+    id: "studio-site",
+    title: siteConfig.companyName + " Studio Website",
+    category: "Website Development",
+    image: studioWebsite,
+    alt: "Earlier version of our studio website with links to services and project enquiries",
+    inHouse: true,
+    description:
+      "We brought seven services together on one responsive page. Visitors can filter the gallery, review deliverables and start a WhatsApp enquiry with their chosen service already filled in.",
   },
   {
     id: "p14",

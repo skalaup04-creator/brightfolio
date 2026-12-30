@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Facebook, Instagram, Linkedin, Youtube, type LucideIcon } from "lucide-react";
 
 import { navLinks, services } from "@/lib/site-content";
@@ -62,7 +63,7 @@ export function SiteFooter() {
                 >
                   <WhatsAppIcon className="size-4 shrink-0" />
                   {entry.display}
-                  <span className="text-ink-muted/70">({entry.region})</span>
+                  <span className="text-ink-muted">({entry.region})</span>
                 </a>
               </li>
             ))}
@@ -119,13 +120,31 @@ export function SiteFooter() {
 }
 
 export function FloatingWhatsApp() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const home = document.getElementById("home");
+    const contact = document.getElementById("contact");
+    if (!home || !contact || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(() => {
+      setVisible(
+        home.getBoundingClientRect().bottom <= 0 &&
+          contact.getBoundingClientRect().top >= window.innerHeight,
+      );
+    });
+    observer.observe(home);
+    observer.observe(contact);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!visible) return null;
   return (
     <a
       href={buildWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-4 right-4 z-30 flex size-14 items-center justify-center rounded-full bg-whatsapp text-ink-foreground shadow-[0_10px_30px_-8px_var(--ink)] transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp-deep sm:bottom-6 sm:right-6"
+      className="floating-chat fixed bottom-4 right-4 z-30 flex size-12 items-center justify-center rounded-full border border-gold bg-ink text-gold-light shadow-lg transition-colors hover:bg-gold-light hover:text-ink sm:bottom-6 sm:right-6 sm:size-14"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <WhatsAppIcon className="size-7" />

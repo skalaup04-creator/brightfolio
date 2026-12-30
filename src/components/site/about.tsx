@@ -8,12 +8,12 @@ const icons = [Lightbulb, Ruler, Users];
 
 export function About() {
   return (
-    <section id="about" className="py-20 sm:py-28 lg:py-36">
-      <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-6">
+    <section id="about" className="studio-section">
+      <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-[7vw]">
+        <div>
           <SectionHeading eyebrow="About Us" title="Creativity Meets Technical Precision" />
           <Reveal delay={100}>
-            <p className="mt-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
               We provide integrated creative, technical and digital solutions across exhibition
               design, signage, joinery, visual merchandising, custom furniture, graphic design and
               website development.
@@ -24,16 +24,16 @@ export function About() {
             </p>
           </Reveal>
 
-          <ul className="mt-10 border-t border-border">
+          <ul className="mt-8 border-t border-border">
             {aboutHighlights.map((item, index) => {
               const Icon = icons[index] ?? Lightbulb;
               return (
                 <li key={item.title}>
                   <Reveal
                     delay={index * 80}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 border-b border-border py-5"
+                    className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 border-b border-border py-4"
                   >
-                    <span className="flex size-11 items-center justify-center border border-gold-deep/40 text-gold-deep">
+                    <span className="flex size-11 items-center justify-center rounded-full bg-surface text-gold-deep">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -49,16 +49,16 @@ export function About() {
           </ul>
         </div>
 
-        <Reveal className="lg:col-span-6 lg:pl-6" delay={120}>
+        <Reveal className="lg:order-first" delay={120}>
           <div className="relative mr-4 sm:mr-6">
             <div
               aria-hidden="true"
-              className="absolute -bottom-4 -right-4 left-10 top-10 border border-gold sm:-bottom-6 sm:-right-6"
+              className="absolute -bottom-4 -right-4 left-10 top-10 rounded-lg border border-gold sm:-bottom-6 sm:-right-6"
             />
             <ProjectMedia
               src={aboutImage}
               alt="Designer's desk with technical drawings, a scale ruler, a compass and material samples"
-              className="relative aspect-[4/5] w-full"
+              className="relative aspect-[5/4] w-full rounded-lg lg:aspect-[4/5]"
             />
           </div>
         </Reveal>

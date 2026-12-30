@@ -7,18 +7,18 @@ import { Reveal } from "./reveal";
 
 export function Contact() {
   return (
-    <section id="contact" className="bg-ink py-24 text-ink-foreground sm:py-32 lg:py-40">
+    <section id="contact" className="studio-section bg-ink text-ink-foreground">
       <Reveal className="container-site text-center">
         <p className="label-tech text-gold">Contact</p>
-        <h2 className="mx-auto mt-6 max-w-4xl font-display text-5xl leading-[1.02] sm:text-6xl lg:text-8xl">
-          Have a Project in Mind?
+        <h2 className="mx-auto mt-6 text-[clamp(2.75rem,5.7vw,6rem)] leading-[1.06]">
+          Have a Project <em className="accent-type">in Mind?</em>
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
           Let's discuss your requirements and turn your ideas into reality.
         </p>
 
-        <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row sm:justify-center">
-          <Button asChild variant="whatsapp" size="xl" className="w-full sm:w-auto sm:flex-1">
+        <div className="mx-auto mt-10 flex max-w-lg flex-col gap-3 sm:flex-row sm:justify-center">
+          <Button asChild variant="gold" size="xl" className="w-full sm:w-auto sm:flex-1">
             <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon />
               Chat on WhatsApp

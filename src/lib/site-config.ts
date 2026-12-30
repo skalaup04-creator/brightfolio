@@ -3,7 +3,7 @@
  * email and social links everywhere on the site.
  */
 export const siteConfig = {
-  companyName: "Skalaup",
+  companyName: "SkalaUp",
   siteUrl: "https://skalaup.com",
   tagline: "Design, technical drawings and digital solutions",
   intro:

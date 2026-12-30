@@ -1,4 +1,4 @@
-# Skalaup
+# SkalaUp
 
 > Integrated creative, technical and digital solutions — from concept visualization to production-ready drawings.
 
@@ -6,7 +6,7 @@ Website: https://skalaup.com/
 Sitemap: https://skalaup.com/sitemap.xml
 
 ## About
-Skalaup delivers exhibition design, signage, joinery, visual merchandising, custom furniture, graphic design, and website development. Serving clients across the United Arab Emirates (UAE) and India.
+SkalaUp delivers exhibition design, signage, joinery, visual merchandising, custom furniture, graphic design, and website development. Serving clients across the United Arab Emirates (UAE) and India.
 
 ## Services
 1. **Exhibition Design** — Creative exhibition space design solutions that transform concepts into engaging and functional environments.

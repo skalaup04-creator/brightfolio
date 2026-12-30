@@ -10,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
+import manrope from "../assets/fonts/manrope-latin-wght-normal.woff2?url";
+import newsreader from "../assets/fonts/newsreader-latin-400-italic.woff2?url";
 import appCss from "../styles.css?url";
 import { homeSeo } from "../lib/seo";
 import { siteConfig } from "../lib/site-config";
@@ -86,7 +88,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: siteConfig.companyName },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "keywords", content: homeSeo.keywords },
-      { name: "theme-color", content: "#221f1c" },
+      { name: "theme-color", content: "#12110f" },
+      { name: "referrer", content: "strict-origin-when-cross-origin" },
+      {
+        httpEquiv: "Content-Security-Policy",
+        content:
+          "base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; upgrade-insecure-requests",
+      },
+      { name: "google-site-verification", content: "lL47M8kMgI-g88faqqNRbr4W4m5eKx8wvUtmQYY0giQ" },
+      { name: "msvalidate.01", content: "D1A4AC4A48D6CF20F001F2CF9B547ECB" },
       { property: "og:site_name", content: siteConfig.companyName },
       { property: "og:locale", content: "en_US" },
       { property: "og:title", content: siteConfig.companyName },
@@ -103,12 +113,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap",
-      },
+      ...[manrope, newsreader].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
     ],
   }),
   shellComponent: RootShell,
