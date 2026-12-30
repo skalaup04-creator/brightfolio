@@ -21,6 +21,8 @@ import graphic1 from "@/assets/service-graphic-design.jpg";
 import graphic2 from "@/assets/portfolio-graphic-design-2.jpg";
 import web1 from "@/assets/service-website-development.jpg";
 import web2 from "@/assets/portfolio-website-development-2.jpg";
+import apartmentPlan from "@/assets/apartment-plan-2d.webp";
+import apartmentView from "@/assets/apartment-plan-3d.webp";
 import exhibition3 from "@/assets/portfolio-exhibition-3.jpg";
 import signage3 from "@/assets/portfolio-signage-3.jpg";
 import joinery3 from "@/assets/portfolio-joinery-3.jpg";
@@ -84,6 +86,11 @@ export type Service = {
   deliverables: string[];
   image: string;
   imageAlt: string;
+  comparison?: {
+    plan: string;
+    planAlt: string;
+    instruction: string;
+  };
   /** True when the three-stage drawing process applies to this service. */
   usesProcess: boolean;
 };
@@ -124,8 +131,28 @@ export const services: Service[] = [
   },
   teklaService,
   {
-    id: "signage",
+    id: "civil-architectural-2d-to-3d",
     number: "03",
+    title: "Civil & Architectural 2D to 3D",
+    description:
+      "We convert 2D CAD plans into realistic 3D layouts, perspective views, and construction-ready detailing for residential and commercial spaces.",
+    deliverables: [
+      "3D layouts based on your 2D CAD plans",
+      "Furnished isometric and perspective views",
+      "Dimensioned plans, sections and construction details",
+    ],
+    image: apartmentView,
+    imageAlt: "Furnished 3D view of a one-bedroom apartment with a balcony and open living area",
+    comparison: {
+      plan: apartmentPlan,
+      planAlt: "Dimensioned 2D floor plan of a 62.5 m² one-bedroom apartment",
+      instruction: "Drag left or right to compare the 2D plan and 3D view.",
+    },
+    usesProcess: false,
+  },
+  {
+    id: "signage",
+    number: "04",
     title: "Signage Design",
     description:
       "We design shopfront signs, illuminated letters and wayfinding systems, with details for fabrication and installation.",
@@ -141,7 +168,7 @@ export const services: Service[] = [
   {
     id: "joinery",
     formerId: "custom-furniture",
-    number: "04",
+    number: "05",
     title: "Joinery & Custom Furniture",
     description:
       "We prepare joinery and interior fit-out drawings for reception counters, built-in cabinetry and bespoke furniture.",
@@ -156,7 +183,7 @@ export const services: Service[] = [
   },
   {
     id: "graphic-design",
-    number: "05",
+    number: "06",
     title: "Graphic Design",
     description:
       "We design logos, brand identities and print artwork, then adapt them for digital campaigns and social media.",
@@ -171,7 +198,7 @@ export const services: Service[] = [
   },
   {
     id: "website-development",
-    number: "06",
+    number: "07",
     title: "Website Development",
     description:
       "We build responsive business websites and landing pages with clear navigation, mobile-friendly UI/UX design and on-page SEO.",
@@ -284,6 +311,7 @@ export type PortfolioItem = {
   category: PortfolioCategory;
   image: string;
   alt: string;
+  alignTop?: boolean;
   inHouse?: boolean;
   description?: string;
 };
@@ -330,14 +358,15 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Poster Series",
     category: "Graphic Design",
     image: graphic2,
-    alt: "Three framed geometric posters on a charcoal wall",
+    alignTop: true,
+    alt: "Black and gold SkalaUp posters promoting design services and a shopfront signage upgrade",
   },
   {
     id: "p7",
     title: "Responsive Business Website",
     category: "Website Development",
     image: web2,
-    alt: "Desktop monitor and tablet showing a responsive website layout",
+    alt: "Dubai skyline on a SkalaUp business website displayed on a laptop beside a branded phone",
   },
   {
     id: "p8",

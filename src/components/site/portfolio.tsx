@@ -94,7 +94,11 @@ export function Portfolio() {
                 aria-label={`Open image: ${item.title}, ${item.category}, ${item.inHouse ? portfolioCopy.inHouse : portfolioCopy.study}`}
                 className="project-tile"
               >
-                <ProjectMedia src={item.image} alt={item.alt} />
+                <ProjectMedia
+                  src={item.image}
+                  alt={item.alt}
+                  className={item.alignTop ? "[&_img]:object-top" : ""}
+                />
                 <span className="project-caption">
                   <span>
                     <span className="project-category">

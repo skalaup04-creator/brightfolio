@@ -16,6 +16,7 @@ describe("Homepage", () => {
     expect(workflow).toHaveAttribute("id", "process");
     const steps = within(workflow).getAllByRole("listitem");
     expect(steps).toHaveLength(3);
+    steps.forEach((step, index) => expect(step).toHaveTextContent(`Stage 0${index + 1}`));
     expect(steps.map((step) => within(step).getByRole("heading").textContent)).toEqual([
       "Concept 3D Drawing",
       "Technical Drawing for Client Approval",
@@ -90,6 +91,24 @@ describe("Homepage", () => {
     }
   });
 
+  it("compares the 2D plan and 3D model on the architectural service card", () => {
+    render(<Services />);
+    const card = within(document.getElementById("civil-architectural-2d-to-3d")!);
+    expect(card.getByRole("heading")).toHaveTextContent("Civil & Architectural 2D to 3D");
+    const slider = card.getByRole("slider", { name: "Compare 2D floor plan and 3D view" });
+    const plan = card.getByRole("img", { name: /Dimensioned 2D/ });
+    expect(slider).toHaveValue("50");
+    expect(slider).toHaveAccessibleDescription(/Drag left or right/);
+    for (const value of [0, 80, 100]) {
+      fireEvent.change(slider, { target: { value: String(value) } });
+      expect(plan.parentElement).toHaveStyle({ clipPath: `inset(0 ${100 - value}% 0 0)` });
+      expect(slider).toHaveAttribute(
+        "aria-valuetext",
+        `${value}% 2D plan, ${100 - value}% 3D view`,
+      );
+    }
+  });
+
   it("links the second study and studio introduction to the Tekla service", () => {
     render(
       <>
@@ -112,9 +131,9 @@ describe("Homepage", () => {
     expect(teklaService.deliverables.join(" ")).toContain("fabrication drawings");
   });
 
-  it("keeps legacy service anchors inside the six consolidated cards", () => {
+  it("keeps legacy service anchors when adding the seventh service", () => {
     render(<Services />);
-    expect(screen.getAllByRole("article")).toHaveLength(6);
+    expect(screen.getAllByRole("article")).toHaveLength(7);
     expect(document.getElementById("visual-merchandising")?.closest("li")).toHaveAttribute(
       "id",
       "exhibition",
