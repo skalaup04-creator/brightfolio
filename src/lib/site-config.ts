@@ -5,6 +5,15 @@
 export const siteConfig = {
   companyName: "SkalaUp",
   siteUrl: "https://skalaup.com",
+  emirates: [
+    "Abu Dhabi",
+    "Ajman",
+    "Dubai",
+    "Fujairah",
+    "Ras Al Khaimah",
+    "Sharjah",
+    "Umm Al Quwain",
+  ],
   tagline: "Design, technical drawings and digital solutions",
   intro:
     "We design spaces, signs and websites, and prepare Tekla Structures models and fabrication drawings for steelwork.",

@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local audit output
+.indexnow-sent.json
+seo-report.md
