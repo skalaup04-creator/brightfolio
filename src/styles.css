@@ -742,6 +742,127 @@
   }
 }
 
+.hero-intro h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, min(5.8vw, 9.6svh), 6.4rem);
+  line-height: 1.07;
+  font-weight: 400;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+.hero-intro .hero-description {
+  max-width: 28em;
+  margin-top: clamp(1rem, 3svh, 2rem);
+}
+.hero-intro .hero-actions a {
+  text-transform: uppercase;
+  border-radius: 0.8rem;
+  gap: 0.8rem;
+  font-size: clamp(0.84rem, 1.14vw, 1.1rem);
+  height: clamp(3.25rem, 7.6svh, 4.2rem);
+}
+.hero-intro .hero-actions a:first-child svg {
+  width: 1.45em;
+  height: 1.45em;
+}
+.hero-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.8vw, 1.8rem);
+}
+.hero-shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 1.15em 1.25em;
+  background: linear-gradient(110deg, #19191aca, #111114ce);
+  border: 1px solid #ffffff50;
+  border-radius: 1rem;
+  box-shadow: inset 0 -1px 0 #d8af6366;
+  font-size: clamp(0.94rem, 1.36vw, 1.32rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  backdrop-filter: blur(9px);
+}
+.hero-shortcuts a:hover,
+.hero-shortcuts a:focus-visible {
+  border-color: var(--gold-light);
+  background-color: var(--ink);
+}
+.hero-shortcuts b,
+.hero-shortcuts svg:first-child {
+  color: var(--gold-light);
+}
+.hero-shortcuts svg {
+  flex: none;
+  width: 2.35em;
+  height: 2.35em;
+}
+.hero-shortcuts span {
+  padding-left: 1em;
+  border-left: 1px solid #ffffff40;
+  text-wrap: balance;
+}
+.hero-shortcuts svg:last-child {
+  margin-left: auto;
+  padding: 0.4em;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+}
+.hero-shortcuts + .hero-footer {
+  border-top: 0;
+  min-height: 5rem;
+}
+@media (width < 68rem) {
+  .hero-shortcuts a {
+    gap: 0.65em;
+    padding: 1em 0.8em;
+  }
+  .hero-shortcuts span {
+    padding-left: 0.65em;
+  }
+  .hero-shortcuts svg {
+    width: 2em;
+    height: 2em;
+  }
+}
+@media (width < 54rem) {
+  .hero-shortcuts {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .hero-shortcuts a {
+    padding: 0.8em 1em;
+    font-size: 0.92rem;
+  }
+  .hero-intro h1 {
+    font-size: min(7.9vw, 3.8rem);
+  }
+  .hero-intro {
+    padding-block: 1.7rem;
+  }
+}
+@media (width < 35rem) {
+  .hero-intro h1 {
+    font-size: 10.8vw;
+  }
+  .hero-intro .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-intro .hero-actions a {
+    height: 3rem;
+    justify-content: center;
+  }
+  .hero-shortcuts a {
+    font-size: clamp(0.8rem, 3.6vw, 1rem);
+    gap: 0.5em;
+    padding-inline: 0.8em;
+  }
+}
+
 /* Studio sections */
 .studio-section {
   padding-block: var(--section-space);

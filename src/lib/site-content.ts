@@ -35,14 +35,18 @@ import processProduction from "@/assets/process-production-drawing.jpg";
 export { aboutImage, logo };
 
 export const heroCopy = {
-  eyebrow: "Creative & technical studio",
-  heading: "Spaces, signage",
-  secondLine: "& digital",
-  accent: "experiences.",
+  heading: "From Concept to Creation.",
+  accent: "We",
+  secondLine: "Bring Ideas to\u00a0Life.",
   description:
-    "We design exhibition stands, signage and websites, and prepare the technical drawings that bring spaces to life.",
+    "From exhibition stands and custom joinery to structural steel, signage, branding, and websites, we deliver precision 3D visuals and fabrication-ready technical drawings—built to take your project seamlessly from concept to reality.",
   enquiry: "Discuss your project",
-  services: "Explore services",
+  services: "Explore our services",
+  shortcuts: [
+    { icon: "technical", label: "Engineering & Technical Design", href: "#services" },
+    { icon: "branding", label: "Graphic Design & Branding", href: "#graphic-design" },
+    { icon: "web", label: "Website Design & Development", href: "#website-development" },
+  ],
   discover: "Discover the studio",
 } as const;
 

@@ -37,13 +37,16 @@ describe("Homepage", () => {
       "href",
       buildWhatsAppUrl(),
     );
-    expect(screen.getByRole("link", { name: "Explore services" })).toHaveAttribute(
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "From Concept to Creation. We Bring Ideas to Life.",
+    );
+    expect(screen.getByRole("link", { name: "Explore our services" })).toHaveAttribute(
       "href",
       "#services",
     );
   });
 
-  it("advances with scrolling and time, and respects pause and manual navigation", () => {
+  it("keeps the hero still on scroll and over time until a visitor changes the slide", () => {
     vi.useFakeTimers();
     const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(800);
     try {
@@ -51,21 +54,17 @@ describe("Homepage", () => {
       const image = screen.getByRole("img");
       vi.stubGlobal("scrollY", 140);
       fireEvent.scroll(window);
-      expect(image).toHaveAttribute("alt", designStudies[1].alt);
-      act(() => vi.advanceTimersByTime(6000));
-      expect(image).toHaveAttribute("alt", designStudies[2].alt);
-      fireEvent.click(screen.getByRole("button", { name: "Pause slideshow" }));
-      vi.stubGlobal("scrollY", 300);
-      fireEvent.scroll(window);
-      act(() => vi.advanceTimersByTime(6500));
-      expect(image).toHaveAttribute("alt", designStudies[2].alt);
+      act(() => vi.advanceTimersByTime(13000));
+      expect(image).toHaveAttribute("alt", designStudies[0].alt);
       fireEvent.click(screen.getByRole("button", { name: "Next design study" }));
-      expect(image).toHaveAttribute("alt", designStudies[3].alt);
-      fireEvent.click(screen.getByRole("button", { name: "Play slideshow" }));
-      vi.stubGlobal("scrollY", 900);
-      fireEvent.scroll(window);
-      act(() => vi.advanceTimersByTime(6500));
-      expect(image).toHaveAttribute("alt", designStudies[3].alt);
+      act(() => vi.advanceTimersByTime(13000));
+      expect(image).toHaveAttribute("alt", designStudies[1].alt);
+      const nav = screen.getByRole("navigation", { name: "Explore service categories" });
+      expect(
+        within(nav)
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href")),
+      ).toEqual(["#services", "#graphic-design", "#website-development"]);
     } finally {
       height.mockRestore();
       vi.unstubAllGlobals();
