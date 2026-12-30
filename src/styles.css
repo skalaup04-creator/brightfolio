@@ -1298,6 +1298,9 @@
   border-radius: 0.65rem;
   aspect-ratio: 1.65;
 }
+.workflow-steps li:first-child img {
+  object-position: left center;
+}
 .workflow-body {
   padding: 1.2rem 0.6rem 0.6rem;
 }

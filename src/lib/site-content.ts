@@ -27,7 +27,7 @@ import signage3 from "@/assets/portfolio-signage-3.jpg";
 import joinery3 from "@/assets/portfolio-joinery-3.jpg";
 import merch3 from "@/assets/portfolio-visual-merchandising-3.jpg";
 import furniture3 from "@/assets/portfolio-furniture-3.jpg";
-import processConcept from "@/assets/process-concept-3d.jpg";
+import processConcept from "@/assets/process-concept-3d.webp";
 import processTechnical from "@/assets/process-technical-drawing.jpg";
 import processProduction from "@/assets/process-production-drawing.jpg";
 
@@ -236,7 +236,7 @@ export const processStages = [
     description:
       "We turn your ideas into a 3D model so you can see the layout, compare finishes and check how people will move through the space.",
     image: processConcept,
-    imageAlt: "Designer seated at a desk beside a 3D exhibition stand model and material samples",
+    imageAlt: "Designer looking at a 3D exhibition stand model on a desktop monitor",
   },
   {
     id: "approval",
