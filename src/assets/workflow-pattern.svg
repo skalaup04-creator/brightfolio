@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="98" viewBox="0 0 100 100" fill="none" stroke="#e8bd76" stroke-width="1.35" stroke-linejoin="round">
+  <defs>
+    <path id="quarter" d="M0 -23 6.74 -16.26 16.26 -16.26 16.26 -6.74 23 0 M6.74 -16.26 14.64 -35.36 0 -50 M14.64 -35.36 35.36 -35.36 35.36 -14.64 16.26 -6.74 M35.36 -14.64 50 0 M35.36 -35.36 50 -50"/>
+  </defs>
+  <g transform="translate(50 50)">
+    <use href="#quarter"/>
+    <use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/>
+    <use href="#quarter" transform="rotate(270)"/>
+  </g>
+</svg>

@@ -5,6 +5,7 @@ import { Contact } from "@/components/site/contact";
 import { FloatingWhatsApp, SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
+import { PointerHalo } from "@/components/site/pointer-halo";
 import { Portfolio } from "@/components/site/portfolio";
 import { Process } from "@/components/site/process";
 import { Services } from "@/components/site/services";
@@ -57,6 +58,7 @@ function Index() {
       </main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <PointerHalo />
     </>
   );
 }

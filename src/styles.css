@@ -779,9 +779,6 @@
     justify-self: end;
     margin-bottom: 0.2rem;
   }
-  #process .section-description {
-    max-width: 26rem;
-  }
 }
 #contact .accent-type {
   display: inline;
@@ -1214,5 +1211,186 @@
   }
   .project-list[data-featured="true"] li:nth-child(-n + 2) .project-media {
     aspect-ratio: 1.53;
+  }
+}
+
+/* Three stages from design to production. */
+.workflow {
+  --workflow-gold: #efb775;
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.7rem, 3.2vw, 4rem);
+  background:
+    radial-gradient(ellipse 26rem 24rem at 99% 18%, #a7762029, transparent),
+    radial-gradient(ellipse 26rem 19rem at 0 100%, #a7762024, transparent),
+    var(--ink);
+}
+.workflow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/workflow-pattern.svg") right top repeat;
+  opacity: 0.16;
+  mask-image:
+    radial-gradient(ellipse 28rem 22rem at 99% 14%, black, transparent),
+    radial-gradient(ellipse 24rem 18rem at 0 100%, black, transparent);
+}
+.workflow .container-site {
+  padding-inline: clamp(1.25rem, 4.25vw, 4.5rem);
+}
+.workflow-label {
+  color: var(--workflow-gold);
+  text-transform: uppercase;
+  font-weight: 750;
+  font-size: clamp(0.78rem, 0.98vw, 0.95rem);
+  line-height: 1.25;
+  letter-spacing: 0.025em;
+}
+.workflow-heading .workflow-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.workflow-heading .workflow-label::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: currentColor;
+}
+.workflow-heading h2 {
+  margin-block: 0.8rem 0.55rem;
+  font-size: clamp(1.9rem, 2.36vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+.workflow-heading h2 span {
+  color: var(--workflow-gold);
+}
+.workflow-heading > p:last-child {
+  color: #dfdcd6;
+  line-height: 1.55;
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+}
+.workflow-steps {
+  display: grid;
+  gap: clamp(1.1rem, 1.55vw, 1.75rem);
+  margin-top: clamp(1.85rem, 2.55vw, 3rem);
+}
+.workflow-card {
+  height: 100%;
+  padding: clamp(0.55rem, 0.74vw, 0.8rem);
+  border-radius: 1.1rem;
+  border: 1px solid #a38b5d;
+  background:
+    radial-gradient(ellipse 80% 100% at 0 100%, #b8853726, transparent),
+    var(--ink-raised);
+  box-shadow: 0 10px 22px #0006, inset 0 0 0 1px #ffe2a82b;
+}
+.workflow-steps li:nth-child(2) .workflow-card {
+  background: linear-gradient(130deg, #26221a, #342c21);
+}
+.workflow-steps li:last-child .workflow-card {
+  background: linear-gradient(130deg, #24211c, var(--ink-raised));
+}
+.workflow-card .project-media {
+  border-radius: 0.65rem;
+  aspect-ratio: 1.65;
+}
+.workflow-body {
+  padding: 1.2rem 0.6rem 0.6rem;
+}
+.workflow-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  justify-content: space-between;
+}
+.workflow-stage h3 {
+  margin-top: 0.36rem;
+  font-size: clamp(1.06rem, 1.25vw, 1.32rem);
+  line-height: 1.26;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.workflow-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--workflow-gold);
+  border-radius: 0.55rem;
+  border: 1px solid #e7c18566;
+  background: #efbe7112;
+}
+.workflow-body > p {
+  color: #dedad1;
+  font-size: clamp(0.895rem, 0.97vw, 1rem);
+  margin-top: 0.65rem;
+  line-height: 1.5;
+}
+@media (40rem <= width < 62rem) {
+  .workflow-card {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    gap: 0.8rem;
+    align-items: center;
+  }
+  .workflow-card .project-media {
+    aspect-ratio: auto;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .workflow-card img {
+    position: absolute;
+    inset: 0;
+  }
+  .workflow-body {
+    padding-block: 0.85rem;
+  }
+}
+@media (width >= 62rem) {
+  .workflow-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A mouse-only accent above the page and dialog portals. */
+.pointer-halo {
+  display: none;
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-halo[data-visible] {
+    display: block;
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 1000;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    transition: transform 95ms ease-out;
+  }
+  .pointer-halo::before,
+  .pointer-halo span {
+    position: absolute;
+    inset: -17px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 1px 1px #39250455, 0 0 15px #efb95766, inset 0 0 8px #f3c96c38;
+  }
+  .pointer-halo::before {
+    content: "";
+    transition: transform 0.2s ease-out, background 0.2s;
+  }
+  .pointer-halo[data-interactive]::before {
+    transform: scale(1.46);
+    background: #ffce691a;
+    border-color: var(--gold-light);
+  }
+  .pointer-halo span {
+    opacity: 0;
   }
 }

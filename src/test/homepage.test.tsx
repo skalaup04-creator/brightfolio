@@ -4,11 +4,26 @@ import { describe, expect, it, vi } from "vitest";
 import { About } from "@/components/site/about";
 import { Hero } from "@/components/site/hero";
 import { Portfolio } from "@/components/site/portfolio";
+import { Process } from "@/components/site/process";
 import { Services } from "@/components/site/services";
 import { buildServiceWhatsAppUrl, buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { designStudies, portfolioItems, services, teklaService } from "@/lib/site-content";
 
 describe("Homepage", () => {
+  it("presents the workflow as three illustrated steps at the existing process anchor", () => {
+    render(<Process />);
+    const workflow = screen.getByRole("region", { name: "How We Bring Spaces to Life" });
+    expect(workflow).toHaveAttribute("id", "process");
+    const steps = within(workflow).getAllByRole("listitem");
+    expect(steps).toHaveLength(3);
+    expect(steps.map((step) => within(step).getByRole("heading").textContent)).toEqual([
+      "Concept 3D Drawing",
+      "Technical Drawing for Client Approval",
+      "Production Drawing for Fabrication",
+    ]);
+    for (const step of steps) expect(within(step).getByRole("img")).toHaveAccessibleName();
+  });
+
   it("cycles through the studio images while keeping the enquiry and services links", () => {
     render(<Hero />);
     const image = screen.getByRole("img");

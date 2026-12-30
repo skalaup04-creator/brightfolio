@@ -220,34 +220,43 @@ export const designStudies = [
   { title: "Digital experiences", image: web1, alt: "Dubai villa website on a laptop and phone" },
 ] as const;
 
+export const processCopy = {
+  eyebrow: "Our Workflow",
+  title: "How We Bring",
+  accent: "Spaces to Life",
+  subtitle:
+    "We take exhibition, signage and joinery projects in the UAE from concept to fabrication in three stages.",
+} as const;
+
 export const processStages = [
   {
+    id: "concept",
     number: "01",
     title: "Concept 3D Drawing",
     description:
-      "Transform initial ideas into detailed 3D visualizations, allowing clients to understand the proposed design, appearance and overall concept.",
+      "We turn your ideas into a 3D model so you can see the layout, compare finishes and check how people will move through the space.",
     image: processConcept,
-    imageAlt: "3D concept model of an exhibition stand",
+    imageAlt: "Designer seated at a desk beside a 3D exhibition stand model and material samples",
   },
   {
+    id: "approval",
     number: "02",
     title: "Technical Drawing for Client Approval",
     description:
-      "Prepare detailed technical drawings with dimensions, specifications and design information for review and client approval.",
+      "We prepare plans, elevations and sections with dimensions and material specifications for you to review and approve.",
     image: processTechnical,
-    imageAlt: "Technical drawing sheet with dimension lines, a steel ruler and a pencil",
+    imageAlt: "Designer and client reviewing dimensioned drawings of a reception counter",
   },
   {
+    id: "fabrication",
     number: "03",
     title: "Production Drawing for Fabrication",
     description:
-      "Develop accurate production drawings containing the necessary details to support fabrication and execution.",
+      "We turn the approved design into shop drawings, cut lists and assembly views that show the workshop how each part fits together.",
     image: processProduction,
-    imageAlt: "Workshop bench with a display unit being assembled beside detail drawings",
+    imageAlt: "Joinery workshop with an exploded assembly drawing and a cut list on screen",
   },
 ] as const;
-
-export const processAppliesTo = services.filter((s) => s.usesProcess).map((s) => s.title);
 
 export const portfolioCopy = {
   eyebrow: "Portfolio",

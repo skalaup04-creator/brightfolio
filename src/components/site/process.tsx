@@ -1,51 +1,46 @@
-import { processAppliesTo, processStages } from "@/lib/site-content";
-import { Reveal, SectionHeading } from "./reveal";
+import { Box, DraftingCompass, FileBox } from "lucide-react";
+
+import { processCopy, processStages } from "@/lib/site-content";
 import { ProjectMedia } from "./project-media";
+import { Reveal } from "./reveal";
+
+const icons = { concept: Box, approval: DraftingCompass, fabrication: FileBox };
 
 export function Process() {
   return (
-    <section id="process" className="studio-section bg-ink text-ink-foreground">
+    <section id="process" className="workflow text-ink-foreground" aria-labelledby="workflow-title">
       <div className="container-site">
-        <SectionHeading
-          tone="dark"
-          eyebrow="Our Three-Stage Design Process"
-          title="From Concept to Production"
-          subtitle="A structured workflow ensuring design clarity, technical accuracy and fabrication readiness."
-        />
-        <ol className="section-grid grid gap-10 lg:grid-cols-3 lg:gap-7">
-          {processStages.map((stage, index) => (
-            <li key={stage.number}>
-              <Reveal
-                delay={index * 80}
-                className="grid items-center gap-6 sm:grid-cols-2 lg:block"
-              >
-                <ProjectMedia
-                  src={stage.image}
-                  alt={stage.imageAlt}
-                  className="aspect-[3/2] rounded-lg sm:aspect-[4/3] lg:aspect-[3/2]"
-                />
-                <div className="lg:mt-7">
-                  <p className="label-tech flex items-center gap-4 text-gold-light">
-                    Stage {stage.number}
-                    <span aria-hidden="true" className="h-px flex-1 bg-gold/30" />
-                  </p>
-                  <h3 className="mt-4 text-[clamp(1.45rem,1.9vw,2rem)] leading-tight lg:min-h-[2.5em]">
-                    {stage.title}
-                  </h3>
-                  <p className="mt-3 leading-relaxed text-ink-muted">{stage.description}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-        <Reveal className="mt-12 border-t border-ink-foreground/15 pt-7 xl:flex xl:items-center xl:gap-8">
-          <p className="label-tech shrink-0 text-gold-light">This workflow applies to</p>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm xl:mt-0">
-            {processAppliesTo.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
+        <Reveal className="workflow-heading">
+          <p className="workflow-label">{processCopy.eyebrow}</p>
+          <h2 id="workflow-title">
+            {processCopy.title} <span>{processCopy.accent}</span>
+          </h2>
+          <p>{processCopy.subtitle}</p>
         </Reveal>
+        <ol className="workflow-steps">
+          {processStages.map((stage, index) => {
+            const Icon = icons[stage.id];
+            return (
+              <li key={stage.id}>
+                <Reveal delay={index * 80} className="workflow-card">
+                  <ProjectMedia src={stage.image} alt={stage.imageAlt} />
+                  <div className="workflow-body">
+                    <div className="workflow-stage">
+                      <div>
+                        <p className="workflow-label">Stage {stage.number}</p>
+                        <h3>{stage.title}</h3>
+                      </div>
+                      <span className="workflow-icon" aria-hidden="true">
+                        <Icon strokeWidth={1.35} />
+                      </span>
+                    </div>
+                    <p>{stage.description}</p>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
