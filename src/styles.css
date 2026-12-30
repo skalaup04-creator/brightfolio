@@ -695,6 +695,43 @@
   }
 }
 
+/* Keep both enquiry actions inside the text column on wider phones. */
+@media (26.5rem <= width < 29rem) {
+  .hero-actions a {
+    flex: 1 0 auto;
+    padding-inline: 0.7rem;
+    gap: 0.45rem;
+  }
+}
+@media (width < 21.5rem) {
+  .studio-nav-cta svg {
+    display: none;
+  }
+  .study-caption {
+    font-size: 0.79rem;
+  }
+}
+@media (width < 29rem) and (height < 44rem) {
+  .hero-layout {
+    min-height: 100svh;
+  }
+  .hero-copy {
+    padding-block: 1.2rem;
+  }
+  .hero-kicker {
+    margin-bottom: 0.9rem;
+  }
+  .hero-description {
+    margin-top: 0.85rem;
+  }
+  .hero-actions {
+    margin-top: 1.15rem;
+  }
+  .hero-footer {
+    min-height: 5rem;
+  }
+}
+
 /* Studio sections */
 .studio-section {
   padding-block: var(--section-space);
