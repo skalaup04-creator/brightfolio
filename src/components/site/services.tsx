@@ -5,6 +5,7 @@ import { services, servicesCopy, type Service } from "@/lib/site-content";
 import { buildServiceWhatsAppUrl } from "@/lib/site-config";
 import { WhatsAppIcon } from "./brand";
 import { ProjectMedia } from "./project-media";
+import { PlanComparison } from "./plan-comparison";
 import { Reveal, SectionHeading } from "./reveal";
 import { ServiceShare } from "./service-share";
 
@@ -20,10 +21,18 @@ export function Services() {
         <SectionHeading {...servicesCopy} />
         <ul className="service-list section-grid">
           {services.map((service, index) => (
-            <li key={service.id} id={service.id}>
+            <li
+              key={service.id}
+              id={service.id}
+              className={service.comparison ? "service-comparison" : undefined}
+            >
               <Reveal delay={(index % 3) * 60} className="h-full">
                 <article className="service-card" id={service.formerId}>
-                  <ProjectMedia src={service.image} alt={service.imageAlt} />
+                  {service.comparison ? (
+                    <PlanComparison service={service} />
+                  ) : (
+                    <ProjectMedia src={service.image} alt={service.imageAlt} />
+                  )}
                   <ServiceShare service={service} compact />
                   <div className="service-body">
                     <h3>{service.title}</h3>

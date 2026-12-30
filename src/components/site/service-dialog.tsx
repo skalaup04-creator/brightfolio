@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { WhatsAppIcon } from "./brand";
 import { Deliverables } from "./deliverables";
 import { ServiceShare } from "./service-share";
+import { PlanComparison } from "./plan-comparison";
 import { Button } from "@/components/ui/button";
 import { responsiveImage } from "@/lib/responsive-images";
 import type { Service } from "@/lib/site-content";
@@ -16,15 +17,21 @@ export default function ServiceDialog({
 }) {
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="grid max-h-[92svh] w-[calc(100%-1.5rem)] max-w-4xl gap-0 overflow-y-auto rounded-xl p-0 sm:rounded-xl md:grid-cols-2 [&>button]:right-3 [&>button]:top-3 [&>button]:rounded-full [&>button]:bg-background [&>button]:p-2.5 [&>button]:opacity-100">
-        <img
-          {...responsiveImage(active.image, "(min-width: 768px) 960px, 150vw")}
-          alt={active.imageAlt}
-          data-service={active.id}
-          width={1216}
-          height={912}
-          className="aspect-[4/3] w-full object-cover md:aspect-auto md:h-full"
-        />
+      <DialogContent
+        className={`grid max-h-[92svh] w-[calc(100%-1.5rem)] max-w-4xl gap-0 overflow-y-auto rounded-xl p-0 sm:rounded-xl ${active.comparison ? "grid-cols-1" : "md:grid-cols-2"} [&>button]:right-3 [&>button]:top-3 [&>button]:rounded-full [&>button]:bg-background [&>button]:p-2.5 [&>button]:opacity-100`}
+      >
+        {active.comparison ? (
+          <PlanComparison service={active} />
+        ) : (
+          <img
+            {...responsiveImage(active.image, "(min-width: 768px) 960px, 150vw")}
+            alt={active.imageAlt}
+            data-service={active.id}
+            width={1216}
+            height={912}
+            className="aspect-[4/3] w-full object-cover md:aspect-auto md:h-full"
+          />
+        )}
         <div className="p-6 sm:p-9">
           <p className="label-tech text-gold-deep">Service {active.number}</p>
           <DialogTitle className="mt-3 font-display text-3xl font-semibold leading-tight">
