@@ -145,7 +145,7 @@ export const services: Service[] = [
     imageAlt: "Furnished 3D view of a one-bedroom apartment with a balcony and open living area",
     comparison: {
       plan: apartmentPlan,
-      planAlt: "Dimensioned 2D floor plan of a 62.5 m² one-bedroom apartment",
+      planAlt: "Dimensioned 2D floor plan of a 63.5 m² one-bedroom apartment",
       instruction: "Drag left or right to compare the 2D plan and 3D view.",
     },
     usesProcess: false,

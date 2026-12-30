@@ -1174,15 +1174,6 @@
   height: 100%;
   object-fit: cover;
 }
-.plan-drawing {
-  background: #f5f4f0;
-}
-/* Leave the embedded heading outside the split so it never reads as half a word. */
-.plan-drawing img {
-  top: auto;
-  height: 118%;
-  object-position: center bottom;
-}
 .plan-view span {
   position: absolute;
   bottom: 0.75rem;
