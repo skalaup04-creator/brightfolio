@@ -3,7 +3,6 @@
  * src/assets with the same file name, or change the import below.
  */
 import { siteConfig } from "./site-config";
-import studioWebsite from "@/assets/studio-website.jpg";
 import logo from "@/assets/skalaup-logo.png";
 import heroImage from "@/assets/hero-exhibition.jpg";
 import aboutImage from "@/assets/about-studio.jpg";
@@ -11,7 +10,7 @@ import steelImage from "@/assets/service-tekla.jpg";
 import exhibition1 from "@/assets/service-exhibition.jpg";
 import exhibition2 from "@/assets/portfolio-exhibition-2.jpg";
 import signage1 from "@/assets/service-signage.jpg";
-import signage2 from "@/assets/portfolio-signage-2.jpg";
+import wayfinding from "@/assets/wayfinding-totem.webp";
 import joinery1 from "@/assets/service-joinery.jpg";
 import joinery2 from "@/assets/portfolio-joinery-2.jpg";
 import merch1 from "@/assets/service-visual-merchandising.jpg";
@@ -62,7 +61,7 @@ export const aboutCopy = {
   caption: "Drawing review",
   imageLabel: "Design process",
   intro:
-    "We design exhibition stands and shopfronts for brands, then give contractors and fabricators the drawings to build them.",
+    "We design exhibition stands and shopfronts across the UAE and prepare AutoCAD shop drawings for contractors and fabricators.",
   detail:
     "We model steel frames in Tekla Structures and detail how signs, lighting and joinery fit together. Our graphic and web designers carry the same identity from your shopfront to your website.",
   portfolio: "View our work",
@@ -116,7 +115,7 @@ export const services: Service[] = [
       "We plan exhibition stands, window displays and retail layouts around your products and visitor flow.",
     deliverables: [
       "3D stand concepts and visual merchandising layouts",
-      "Dimensioned plans and elevations for approval",
+      "Dimensioned plans, elevations and project support through approval",
       "Production drawings for stands and display units",
     ],
     image: exhibition1,
@@ -145,7 +144,7 @@ export const services: Service[] = [
     number: "04",
     title: "Joinery & Custom Furniture",
     description:
-      "We detail fitted interiors, reception counters and bespoke furniture for the workshop and the installation team.",
+      "We prepare joinery and interior fit-out drawings for reception counters, built-in cabinetry and bespoke furniture.",
     deliverables: [
       "3D concepts for fitted joinery and freestanding furniture",
       "Plans, elevations and sections for approval",
@@ -160,7 +159,7 @@ export const services: Service[] = [
     number: "05",
     title: "Graphic Design",
     description:
-      "We create print artwork, digital campaigns and social content that give your brand a consistent look.",
+      "We design logos, brand identities and print artwork, then adapt them for digital campaigns and social media.",
     deliverables: [
       "Posters and social media advertisements",
       "Promotional graphics and print artwork",
@@ -175,7 +174,7 @@ export const services: Service[] = [
     number: "06",
     title: "Website Development",
     description:
-      "We build responsive business websites and landing pages that help people explore your work and get in touch.",
+      "We build responsive business websites and landing pages with clear navigation, mobile-friendly UI/UX design and on-page SEO.",
     deliverables: [
       "Responsive website design and development",
       "Static business websites and campaign landing pages",
@@ -262,7 +261,7 @@ export const portfolioCopy = {
   eyebrow: "Portfolio",
   title: "Selected Work",
   subtitle:
-    "Explore our studio website and design concepts for exhibition stands, shopfronts, interiors and digital media.",
+    "Explore design concepts for exhibition stands, shopfronts, interiors, print and websites.",
   study: "Design concept",
   inHouse: "In-house project",
 } as const;
@@ -289,7 +288,7 @@ export type PortfolioItem = {
   description?: string;
 };
 
-/** Concept studies, plus the separately identified in-house studio website. */
+/** Design studies shown in Selected Work. */
 export const portfolioItems: PortfolioItem[] = [
   {
     id: "p1",
@@ -351,8 +350,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p9",
     title: "Wayfinding Totem",
     category: "Signage",
-    image: signage2,
-    alt: "Slim charcoal wayfinding totem with brass arrow panels",
+    image: wayfinding,
+    alt: "Curved bronze and gold wayfinding totem with Arabic and English directions on a desert walkway",
   },
   {
     id: "p10",
@@ -381,16 +380,6 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Graphic Design",
     image: graphic1,
     alt: "Printed brand graphics laid out on a desk",
-  },
-  {
-    id: "studio-site",
-    title: siteConfig.companyName + " Studio Website",
-    category: "Website Development",
-    image: studioWebsite,
-    alt: "Earlier version of our studio website with links to services and project enquiries",
-    inHouse: true,
-    description:
-      "We brought our services together on one responsive page. Visitors can filter the gallery, review deliverables and start a WhatsApp enquiry with their chosen service already filled in.",
   },
   {
     id: "p14",

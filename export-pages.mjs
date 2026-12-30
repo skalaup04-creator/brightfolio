@@ -3,13 +3,17 @@ import { cp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/pro
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
+import seo from './scripts/seo-files.cjs'
+
 const source = '.output/public'
 const staging = '.output/pages'
 await rm(staging, { recursive: true, force: true })
 await mkdir(staging, { recursive: true })
-for (const name of ['index.html', 'assets', 'favicon.svg', 'og-image.jpg', 'manrope-license.txt', 'newsreader-license.txt', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
+const pages = (await readdir(source, {recursive:true})).filter(name => name.endsWith('.html') && !name.startsWith('assets/'))
+for (const name of [...pages, 'assets', 'favicon.svg', 'og-image.jpg', 'manrope-license.txt', 'newsreader-license.txt', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
   await cp(join(source, name), join(staging, name), { recursive: true })
 }
+// Rebuild the sitemap and machine-readable overview from the finished HTML.
 // GitHub creates this file when the custom domain is attached in Pages settings.
 if (existsSync('docs/CNAME')) await cp('docs/CNAME', join(staging, 'CNAME'))
 const filenames = await readdir(join(staging, 'assets'))
@@ -37,5 +41,6 @@ for (const name of ['index.html', ...filenames.filter(x => x.endsWith('.js') || 
 }
 if (!routerFound) throw new Error('Review the router base path before publishing this build.')
 await writeFile(join(staging, '.nojekyll'), '\n')
+seo.generate(staging)
 await rm('docs', { recursive: true, force: true })
 await rename(staging, 'docs')

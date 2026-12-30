@@ -28,12 +28,14 @@ const serviceKeywords = [
 ];
 
 export const homeSeo = {
-  title: `${siteConfig.companyName} | Exhibition Design, Signage & Web Development`,
-  description: `${siteConfig.companyName} offers Tekla Structures steel detailing, exhibition and retail design, signage, joinery, custom furniture, graphic design and website development.`,
+  title: `${siteConfig.companyName} | UAE Exhibition, Signage & Website Design`,
+  description: `${siteConfig.companyName} provides exhibition and signage design, joinery shop drawings, Tekla steel detailing, graphic design and website development across the UAE.`,
   keywords: serviceKeywords.join(", "),
   canonicalUrl: `${siteConfig.siteUrl}/`,
   ogImageUrl: `${siteConfig.siteUrl}/og-image.jpg`,
-  ogImageAlt: `${siteConfig.companyName} — Exhibition, Signage & Creative Design`,
+  ogWidth: "1920",
+  ogHeight: "1088",
+  ogImageAlt: `${siteConfig.companyName} exhibition interior with brass lights, display plinths and a timber ceiling`,
 } as const;
 
 /** Schema.org JSON-LD graph for search engines, derived from siteConfig and services. */
@@ -73,6 +75,7 @@ export function buildStructuredData(): Record<string, unknown> {
         telephone: `+${siteConfig.whatsappNumbers[0].number}`,
         description: siteConfig.intro,
         areaServed: [
+          ...siteConfig.emirates.map((name) => ({ "@type": "AdministrativeArea", name })),
           { "@type": "Country", name: "United Arab Emirates" },
           { "@type": "Country", name: "India" },
         ],
