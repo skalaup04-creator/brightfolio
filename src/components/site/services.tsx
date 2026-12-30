@@ -6,6 +6,7 @@ import { buildServiceWhatsAppUrl } from "@/lib/site-config";
 import { WhatsAppIcon } from "./brand";
 import { ProjectMedia } from "./project-media";
 import { Reveal, SectionHeading } from "./reveal";
+import { ServiceShare } from "./service-share";
 
 const ServiceDialog = lazy(() => import("./service-dialog"));
 
@@ -23,6 +24,7 @@ export function Services() {
               <Reveal delay={(index % 3) * 60} className="h-full">
                 <article className="service-card" id={service.formerId}>
                   <ProjectMedia src={service.image} alt={service.imageAlt} />
+                  <ServiceShare service={service} compact />
                   <div className="service-body">
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>

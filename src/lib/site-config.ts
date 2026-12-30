@@ -10,7 +10,7 @@ export const siteConfig = {
     "We design spaces, signs and websites, and prepare Tekla Structures models and fabrication drawings for steelwork.",
   email: "hello@skalaup.com",
   emailSubject: "Project Enquiry",
-  /** The first number is the one every WhatsApp button opens. */
+  /** The first number receives website enquiries. */
   whatsappNumbers: [
     { region: "UAE", number: "971527594102", display: "+971 52 759 4102" },
     { region: "India", number: "918879131738", display: "+91 88791 31738" },
@@ -43,6 +43,12 @@ export function serviceEnquiryMessage(serviceTitle: string): string {
 
 export function buildServiceWhatsAppUrl(serviceTitle: string): string {
   return buildWhatsAppUrl(serviceEnquiryMessage(serviceTitle));
+}
+
+/** Leave the recipient empty so the visitor can choose a WhatsApp contact. */
+export function buildServiceShareUrl(service: { id: string; title: string }): string {
+  const link = `${siteConfig.siteUrl}/#${service.id}`;
+  return buildWhatsAppUrl(`${siteConfig.companyName} — ${service.title}\n${link}`, "");
 }
 
 export function buildMailtoUrl(): string {

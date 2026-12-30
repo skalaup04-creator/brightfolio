@@ -102,7 +102,7 @@ export const teklaService: Service = {
     "Material lists and bolt schedules",
   ],
   image: steelImage,
-  imageAlt: "Steel lattice roof and skylight at King’s Cross station in London",
+  imageAlt: "Steel workshop frame with open bays and roof beams against the Dubai skyline",
   usesProcess: false,
 };
 
@@ -182,7 +182,7 @@ export const services: Service[] = [
       "Website maintenance and updates",
     ],
     image: web1,
-    imageAlt: "Laptop and phone showing a clean responsive website layout",
+    imageAlt: "Laptop and phone showing a responsive website for a Dubai villa",
     usesProcess: false,
   },
 ];
@@ -205,7 +205,7 @@ export const designStudies = [
     alt: "Exhibition interior with stone plinths, a timber ceiling and brass lighting",
   },
   {
-    title: "Steel roof detail",
+    title: "Steel workshop frame",
     image: teklaService.image,
     alt: teklaService.imageAlt,
     service: teklaService,
@@ -217,7 +217,7 @@ export const designStudies = [
     image: joinery1,
     alt: "Fitted oak panels and a stone reception counter",
   },
-  { title: "Digital experiences", image: web1, alt: "Responsive website on a laptop and phone" },
+  { title: "Digital experiences", image: web1, alt: "Dubai villa website on a laptop and phone" },
 ] as const;
 
 export const processStages = [
@@ -388,7 +388,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Landing Page Layout",
     category: "Website Development",
     image: web1,
-    alt: "Laptop and phone showing a landing page layout",
+    alt: "Dubai villa landing page on a laptop and phone in a sunlit studio",
   },
   {
     id: "p15",

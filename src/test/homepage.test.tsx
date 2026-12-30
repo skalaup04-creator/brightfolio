@@ -1,11 +1,11 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { About } from "@/components/site/about";
 import { Hero } from "@/components/site/hero";
 import { Portfolio } from "@/components/site/portfolio";
 import { Services } from "@/components/site/services";
-import { buildServiceWhatsAppUrl, buildWhatsAppUrl } from "@/lib/site-config";
+import { buildServiceWhatsAppUrl, buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { designStudies, portfolioItems, services, teklaService } from "@/lib/site-content";
 
 describe("Homepage", () => {
@@ -27,13 +27,49 @@ describe("Homepage", () => {
     );
   });
 
-  it("keeps an anchored card and tailored WhatsApp enquiry for each service", () => {
+  it("advances with scrolling and time, and respects pause and manual navigation", () => {
+    vi.useFakeTimers();
+    const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(800);
+    try {
+      render(<Hero />);
+      const image = screen.getByRole("img");
+      vi.stubGlobal("scrollY", 140);
+      fireEvent.scroll(window);
+      expect(image).toHaveAttribute("alt", designStudies[1].alt);
+      act(() => vi.advanceTimersByTime(6000));
+      expect(image).toHaveAttribute("alt", designStudies[2].alt);
+      fireEvent.click(screen.getByRole("button", { name: "Pause slideshow" }));
+      vi.stubGlobal("scrollY", 300);
+      fireEvent.scroll(window);
+      act(() => vi.advanceTimersByTime(6500));
+      expect(image).toHaveAttribute("alt", designStudies[2].alt);
+      fireEvent.click(screen.getByRole("button", { name: "Next design study" }));
+      expect(image).toHaveAttribute("alt", designStudies[3].alt);
+      fireEvent.click(screen.getByRole("button", { name: "Play slideshow" }));
+      vi.stubGlobal("scrollY", 900);
+      fireEvent.scroll(window);
+      act(() => vi.advanceTimersByTime(6500));
+      expect(image).toHaveAttribute("alt", designStudies[3].alt);
+    } finally {
+      height.mockRestore();
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps enquiries separate from recipient-free sharing links for every service", () => {
     render(<Services />);
     for (const service of services) {
       const card = within(document.getElementById(service.id)!);
-      expect(card.getByRole("link")).toHaveAttribute(
+      expect(card.getByRole("link", { name: `Enquire Now: ${service.title}` })).toHaveAttribute(
         "href",
         buildServiceWhatsAppUrl(service.title),
+      );
+      const share = card.getByRole("link", { name: `Share ${service.title} on WhatsApp` });
+      const url = new URL(share.getAttribute("href")!);
+      expect(url.origin + url.pathname).toBe("https://wa.me/");
+      expect(url.searchParams.get("text")).toBe(
+        `${siteConfig.companyName} — ${service.title}\n${siteConfig.siteUrl}/#${service.id}`,
       );
       expect(card.getByRole("button")).toHaveAccessibleName(`View details: ${service.title}`);
     }

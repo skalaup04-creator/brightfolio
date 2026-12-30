@@ -1,6 +1,7 @@
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { WhatsAppIcon } from "./brand";
 import { Deliverables } from "./deliverables";
+import { ServiceShare } from "./service-share";
 import { Button } from "@/components/ui/button";
 import { responsiveImage } from "@/lib/responsive-images";
 import type { Service } from "@/lib/site-content";
@@ -19,6 +20,7 @@ export default function ServiceDialog({
         <img
           {...responsiveImage(active.image, "(min-width: 768px) 960px, 150vw")}
           alt={active.imageAlt}
+          data-service={active.id}
           width={1216}
           height={912}
           className="aspect-[4/3] w-full object-cover md:aspect-auto md:h-full"
@@ -51,6 +53,7 @@ export default function ServiceDialog({
               Enquire on WhatsApp
             </a>
           </Button>
+          <ServiceShare service={active} />
         </div>
       </DialogContent>
     </Dialog>

@@ -441,6 +441,8 @@
   align-items: center;
 }
 .hero-actions {
+  width: fit-content;
+  max-width: 100%;
   gap: 0.875rem;
   margin-top: 2rem;
 }
@@ -651,6 +653,7 @@
 }
 @media (width < 26.5rem) {
   .hero-actions {
+    width: 100%;
     flex-direction: column;
     align-items: stretch;
   }
@@ -661,6 +664,13 @@
   }
 }
 @media (width < 23rem) {
+  .study-arrows {
+    gap: 0.3rem;
+  }
+  .study-arrows button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
   .studio-logo {
     width: 7.25rem;
   }
@@ -811,7 +821,7 @@
   }
 }
 
-/* Keep the roof detail clear of the copy on narrow screens. */
+/* Keep the workshop entrance visible alongside the copy. */
 .hero-image[data-service="tekla-structures"] {
   object-position: 76% center;
   opacity: 0.97;
@@ -840,8 +850,14 @@
       linear-gradient(90deg, oklch(0 0 0 / 0.8), oklch(0 0 0 / 0.58) 52%, oklch(0 0 0 / 0.1));
   }
 }
-#tekla-structures img {
+#tekla-structures img,
+[role="dialog"] img[data-service="tekla-structures"] {
   object-position: 70% center;
+}
+@media (width < 48rem) {
+  [role="dialog"] img[data-service="tekla-structures"] {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 /* About */
@@ -1004,6 +1020,46 @@
 }
 .service-card:is(:hover, :focus-within) {
   box-shadow: 0 12px 32px oklch(0.18 0.01 80 / 0.09);
+}
+.service-list > li:target .service-card {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.service-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  border-radius: 2rem;
+  color: var(--gold-deep);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+.service-share-badge {
+  position: absolute;
+  /* Keep the link above the Details button's card-sized click area. */
+  z-index: 1;
+  top: 0.875rem;
+  right: 0.875rem;
+  margin: 0;
+  padding-inline: 0.95rem;
+  border: 1px solid oklch(1 0 0 / 0.35);
+  background: oklch(0.165 0.005 70 / 0.9);
+  color: var(--ink-foreground);
+  font-size: 0.82rem;
+}
+.service-share-badge svg {
+  color: var(--gold-light);
+}
+.service-share:is(:hover, :focus-visible) {
+  background: var(--gold-light);
+  color: var(--ink);
+}
+.service-share:is(:hover, :focus-visible) svg {
+  color: inherit;
 }
 .service-card .project-media {
   aspect-ratio: 1.55;

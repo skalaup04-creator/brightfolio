@@ -20,4 +20,4 @@ The Pages copy uses its own project URL. The existing custom domain is managed s
 
 ## Reference photography
 
-The [drawing review by Pedro Miranda](https://unsplash.com/photos/3QzMBrvCeyQ) and the [King’s Cross roof by Jessica Jess](https://unsplash.com/photos/LrzgsGbDNYQ) illustrate design and detailing services. Both photographs are used under the [Unsplash License](https://unsplash.com/license). They are separate from the client portfolio.
+The [drawing review by Pedro Miranda](https://unsplash.com/photos/3QzMBrvCeyQ) is used under the [Unsplash License](https://unsplash.com/license). The steel workshop frame and the laptop and phone showing the Dubai Villa website are AI-generated service illustrations.
