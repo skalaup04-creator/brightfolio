@@ -1,0 +1,48 @@
+name: SkalaUp site checks
+on:
+  schedule:
+    - cron: '0 5 * * *' # 09:00 Asia/Dubai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/seo-*.cjs'
+      - '.github/workflows/seo.yml'
+
+permissions:
+  contents: read
+concurrency:
+  group: public-site-checks
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated audit dependencies
+        run: npm install --prefix scripts --no-package-lock --no-save --ignore-scripts --no-audit --no-fund jsdom@20.0.3 playwright-core@1.56.1
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-sent.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Check the public website and notify IndexNow about deployed changes
+        run: node scripts/seo-audit.cjs
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.indexnow-sent.json') != ''
+        with:
+          path: .indexnow-sent.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-site-checks
+          path: seo-report.md
+          retention-days: 30
