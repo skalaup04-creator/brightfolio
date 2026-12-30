@@ -4,11 +4,13 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { responsiveImage } from "@/lib/responsive-images";
 import { designStudies, heroCopy } from "@/lib/site-content";
-import { buildWhatsAppUrl } from "@/lib/site-config";
+import { buildServiceWhatsAppUrl, buildWhatsAppUrl } from "@/lib/site-config";
 
 export function Hero() {
   const [active, setActive] = useState(0);
   const study = designStudies[active]!;
+  const copy = "copy" in study ? study.copy : heroCopy;
+  const service = "service" in study ? study.service : null;
   const step = (delta: number) =>
     setActive((index) => (index + delta + designStudies.length) % designStudies.length);
 
@@ -17,7 +19,8 @@ export function Hero() {
       <img
         className="hero-image"
         data-secondary={active !== 0}
-        {...responsiveImage(study.image, "100vw")}
+        data-service={service?.id}
+        {...responsiveImage(study.image, service ? "max(100vw, 175svh)" : "100vw")}
         alt={study.alt}
         fetchPriority="high"
         width={1920}
@@ -25,21 +28,25 @@ export function Hero() {
       />
       <div className="container-site hero-layout">
         <div className="hero-copy">
-          <p className="label-tech hero-kicker">{heroCopy.eyebrow}</p>
+          <p className="label-tech hero-kicker">{copy.eyebrow}</p>
           <h1 id="studio-title">
-            {heroCopy.heading} <br />
-            {heroCopy.secondLine} <em>{heroCopy.accent}</em>
+            {copy.heading} <br />
+            {copy.secondLine} <em>{copy.accent}</em>
           </h1>
-          <p className="hero-description">{heroCopy.description}</p>
+          <p className="hero-description">{copy.description}</p>
           <div className="hero-actions">
             <Button asChild variant="gold" size="xl">
-              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-                {heroCopy.enquiry} <ArrowUpRight aria-hidden="true" />
+              <a
+                href={service ? buildServiceWhatsAppUrl(service.title) : buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.enquiry} <ArrowUpRight aria-hidden="true" />
               </a>
             </Button>
             <Button asChild variant="outlineLight" size="xl">
-              <a href="#services">
-                {heroCopy.services} <ArrowDown aria-hidden="true" />
+              <a href={service ? `#${service.id}` : "#services"}>
+                {copy.services} <ArrowDown aria-hidden="true" />
               </a>
             </Button>
           </div>

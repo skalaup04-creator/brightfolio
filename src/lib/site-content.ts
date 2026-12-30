@@ -7,6 +7,7 @@ import studioWebsite from "@/assets/studio-website.jpg";
 import logo from "@/assets/skalaup-logo.png";
 import heroImage from "@/assets/hero-exhibition.jpg";
 import aboutImage from "@/assets/about-studio.jpg";
+import steelImage from "@/assets/service-tekla.jpg";
 import exhibition1 from "@/assets/service-exhibition.jpg";
 import exhibition2 from "@/assets/portfolio-exhibition-2.jpg";
 import signage1 from "@/assets/service-signage.jpg";
@@ -44,21 +45,6 @@ export const heroCopy = {
   discover: "Discover the studio",
 } as const;
 
-export const designStudies = [
-  {
-    title: "Exhibition environments",
-    image: heroImage,
-    alt: "Exhibition interior with stone plinths, a timber ceiling and brass lighting",
-  },
-  { title: "Illuminated signage", image: signage1, alt: "Backlit brass facade signage" },
-  {
-    title: "Joinery design",
-    image: joinery1,
-    alt: "Fitted oak panels and a stone reception counter",
-  },
-  { title: "Digital experiences", image: web1, alt: "Responsive website on a laptop and phone" },
-] as const;
-
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
@@ -68,23 +54,31 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export const aboutHighlights = [
-  { title: "Creative Thinking", text: "Ideas shaped around your brand, space and audience." },
-  {
-    title: "Technical Accuracy",
-    text: "Dimensions, materials and details resolved on paper first.",
-  },
-  { title: "Client-Focused Solutions", text: "Clear communication and approvals at every stage." },
-] as const;
+export const aboutCopy = {
+  eyebrow: "About " + siteConfig.companyName,
+  heading: "From first sketch",
+  accent: "to final fit.",
+  imageAlt: "Designers reviewing architectural plans with a scale ruler and pencil",
+  caption: "Drawing review",
+  imageLabel: "Design process",
+  intro:
+    "We design exhibition stands and shopfronts for brands, then give contractors and fabricators the drawings to build them.",
+  detail:
+    "We model steel frames in Tekla Structures and detail how signs, lighting and joinery fit together. Our graphic and web designers carry the same identity from your shopfront to your website.",
+  portfolio: "View our work",
+  steel: "Explore steel detailing",
+} as const;
 
-const drawingDeliverables = [
-  "Concept 3D Drawing",
-  "Technical Drawing for Client Approval",
-  "Production Drawing for Fabrication",
-];
+export const servicesCopy = {
+  eyebrow: "Our services",
+  title: "Design & detailing",
+  subtitle: "Explore the drawings, models and digital work we can prepare for your project.",
+} as const;
 
 export type Service = {
   id: string;
+  /** Preserve links to services now grouped under a shared card. */
+  formerId?: string;
   number: string;
   title: string;
   description: string;
@@ -95,73 +89,82 @@ export type Service = {
   usesProcess: boolean;
 };
 
+export const teklaService: Service = {
+  id: "tekla-structures",
+  number: "02",
+  title: "Tekla Structures Design",
+  description:
+    "We model structural steel in Tekla Structures and prepare shop drawings from your approved engineering plans.",
+  deliverables: [
+    "3D steel model with beams, columns and bracing",
+    "General arrangement and erection drawings",
+    "Assembly and single-part fabrication drawings",
+    "Material lists and bolt schedules",
+  ],
+  image: steelImage,
+  imageAlt: "Steel lattice roof and skylight at King’s Cross station in London",
+  usesProcess: false,
+};
+
 export const services: Service[] = [
   {
     id: "exhibition",
+    formerId: "visual-merchandising",
     number: "01",
-    title: "Exhibition Design",
+    title: "Exhibitions & Retail Displays",
     description:
-      "Creative exhibition space design solutions that transform concepts into engaging and functional environments.",
-    deliverables: drawingDeliverables,
+      "We plan exhibition stands, window displays and retail layouts around your products and visitor flow.",
+    deliverables: [
+      "3D stand concepts and visual merchandising layouts",
+      "Dimensioned plans and elevations for approval",
+      "Production drawings for stands and display units",
+    ],
     image: exhibition1,
     imageAlt: "Exhibition stand with charcoal structure, lit display walls and a timber counter",
     usesProcess: true,
   },
+  teklaService,
   {
     id: "signage",
-    number: "02",
+    number: "03",
     title: "Signage Design",
     description:
-      "Professional signage design solutions that improve brand identity, visibility and communication.",
-    deliverables: drawingDeliverables,
+      "We design shopfront signs, illuminated letters and wayfinding systems, with details for fabrication and installation.",
+    deliverables: [
+      "3D signage concepts and placement studies",
+      "Sign layouts, dimensions and finish specifications",
+      "Letter sections, fixing details and installation drawings",
+    ],
     image: signage1,
     imageAlt: "Backlit brass dimensional signage mounted on a dark stone facade",
     usesProcess: true,
   },
   {
     id: "joinery",
-    number: "03",
-    title: "Joinery Design",
+    formerId: "custom-furniture",
+    number: "04",
+    title: "Joinery & Custom Furniture",
     description:
-      "Functional and aesthetically appealing joinery solutions with accurate technical detailing.",
-    deliverables: drawingDeliverables,
+      "We detail fitted interiors, reception counters and bespoke furniture for the workshop and the installation team.",
+    deliverables: [
+      "3D concepts for fitted joinery and freestanding furniture",
+      "Plans, elevations and sections for approval",
+      "Shop drawings with materials, hardware and assembly details",
+    ],
     image: joinery1,
     imageAlt: "Fitted oak wall cabinetry with lit shelves beside a stone reception counter",
     usesProcess: true,
   },
   {
-    id: "visual-merchandising",
-    number: "04",
-    title: "Visual Merchandising",
-    description:
-      "Creative retail presentation and display solutions designed to improve customer experience and brand visibility.",
-    deliverables: drawingDeliverables,
-    image: merch1,
-    imageAlt: "Retail display with stepped off-white plinths, products and brass rails",
-    usesProcess: true,
-  },
-  {
-    id: "custom-furniture",
-    number: "05",
-    title: "Custom Furniture",
-    description:
-      "Custom-designed furniture solutions tailored to individual requirements, functionality and aesthetics.",
-    deliverables: drawingDeliverables,
-    image: furniture1,
-    imageAlt: "Custom walnut lounge chair with charcoal upholstery and a matching side table",
-    usesProcess: true,
-  },
-  {
     id: "graphic-design",
-    number: "06",
+    number: "05",
     title: "Graphic Design",
     description:
-      "Creative digital design solutions that help businesses communicate effectively and improve brand visibility.",
+      "We create print artwork, digital campaigns and social content that give your brand a consistent look.",
     deliverables: [
-      "Social Media Advertisement Posters",
-      "Promotional Graphics",
-      "Social Media Advertisement Videos",
-      "Brand Visibility Creatives",
+      "Posters and social media advertisements",
+      "Promotional graphics and print artwork",
+      "Short advertising videos for social media",
     ],
     image: graphic1,
     imageAlt: "Printed graphic design pieces with bold geometric shapes and colour swatches",
@@ -169,22 +172,53 @@ export const services: Service[] = [
   },
   {
     id: "website-development",
-    number: "07",
+    number: "06",
     title: "Website Development",
     description:
-      "Modern, responsive and professional websites designed to strengthen your business's digital presence.",
+      "We build responsive business websites and landing pages that help people explore your work and get in touch.",
     deliverables: [
-      "Business Website Development",
-      "Responsive Website Design",
-      "Static Website Development",
-      "Landing Page Development",
-      "Website Maintenance and Updates",
+      "Responsive website design and development",
+      "Static business websites and campaign landing pages",
+      "Website maintenance and updates",
     ],
     image: web1,
     imageAlt: "Laptop and phone showing a clean responsive website layout",
     usesProcess: false,
   },
 ];
+
+const steelCopy = {
+  eyebrow: "Technical design",
+  heading: "Steel detailing",
+  secondLine: "in Tekla",
+  accent: "Structures.",
+  description:
+    "Send us your approved plans. We’ll prepare a 3D steel model, assembly drawings and part details for fabrication.",
+  enquiry: "Discuss steelwork",
+  services: "View service",
+} as const;
+
+export const designStudies = [
+  {
+    title: "Exhibition environments",
+    image: heroImage,
+    alt: "Exhibition interior with stone plinths, a timber ceiling and brass lighting",
+  },
+  {
+    title: "Steel roof detail",
+    image: teklaService.image,
+    alt: teklaService.imageAlt,
+    service: teklaService,
+    copy: steelCopy,
+  },
+  { title: "Illuminated signage", image: signage1, alt: "Backlit brass facade signage" },
+  {
+    title: "Joinery design",
+    image: joinery1,
+    alt: "Fitted oak panels and a stone reception counter",
+  },
+  { title: "Digital experiences", image: web1, alt: "Responsive website on a laptop and phone" },
+] as const;
 
 export const processStages = [
   {
@@ -347,7 +381,7 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Earlier version of our studio website with links to services and project enquiries",
     inHouse: true,
     description:
-      "We brought seven services together on one responsive page. Visitors can filter the gallery, review deliverables and start a WhatsApp enquiry with their chosen service already filled in.",
+      "We brought our services together on one responsive page. Visitors can filter the gallery, review deliverables and start a WhatsApp enquiry with their chosen service already filled in.",
   },
   {
     id: "p14",

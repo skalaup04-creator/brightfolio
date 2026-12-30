@@ -16,6 +16,9 @@ const serviceKeywords = [
   "exhibition design",
   "signage design",
   "joinery design",
+  "Tekla Structures design",
+  "structural steel detailing",
+  "steel fabrication drawings",
   "visual merchandising",
   "custom furniture design",
   "concept 3D drawing",
@@ -26,7 +29,7 @@ const serviceKeywords = [
 
 export const homeSeo = {
   title: `${siteConfig.companyName} | Exhibition Design, Signage & Web Development`,
-  description: `${siteConfig.companyName} delivers website development, graphic design, exhibition design, signage, joinery, visual merchandising, custom furniture & technical 3D drawings.`,
+  description: `${siteConfig.companyName} offers Tekla Structures steel detailing, exhibition and retail design, signage, joinery, custom furniture, graphic design and website development.`,
   keywords: serviceKeywords.join(", "),
   canonicalUrl: `${siteConfig.siteUrl}/`,
   ogImageUrl: `${siteConfig.siteUrl}/og-image.jpg`,

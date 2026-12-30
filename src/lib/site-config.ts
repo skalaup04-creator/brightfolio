@@ -7,7 +7,7 @@ export const siteConfig = {
   siteUrl: "https://skalaup.com",
   tagline: "Design, technical drawings and digital solutions",
   intro:
-    "Integrated creative, technical and digital solutions — from concept visualization to production-ready drawings.",
+    "We design spaces, signs and websites, and prepare Tekla Structures models and fabrication drawings for steelwork.",
   email: "hello@skalaup.com",
   emailSubject: "Project Enquiry",
   /** The first number is the one every WhatsApp button opens. */

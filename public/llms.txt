@@ -1,28 +1,20 @@
 # SkalaUp
 
-> Integrated creative, technical and digital solutions — from concept visualization to production-ready drawings.
+> We design spaces, signs and websites, and prepare Tekla Structures models and fabrication drawings for steelwork.
 
-Website: https://skalaup.com/
-Sitemap: https://skalaup.com/sitemap.xml
+Website https://skalaup.com/
+Sitemap https://skalaup.com/sitemap.xml
 
 ## About
-SkalaUp delivers exhibition design, signage, joinery, visual merchandising, custom furniture, graphic design, and website development. Serving clients across the United Arab Emirates (UAE) and India.
+SkalaUp works with brands, contractors and fabricators in the United Arab Emirates and India.
 
 ## Services
-1. **Exhibition Design** — Creative exhibition space design solutions that transform concepts into engaging and functional environments.
-   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
-2. **Signage Design** — Professional signage design solutions that improve brand identity, visibility and communication.
-   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
-3. **Joinery Design** — Functional and aesthetically appealing joinery solutions with accurate technical detailing.
-   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
-4. **Visual Merchandising** — Creative retail presentation and display solutions designed to improve customer experience and brand visibility.
-   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
-5. **Custom Furniture** — Custom-designed furniture solutions tailored to individual requirements, functionality and aesthetics.
-   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
-6. **Graphic Design** — Creative digital design solutions that help businesses communicate effectively and improve brand visibility.
-   - Deliverables: Social Media Advertisement Posters, Promotional Graphics, Social Media Advertisement Videos, Brand Visibility Creatives
-7. **Website Development** — Modern, responsive and professional websites designed to strengthen your business's digital presence.
-   - Deliverables: Business Website Development, Responsive Website Design, Static Website Development, Landing Page Development, Website Maintenance and Updates
+1. [Exhibitions & Retail Displays](https://skalaup.com/#exhibition) covers exhibition design, visual merchandising, 3D concepts, approval drawings and production details.
+2. [Tekla Structures Design](https://skalaup.com/#tekla-structures) covers structural steel modelling and detailing from approved engineering plans, general arrangement and erection drawings, assembly and part drawings, material lists and bolt schedules.
+3. [Signage Design](https://skalaup.com/#signage) covers shopfronts, illuminated letters, wayfinding, fabrication and installation drawings.
+4. [Joinery & Custom Furniture](https://skalaup.com/#joinery) covers fitted interiors, counters, bespoke furniture and workshop drawings.
+5. [Graphic Design](https://skalaup.com/#graphic-design) covers print artwork, promotional graphics, social media advertisements and videos.
+6. [Website Development](https://skalaup.com/#website-development) covers responsive and static business websites, landing pages, maintenance and updates.
 
 ## Key Sections
 - Home: https://skalaup.com/#home

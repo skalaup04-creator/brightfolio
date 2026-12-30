@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { WhatsAppIcon } from "./brand";
 import { Deliverables } from "./deliverables";
 import { Button } from "@/components/ui/button";
+import { responsiveImage } from "@/lib/responsive-images";
 import type { Service } from "@/lib/site-content";
 import { buildServiceWhatsAppUrl } from "@/lib/site-config";
 
@@ -16,7 +17,7 @@ export default function ServiceDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="grid max-h-[92svh] w-[calc(100%-1.5rem)] max-w-4xl gap-0 overflow-y-auto rounded-xl p-0 sm:rounded-xl md:grid-cols-2 [&>button]:right-3 [&>button]:top-3 [&>button]:rounded-full [&>button]:bg-background [&>button]:p-2.5 [&>button]:opacity-100">
         <img
-          src={active.image}
+          {...responsiveImage(active.image, "(min-width: 768px) 960px, 150vw")}
           alt={active.imageAlt}
           width={1216}
           height={912}

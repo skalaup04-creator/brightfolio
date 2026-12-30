@@ -17,3 +17,7 @@ Use Node.js 22.12 or newer and npm. Run `npm ci`, then `npm run dev` to preview 
 Run `npm run build:pages` to regenerate `docs/`. Review the generated site at the `/brightfolio/` path, then commit the source and the refreshed `docs/` directory together. GitHub Pages publishes from `main` and `/docs`.
 
 The Pages copy uses its own project URL. The existing custom domain is managed separately.
+
+## Reference photography
+
+The [drawing review by Pedro Miranda](https://unsplash.com/photos/3QzMBrvCeyQ) and the [King’s Cross roof by Jessica Jess](https://unsplash.com/photos/LrzgsGbDNYQ) illustrate design and detailing services. Both photographs are used under the [Unsplash License](https://unsplash.com/license). They are separate from the client portfolio.

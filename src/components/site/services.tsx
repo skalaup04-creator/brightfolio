@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { services, type Service } from "@/lib/site-content";
+import { services, servicesCopy, type Service } from "@/lib/site-content";
 import { buildServiceWhatsAppUrl } from "@/lib/site-config";
 import { WhatsAppIcon } from "./brand";
 import { ProjectMedia } from "./project-media";
@@ -16,16 +16,12 @@ export function Services() {
   return (
     <section id="services" className="studio-section bg-surface">
       <div className="container-site">
-        <SectionHeading
-          eyebrow="Our Services"
-          title="Our Expertise"
-          subtitle="Complete creative and technical solutions under one roof."
-        />
+        <SectionHeading {...servicesCopy} />
         <ul className="service-list section-grid">
           {services.map((service, index) => (
             <li key={service.id} id={service.id}>
               <Reveal delay={(index % 3) * 60} className="h-full">
-                <article className="service-card">
+                <article className="service-card" id={service.formerId}>
                   <ProjectMedia src={service.image} alt={service.imageAlt} />
                   <div className="service-body">
                     <h3>{service.title}</h3>
