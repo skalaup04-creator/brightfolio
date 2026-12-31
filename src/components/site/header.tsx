@@ -24,7 +24,7 @@ export function SiteHeader() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 0);
       let current = "#home";
       for (const link of navLinks) {
         const section = document.getElementById(link.href.slice(1));
@@ -66,6 +66,7 @@ export function SiteHeader() {
 
   return (
     <header
+      data-scrolled={scrolled || undefined}
       onClickCapture={(event) => {
         if (
           artwork &&
@@ -89,20 +90,31 @@ export function SiteHeader() {
       )}
     >
       <div className="container-site studio-nav">
-        <button
-          ref={logoButton}
-          className="logo-trigger"
-          type="button"
-          aria-haspopup="dialog"
-          aria-expanded={!!artwork}
-          aria-label={`${artwork ? "Close" : "View"} ${siteConfig.companyName} logo artwork`}
-          onClick={() => {
-            setOpen(false);
-            setArtwork(artwork ? null : createRevealFeedback());
-          }}
-        >
-          <HeaderLogo />
-        </button>
+        {scrolled && !artwork ? (
+          <a
+            className="logo-trigger"
+            href="#home"
+            aria-label={`${siteConfig.companyName} home`}
+            onClick={() => setOpen(false)}
+          >
+            <HeaderLogo />
+          </a>
+        ) : (
+          <button
+            ref={logoButton}
+            className="logo-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={!!artwork}
+            aria-label={`${artwork ? "Close" : "View"} ${siteConfig.companyName} logo artwork`}
+            onClick={() => {
+              setOpen(false);
+              setArtwork(artwork ? null : createRevealFeedback());
+            }}
+          >
+            <HeaderLogo />
+          </button>
+        )}
         {artwork && <LogoReveal feedback={artwork} onDismiss={hideArtwork} />}
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="studio-nav-links">

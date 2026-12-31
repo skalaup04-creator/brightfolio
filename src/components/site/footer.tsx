@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Facebook, Instagram, Linkedin, Youtube, type LucideIcon } from "lucide-react";
+import { ArrowUp, Facebook, Instagram, Linkedin, Youtube, type LucideIcon } from "lucide-react";
 
 import { navLinks, services } from "@/lib/site-content";
 import { buildMailtoUrl, buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
@@ -20,7 +19,9 @@ export function SiteFooter() {
     <footer className="border-t border-ink-foreground/10 bg-ink text-ink-foreground">
       <div className="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div className="lg:col-span-4">
-          <Logo className="h-16 sm:h-20" />
+          <a className="inline-block" href="#home" aria-label={`${siteConfig.companyName} home`}>
+            <Logo className="h-16 sm:h-20" />
+          </a>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-muted">{siteConfig.intro}</p>
         </div>
 
@@ -120,34 +121,19 @@ export function SiteFooter() {
 }
 
 export function FloatingWhatsApp() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const home = document.getElementById("home");
-    const contact = document.getElementById("contact");
-    if (!home || !contact || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(() => {
-      setVisible(
-        home.getBoundingClientRect().bottom <= 0 &&
-          contact.getBoundingClientRect().top >= window.innerHeight,
-      );
-    });
-    observer.observe(home);
-    observer.observe(contact);
-    return () => observer.disconnect();
-  }, []);
-
-  if (!visible) return null;
   return (
-    <a
-      href={buildWhatsAppUrl()}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className="floating-chat fixed bottom-4 right-4 z-30 flex size-12 items-center justify-center rounded-full border border-gold bg-ink text-gold-light shadow-lg transition-colors hover:bg-gold-light hover:text-ink sm:bottom-6 sm:right-6 sm:size-14"
-      style={{ marginBottom: "env(safe-area-inset-bottom)" }}
-    >
-      <WhatsAppIcon className="size-7" />
-    </a>
+    <div className="floating-chat">
+      <a className="back-top" href="#home" aria-label="Back to top" title="Back to top">
+        <ArrowUp aria-hidden="true" />
+      </a>
+      <a
+        href={buildWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+      >
+        <WhatsAppIcon className="size-7" />
+      </a>
+    </div>
   );
 }

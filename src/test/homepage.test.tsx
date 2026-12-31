@@ -2,12 +2,15 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { About } from "@/components/site/about";
+import { SiteHeader } from "@/components/site/header";
+import { FloatingWhatsApp, SiteFooter } from "@/components/site/footer";
+import { PointerHalo } from "@/components/site/pointer-halo";
 import { Hero } from "@/components/site/hero";
 import { Portfolio } from "@/components/site/portfolio";
 import { Process } from "@/components/site/process";
 import { Services } from "@/components/site/services";
 import { buildServiceWhatsAppUrl, buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
-import { designStudies, portfolioItems, services, teklaService } from "@/lib/site-content";
+import { heroCopy, portfolioItems, services, teklaService } from "@/lib/site-content";
 
 describe("Homepage", () => {
   it("presents the workflow as three illustrated steps at the existing process anchor", () => {
@@ -25,96 +28,92 @@ describe("Homepage", () => {
     for (const step of steps) expect(within(step).getByRole("img")).toHaveAccessibleName();
   });
 
-  it("cycles through the studio images while keeping the enquiry and services links", () => {
+  it("keeps one homepage and links directly to each featured service", () => {
     render(<Hero />);
-    const image = screen.getByRole("img");
-    expect(image).toHaveAttribute("alt", designStudies[0].alt);
-    fireEvent.click(screen.getByRole("button", { name: "Previous design study" }));
-    expect(image).toHaveAttribute("alt", designStudies.at(-1)!.alt);
-    fireEvent.click(screen.getByRole("button", { name: "Next design study" }));
-    expect(image).toHaveAttribute("alt", designStudies[0].alt);
-    expect(screen.getByRole("link", { name: "Discuss your project" })).toHaveAttribute(
+    const title = screen.getByRole("heading", { level: 1 });
+    fireEvent.keyDown(title, { key: "ArrowRight" });
+    fireEvent.wheel(title, { deltaY: 80 });
+    expect(title).toHaveTextContent(heroCopy.heading);
+    expect(screen.getByText(heroCopy.description)).toBeInTheDocument();
+    expect(screen.getByRole("img")).toHaveAttribute("alt", heroCopy.imageAlt);
+    expect(screen.queryByRole("button")).toBeNull();
+    for (const link of heroCopy.shortcuts) {
+      expect(screen.getByRole("link", { name: link.label })).toHaveAttribute("href", link.href);
+    }
+    expect(screen.getByRole("link", { name: heroCopy.enquiry })).toHaveAttribute(
       "href",
       buildWhatsAppUrl(),
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "From Concept to Creation. We Bring Ideas to Life.",
-    );
-    expect(screen.getByRole("link", { name: "Explore our services" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: heroCopy.services })).toHaveAttribute(
       "href",
       "#services",
     );
   });
 
-  it("keeps the hero still on scroll and over time until a visitor changes the slide", () => {
+  it("returns home from both logos and the arrow and keeps the reveal at the top", () => {
     vi.useFakeTimers();
-    const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(800);
     try {
-      render(<Hero />);
-      const image = screen.getByRole("img");
-      vi.stubGlobal("scrollY", 140);
+      render(
+        <>
+          <SiteHeader />
+          <Hero />
+          <SiteFooter />
+          <FloatingWhatsApp />
+        </>,
+      );
+      const header = screen.getByRole("banner");
+      const logo = { name: siteConfig.companyName + " home" };
+      expect(screen.getByRole("button", { name: /view .* logo artwork/i })).toBeInTheDocument();
+      expect(header).not.toHaveAttribute("data-scrolled");
+      vi.stubGlobal("scrollY", 1800);
       fireEvent.scroll(window);
-      act(() => vi.advanceTimersByTime(13000));
-      expect(image).toHaveAttribute("alt", designStudies[0].alt);
-      fireEvent.click(screen.getByRole("button", { name: "Next design study" }));
-      act(() => vi.advanceTimersByTime(13000));
-      expect(image).toHaveAttribute("alt", designStudies[1].alt);
-      const nav = screen.getByRole("navigation", { name: "Explore service categories" });
-      expect(
-        within(nav)
-          .getAllByRole("link")
-          .map((link) => link.getAttribute("href")),
-      ).toEqual(["#services", "#graphic-design", "#website-development"]);
+      act(() => vi.advanceTimersByTime(32));
+      expect(header).toHaveAttribute("data-scrolled", "true");
+      expect(within(header).getByRole("link", logo)).toHaveAttribute("href", "#home");
+      expect(within(screen.getByRole("contentinfo")).getByRole("link", logo)).toHaveAttribute(
+        "href",
+        "#home",
+      );
+      expect(screen.getByRole("link", { name: "Back to top" })).toHaveAttribute("href", "#home");
+      vi.stubGlobal("scrollY", 0);
+      fireEvent.scroll(window);
+      act(() => vi.advanceTimersByTime(32));
+      expect(header).not.toHaveAttribute("data-scrolled");
+      expect(screen.getByRole("button", { name: /view .* logo artwork/i })).toBeInTheDocument();
     } finally {
-      height.mockRestore();
       vi.unstubAllGlobals();
       vi.useRealTimers();
     }
   });
 
-  it("pairs each slide with distinct copy and the correct destination", () => {
-    render(<Hero />);
-    const titles = new Set<string | null>();
-    const descriptions = new Set<string>();
-    const next = screen.getByRole("button", { name: "Next design study" });
-    for (const { copy, service } of designStudies) {
-      titles.add(screen.getByRole("heading", { level: 1 }).textContent);
-      descriptions.add(screen.getByText(copy.description).textContent!);
-      expect(screen.getByRole("link", { name: copy.services })).toHaveAttribute(
-        "href",
-        service ? `#${service.id}` : "#services",
-      );
-      expect(screen.getByRole("link", { name: copy.enquiry })).toHaveAttribute(
-        "href",
-        service ? buildServiceWhatsAppUrl(service.title) : buildWhatsAppUrl(),
-      );
-      fireEvent.click(next);
+  it("traces the mouse in both directions, fades at rest and ignores touch", () => {
+    vi.useFakeTimers();
+    const media = window.matchMedia("");
+    const matcher = vi
+      .spyOn(window, "matchMedia")
+      .mockImplementation((query) => ({ ...media, matches: query.includes("any-hover") }));
+    try {
+      const { container } = render(<PointerHalo />);
+      const path = container.querySelector(".pointer-current path")!;
+      const move = (x: number, pointerType = "mouse") => {
+        const event = new MouseEvent("pointermove", { clientX: x, clientY: 350, bubbles: true });
+        Object.defineProperty(event, "pointerType", { value: pointerType });
+        fireEvent(document.body, event);
+        act(() => vi.advanceTimersByTime(20));
+      };
+      move(800);
+      move(650);
+      expect(path.getAttribute("d")).toMatch(/^M 650 350 L .*800.0 /);
+      move(705);
+      expect(path.getAttribute("d")).toMatch(/^M 705 350 L .*650.0 /);
+      act(() => vi.advanceTimersByTime(300));
+      expect(path).not.toHaveAttribute("d");
+      move(220, "touch");
+      expect(path).not.toHaveAttribute("d");
+    } finally {
+      matcher.mockRestore();
+      vi.useRealTimers();
     }
-    expect(titles.size).toBe(designStudies.length);
-    expect(descriptions.size).toBe(designStudies.length);
-  });
-
-  it("limits key actions to the visible hero and wheel actions to its arrow buttons", () => {
-    render(<Hero />);
-    const region = screen.getByRole("region");
-    const rect = region.getBoundingClientRect();
-    const bounds = vi
-      .spyOn(region, "getBoundingClientRect")
-      .mockReturnValue({ ...rect, top: 0, bottom: 900 });
-    const image = screen.getByRole("img");
-    fireEvent.keyDown(document.body, { key: "ArrowLeft" });
-    expect(image).toHaveAttribute("alt", designStudies.at(-1)!.alt);
-    fireEvent.keyDown(document.body, { key: "ArrowRight" });
-    fireEvent.keyDown(document.body, { key: "ArrowRight", ctrlKey: true });
-    expect(fireEvent.wheel(region, { deltaY: 120 })).toBe(true);
-    expect(image).toHaveAttribute("alt", designStudies[0].alt);
-    const next = screen.getByRole("button", { name: "Next design study" });
-    expect(fireEvent.wheel(next, { deltaY: 120 })).toBe(false);
-    expect(image).toHaveAttribute("alt", designStudies[1].alt);
-    bounds.mockReturnValue({ ...rect, top: -950, bottom: -50 });
-    fireEvent.keyDown(document.body, { key: "ArrowLeft" });
-    expect(image).toHaveAttribute("alt", designStudies[1].alt);
-    bounds.mockRestore();
   });
 
   it("keeps enquiries separate from recipient-free sharing links for every service", () => {
@@ -153,7 +152,7 @@ describe("Homepage", () => {
     }
   });
 
-  it("links the second study and studio introduction to the Tekla service", () => {
+  it("links the technical shortcut and studio introduction to the Tekla service", () => {
     render(
       <>
         <Hero />
@@ -161,17 +160,11 @@ describe("Homepage", () => {
         <Services />
       </>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Next design study" }));
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Tekla Structures/);
     const card = document.getElementById("tekla-structures")!;
     expect(within(card).getByRole("heading")).toHaveTextContent("Tekla Structures Design");
-    for (const name of ["View service", "Explore steel detailing"]) {
+    for (const name of [heroCopy.shortcuts[0].label, "Explore steel detailing"]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute("href", "#tekla-structures");
     }
-    expect(screen.getByRole("link", { name: "Discuss steelwork" })).toHaveAttribute(
-      "href",
-      buildServiceWhatsAppUrl(teklaService.title),
-    );
     expect(teklaService.deliverables.join(" ")).toContain("fabrication drawings");
   });
 
