@@ -57,15 +57,54 @@ export function LogoReveal({ feedback, onDismiss }: RevealProps) {
     blocked.forEach((node) => {
       node.inert = true;
     });
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onDismiss();
-    };
-    window.addEventListener("keydown", escape);
+    const controller = new AbortController();
+    const options = { signal: controller.signal, passive: true };
+    const keys = ["Escape", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"];
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        if (!e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && keys.includes(e.key)) {
+          e.preventDefault();
+          onDismiss();
+        }
+      },
+      { signal: controller.signal },
+    );
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (!e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) onDismiss();
+      },
+      options,
+    );
+    // Ignore pinch zoom and short taps on the interactive artwork.
+    let start: Touch | undefined;
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        start = e.touches.length === 1 ? e.touches[0] : undefined;
+      },
+      options,
+    );
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        const point = e.touches[0];
+        if (!start || !point || e.touches.length !== 1) return;
+        const dy = Math.abs(point.clientY - start.clientY);
+        if (dy > 24 && dy > Math.abs(point.clientX - start.clientX)) {
+          start = undefined;
+          onDismiss();
+        }
+      },
+      options,
+    );
+    window.addEventListener("scroll", onDismiss, options);
     return () => {
       blocked.forEach((node) => {
         node.inert = false;
       });
-      window.removeEventListener("keydown", escape);
+      controller.abort();
     };
   }, [onDismiss]);
 
