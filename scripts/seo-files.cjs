@@ -107,7 +107,11 @@ function generated(folder, previous = {}, date = today()) {
     "",
     "## Service areas",
     "",
-    countries.join(" and ") + ". UAE coverage includes " + regions.join(", ") + ".",
+    "Remote project support: " +
+      new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(countries) +
+      ". UAE coverage includes " +
+      regions.join(", ") +
+      ".",
     "",
     "## Services",
     "",

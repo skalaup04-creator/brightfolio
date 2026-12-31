@@ -68,7 +68,7 @@ export const aboutCopy = {
   caption: "Drawing review",
   imageLabel: "Design process",
   intro:
-    "We design exhibition stands and shopfronts across the UAE and prepare AutoCAD shop drawings for contractors and fabricators.",
+    "We design exhibition stands and shopfronts across the UAE and prepare AutoCAD shop drawings for contractors and fabricators. We also provide remote design and detailing support to businesses across the GCC, Europe, the USA, Canada and Australia.",
   detail:
     "We model steel frames in Tekla Structures and detail how signs, lighting and joinery fit together. Our graphic and web designers carry the same identity from your shopfront to your website.",
   portfolio: "View our work",
