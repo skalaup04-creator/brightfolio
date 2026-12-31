@@ -72,6 +72,51 @@ describe("Homepage", () => {
     }
   });
 
+  it("pairs each slide with distinct copy and the correct destination", () => {
+    render(<Hero />);
+    const titles = new Set<string | null>();
+    const descriptions = new Set<string>();
+    const next = screen.getByRole("button", { name: "Next design study" });
+    for (const { copy, service } of designStudies) {
+      titles.add(screen.getByRole("heading", { level: 1 }).textContent);
+      descriptions.add(screen.getByText(copy.description).textContent!);
+      expect(screen.getByRole("link", { name: copy.services })).toHaveAttribute(
+        "href",
+        service ? `#${service.id}` : "#services",
+      );
+      expect(screen.getByRole("link", { name: copy.enquiry })).toHaveAttribute(
+        "href",
+        service ? buildServiceWhatsAppUrl(service.title) : buildWhatsAppUrl(),
+      );
+      fireEvent.click(next);
+    }
+    expect(titles.size).toBe(designStudies.length);
+    expect(descriptions.size).toBe(designStudies.length);
+  });
+
+  it("limits key actions to the visible hero and wheel actions to its arrow buttons", () => {
+    render(<Hero />);
+    const region = screen.getByRole("region");
+    const rect = region.getBoundingClientRect();
+    const bounds = vi
+      .spyOn(region, "getBoundingClientRect")
+      .mockReturnValue({ ...rect, top: 0, bottom: 900 });
+    const image = screen.getByRole("img");
+    fireEvent.keyDown(document.body, { key: "ArrowLeft" });
+    expect(image).toHaveAttribute("alt", designStudies.at(-1)!.alt);
+    fireEvent.keyDown(document.body, { key: "ArrowRight" });
+    fireEvent.keyDown(document.body, { key: "ArrowRight", ctrlKey: true });
+    expect(fireEvent.wheel(region, { deltaY: 120 })).toBe(true);
+    expect(image).toHaveAttribute("alt", designStudies[0].alt);
+    const next = screen.getByRole("button", { name: "Next design study" });
+    expect(fireEvent.wheel(next, { deltaY: 120 })).toBe(false);
+    expect(image).toHaveAttribute("alt", designStudies[1].alt);
+    bounds.mockReturnValue({ ...rect, top: -950, bottom: -50 });
+    fireEvent.keyDown(document.body, { key: "ArrowLeft" });
+    expect(image).toHaveAttribute("alt", designStudies[1].alt);
+    bounds.mockRestore();
+  });
+
   it("keeps enquiries separate from recipient-free sharing links for every service", () => {
     render(<Services />);
     for (const service of services) {
