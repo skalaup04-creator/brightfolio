@@ -2252,8 +2252,8 @@
 /* Responsive hero: consistent slide typography and fixed visual alignment.
    Prefer a full first screen on desktop; allow natural scrolling on compact screens. */
 .hero-stage {
-  --hero-heading-size: clamp(2.55rem, min(4.7vw, 7.25svh), 5.5rem);
-  --hero-description-size: clamp(1rem, min(1.2vw, 2.3svh), 1.35rem);
+  --hero-heading-size: clamp(2.9rem, min(5.3vw, 8.1svh), 6.1rem);
+  --hero-description-size: clamp(1.125rem, min(1.35vw, 2.6svh), 1.5rem);
   --hero-description-gap: clamp(0.8rem, 2.1svh, 1.5rem);
 }
 #studio-title {
@@ -2276,7 +2276,7 @@
   min-width: 0;
   min-height: clamp(46px, 5.7svh, 64px);
   padding: 0.65em clamp(0.9rem, 1.5vw, 1.6rem);
-  font-size: clamp(0.83rem, 1vw, 1.12rem);
+  font-size: clamp(0.95rem, 1.1vw, 1.22rem);
   text-align: center;
   white-space: normal;
 }
@@ -2293,7 +2293,7 @@
 }
 .hero-title {
   min-width: 0;
-  font-size: clamp(0.88rem, 1.05vw, 1.35rem);
+  font-size: clamp(0.98rem, 1.2vw, 1.46rem);
   line-height: 1.3;
   padding-left: clamp(0.55rem, 1vw, 1.1rem);
   overflow-wrap: anywhere;
@@ -2322,7 +2322,7 @@
 }
 @media (min-width: 681px) and (max-width: 940px) {
   .hero-stage {
-    --hero-heading-size: clamp(2.6rem, 6vw, 3.75rem);
+    --hero-heading-size: clamp(2.9rem, 6.6vw, 4.15rem);
   }
   .hero-copy { max-width: min(100%, 77vw); }
   .hero-shortcut { grid-template-rows: auto 1fr; align-items: start; }
@@ -2334,30 +2334,39 @@
 }
 @media (max-width: 680px) {
   .hero-stage {
-    --hero-heading-size: clamp(1.8rem, 7.6vw, 2.75rem);
-    --hero-description-size: 1rem;
+    --hero-heading-size: clamp(2rem, 8.4vw, 3rem);
+    --hero-description-size: 1.125rem;
     --hero-description-gap: 0.9rem;
   }
   .hero-copy { padding-bottom: 1.4rem; max-width: 100%; }
   .hero-message {
-    min-block-size: calc(3.21 * var(--hero-heading-size) + var(--hero-description-gap) + 9 * var(--hero-description-size));
+    min-block-size: calc(3.21 * var(--hero-heading-size) + var(--hero-description-gap) + 12 * var(--hero-description-size));
   }
   #studio-title span { white-space: normal; }
   .hero-copy .hero-actions { margin-top: 1rem; }
-  .hero-actions .hero-action { padding-inline: 0.5rem; font-size: clamp(0.8rem, 2.8vw, 1rem); }
+  .hero-actions .hero-action { padding-inline: 0.5rem; font-size: clamp(0.95rem, 3.05vw, 1.125rem); }
   .hero-shortcuts { grid-template-columns: minmax(0, 1fr); }
   .hero-shortcut { min-height: 65px; padding-inline: 0.75rem; padding-right: 1rem; }
-  .hero-title { padding-left: 0.55rem; font-size: clamp(0.85rem, 3.4vw, 1rem); }
+  .hero-title { padding-left: 0.55rem; font-size: clamp(0.95rem, 3.65vw, 1.125rem); }
   .hero-pict { width: 34px; }
   .hero-go { width: 32px; }
 }
 @media (max-height: 640px) and (min-width: 681px) {
   .hero-stage {
-    --hero-heading-size: clamp(2.05rem, min(4.4vw, 6.9svh), 3.65rem);
-    --hero-description-size: clamp(0.88rem, 2.3svh, 1rem);
+    --hero-heading-size: clamp(2.25rem, min(4.8vw, 7.5svh), 4rem);
+    --hero-description-size: clamp(1rem, 2.5svh, 1.125rem);
     padding-bottom: 2.25rem;
     gap: 0.5rem;
   }
   .hero-copy { padding-block: 0.5rem; }
   .hero-shortcut { min-height: 62px; }
+}
+
+#home .study-caption { font-size: clamp(0.95rem, 1.06vw, 1.125rem); }
+#home .study-count { font-size: 0.9rem; }
+#home .study-count b { font-size: 1.05rem; }
+@media (max-width: 350px) {
+  .hero-message {
+    min-block-size: calc(4.28 * var(--hero-heading-size) + var(--hero-description-gap) + 13.5 * var(--hero-description-size));
+  }
 }
