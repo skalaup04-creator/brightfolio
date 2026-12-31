@@ -206,10 +206,15 @@ describe("Homepage", () => {
       expect(path.getAttribute("d")).toMatch(/^M 650 350 L .*800.0 /);
       expect(Number(path.closest("svg")?.style.opacity)).toBeGreaterThan(0.8);
       expect(path).toHaveAttribute("stroke-width", "4.5");
+      const stars = Array.from(container.querySelectorAll(".pointer-spark"));
+      expect(
+        stars.filter((star) => Number(star.getAttribute("opacity")) > 0).length,
+      ).toBeGreaterThan(5);
       move(705);
       expect(path.getAttribute("d")).toMatch(/^M 705 350 L .*650.0 /);
       act(() => vi.advanceTimersByTime(300));
       expect(path).not.toHaveAttribute("d");
+      expect(stars.every((star) => Number(star.getAttribute("opacity")) === 0)).toBe(true);
       move(220, "touch");
       expect(path).not.toHaveAttribute("d");
     } finally {
