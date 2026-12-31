@@ -25,6 +25,7 @@ export function LogoSparks() {
   useEffect(() => {
     const layer = canvas.current!;
     const art = layer.parentElement!;
+    const trigger = art.closest(".studio-nav")?.querySelector<HTMLButtonElement>(".logo-trigger");
     const ctx = layer.getContext("2d");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!ctx) return;
@@ -115,7 +116,7 @@ export function LogoSparks() {
     };
     const leave = () => {
       hovering = false;
-      if (pointer) wake(350);
+      wake(350);
     };
     const move = (event: PointerEvent) => {
       if (reduced.matches) return;
@@ -139,6 +140,26 @@ export function LogoSparks() {
     };
     const controller = new AbortController();
     const options = { passive: true, signal: controller.signal };
+    const overHeader = () => {
+      pointer = null;
+      hovering = true;
+      wake(1250);
+    };
+    trigger?.addEventListener(
+      "pointerenter",
+      (event) => {
+        if (event.pointerType === "mouse") overHeader();
+      },
+      options,
+    );
+    trigger?.addEventListener(
+      "pointerleave",
+      () => {
+        if (hovering) leave();
+      },
+      options,
+    );
+    if (trigger?.matches(":hover") && window.matchMedia("(any-hover: hover)").matches) overHeader();
     art.addEventListener("pointermove", move, options);
     art.addEventListener("pointerdown", move, options);
     art.addEventListener(

@@ -55,7 +55,7 @@ export function HeaderLogo() {
       if (
         event.pointerType !== "mouse" ||
         !media.matches ||
-        document.querySelector('[role="dialog"]')
+        document.querySelector('[role="dialog"]:not(.logo-reveal)')
       ) {
         if (near || frame) clear();
         return;

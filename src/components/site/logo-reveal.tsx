@@ -1,92 +1,101 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useState, useRef } from "react";
 import { X } from "lucide-react";
 import { logo, logoReveal } from "@/lib/site-content";
 import { siteConfig } from "@/lib/site-config";
+import { burnReveal } from "./burn-reveal";
 import { LogoSparks } from "./logo-sparks";
 
 type RevealProps = {
-  origin: { x: number; y: number };
   onDismiss: () => void;
 };
 
-export function LogoReveal({ origin, onDismiss }: RevealProps) {
-  const modal = useRef<HTMLDialogElement>(null);
+export function LogoReveal({ onDismiss }: RevealProps) {
   const [state, setState] = useState<"loading" | "ready" | "fallback">("loading");
-  const closing = useRef(false);
 
+  const scene = useRef<HTMLDivElement>(null);
+  const edge = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const dialog = modal.current!;
-    if (!dialog.open) dialog.showModal();
+    return state === "ready" ? burnReveal(scene.current!, edge.current!) : undefined;
+  }, [state]);
+
+  // Reserve space only for a pre-existing scrollbar so the fixed navigation never shifts.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const { overflow, scrollbarGutter } = root.style;
+    if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = "stable";
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = overflow;
+      root.style.scrollbarGutter = scrollbarGutter;
+    };
   }, []);
 
-  const dismiss = () => {
-    const dialog = modal.current!;
-    if (closing.current) return;
-    closing.current = true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !dialog.animate) {
-      dialog.close();
-      return;
-    }
-    const exit = dialog.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 220,
-      easing: "ease-in",
-      fill: "forwards",
-    });
-    exit.finished.then(
-      () => dialog.close(),
-      () => dialog.close(),
+  // Leave header navigation available while the artwork covers the page below it.
+  useEffect(() => {
+    const behind = document.querySelectorAll<HTMLElement>(
+      "#main-content, footer, .floating-chat, .skip-link",
     );
-  };
+    const blocked = Array.from(behind).filter((node) => !node.inert);
+    blocked.forEach((node) => {
+      node.inert = true;
+    });
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onDismiss();
+    };
+    window.addEventListener("keydown", escape);
+    return () => {
+      blocked.forEach((node) => {
+        node.inert = false;
+      });
+      window.removeEventListener("keydown", escape);
+    };
+  }, [onDismiss]);
 
   return (
-    <dialog
-      ref={modal}
+    <div
       className="logo-reveal"
       role="dialog"
       aria-label={`${siteConfig.companyName} logo`}
-      style={{ "--reveal-x": origin.x + "px", "--reveal-y": origin.y + "px" } as CSSProperties}
-      onCancel={(event) => {
-        event.preventDefault();
-        dismiss();
-      }}
-      onClose={onDismiss}
       onClick={(event) => {
-        if (event.target === event.currentTarget) dismiss();
+        if (event.target === event.currentTarget || event.target === scene.current) onDismiss();
       }}
     >
-      <div className="reveal-art" data-status={state}>
-        <img
-          src={state === "fallback" ? logo : logoReveal}
-          alt={`${siteConfig.companyName} — Web & Design Services`}
-          width={1468}
-          height={704}
-          draggable={false}
-          onLoad={() => setState((current) => (current === "loading" ? "ready" : current))}
-          onError={() => setState("fallback")}
-        />
-        {state === "ready" && (
-          <>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1468 704"
-              className="reveal-trace"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-            >
-              <path
-                pathLength="1"
-                d="M302 455 V365 H381 V291 H454 L493 248 L477 229 L547 215 L538 286 L519 270 L466 324 H414 V399 H335 V455 H302"
-              />
-              <path pathLength="1" d="M270 508 H1195" />
-            </svg>
-            <LogoSparks />
-          </>
-        )}
+      <div ref={scene} className="reveal-scene" data-status={state}>
+        <div className="reveal-art" data-status={state}>
+          <img
+            src={state === "fallback" ? logo : logoReveal}
+            alt={`${siteConfig.companyName} — Web & Design Services`}
+            width={1468}
+            height={704}
+            draggable={false}
+            onLoad={() => setState((current) => (current === "loading" ? "ready" : current))}
+            onError={() => setState("fallback")}
+          />
+          {state === "ready" && (
+            <>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 1468 704"
+                className="reveal-trace"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+              >
+                <path
+                  pathLength="1"
+                  d="M302 455 V365 H381 V291 H454 L493 248 L477 229 L547 215 L538 286 L519 270 L466 324 H414 V399 H335 V455 H302"
+                />
+                <path pathLength="1" d="M270 508 H1195" />
+              </svg>
+              <LogoSparks />
+            </>
+          )}
+        </div>
       </div>
-      <button type="button" aria-label="Close logo" className="reveal-close" onClick={dismiss}>
+      <canvas ref={edge} aria-hidden="true" className="reveal-fire" />
+      <button type="button" aria-label="Close logo" className="reveal-close" onClick={onDismiss}>
         <X size={20} aria-hidden="true" />
       </button>
-    </dialog>
+    </div>
   );
 }

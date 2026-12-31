@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,11 @@ import { LogoReveal } from "./logo-reveal";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const logoButton = useRef<HTMLButtonElement>(null);
-  const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
+  const [artwork, setArtwork] = useState(false);
+  const hideArtwork = useCallback(() => {
+    setArtwork(false);
+    logoButton.current?.focus({ preventScroll: true });
+  }, []);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
 
@@ -61,6 +65,14 @@ export function SiteHeader() {
 
   return (
     <header
+      onClickCapture={(event) => {
+        if (
+          artwork &&
+          event.target instanceof Element &&
+          event.target.closest('a[href^="#"], #menu-toggle')
+        )
+          setArtwork(false);
+      }}
       onBlur={(event) => {
         if (
           open &&
@@ -77,24 +89,16 @@ export function SiteHeader() {
           className="logo-trigger"
           type="button"
           aria-haspopup="dialog"
-          aria-label={`View ${siteConfig.companyName} logo full screen`}
-          onClick={({ currentTarget }) => {
+          aria-expanded={artwork}
+          aria-label={`${artwork ? "Close" : "View"} ${siteConfig.companyName} logo artwork`}
+          onClick={() => {
             setOpen(false);
-            const box = currentTarget.getBoundingClientRect();
-            setOrigin({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+            setArtwork((visible) => !visible);
           }}
         >
           <HeaderLogo />
         </button>
-        {origin && (
-          <LogoReveal
-            origin={origin}
-            onDismiss={() => {
-              setOrigin(null);
-              logoButton.current?.focus({ preventScroll: true });
-            }}
-          />
-        )}
+        {artwork && <LogoReveal onDismiss={hideArtwork} />}
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="studio-nav-links">
             {navLinks.map((link) => (

@@ -40,7 +40,7 @@ export function PointerHalo() {
     const feedback = (event: MouseEvent) => {
       if (reduced.matches || !(event.target instanceof Element)) return;
       const control = event.target.closest<HTMLElement>("button, a[href]");
-      if (!control?.animate) return;
+      if (!control?.animate || control.matches(".logo-trigger")) return;
       if (control.matches(".service-share")) {
         control.animate(
           [

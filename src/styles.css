@@ -1747,7 +1747,7 @@
   .study-controls button:last-child:hover svg { transform: translateX(2px); }
 }
 
-/* The logo opens in the native modal layer. Keep the slide beneath it stationary. */
+/* Reveal the artwork below the fixed navigation without displacing the current slide. */
 .logo-trigger {
   cursor: pointer;
   border-radius: .375rem;
@@ -1757,36 +1757,37 @@
   outline: 2px solid var(--gold-light);
   outline-offset: 4px;
 }
-html:has(.logo-reveal[open]) {
-  overflow: hidden;
-}
-.studio-nav:has(.logo-reveal[open]) .header-mark * {
-  animation-play-state: paused;
-}
 .logo-reveal {
   position: fixed;
-  inset: 0;
+  inset: calc(var(--header-height) + 1px) 0 0;
+  container-type: size;
   margin: 0;
   padding: 0;
   border: 0;
   width: 100%;
-  height: 100%;
-  height: 100dvh;
+  height: auto;
   max-width: none;
   max-height: none;
   overflow: hidden;
   overscroll-behavior: contain;
   color: var(--ink-foreground);
-  background: radial-gradient(ellipse closest-side, #271e10, #000);
+  background: transparent;
   isolation: isolate;
 }
-.logo-reveal[open] {
+.reveal-fire, .reveal-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.reveal-fire {
+  pointer-events: none;
+}
+.reveal-scene {
+  background: radial-gradient(ellipse closest-side, #271e10, #000);
   display: grid;
   place-items: center;
   grid-template-columns: minmax(0, 1fr);
-}
-.logo-reveal::backdrop {
-  background: transparent;
 }
 .reveal-close {
   position: absolute;
@@ -1810,13 +1811,13 @@ html:has(.logo-reveal[open]) {
 .reveal-art {
   position: relative;
   width: min(104vw, 222vh);
-  width: min(104vw, 222dvh);
+  width: min(104vw, 222cqh);
   aspect-ratio: 1468 / 704;
   user-select: none;
   touch-action: pinch-zoom;
 }
 @media (aspect-ratio < 4/3) {
-  .reveal-art { width: min(142vw, 173dvh); }
+  .reveal-art { width: min(142vw, 173cqh); }
 }
 .reveal-art img,
 .reveal-sparks,
@@ -1853,15 +1854,6 @@ html:has(.logo-reveal[open]) {
 .reveal-sparks {
   mix-blend-mode: screen;
 }
-@keyframes reveal-open {
-  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
-  to { clip-path: circle(145vmax at var(--reveal-x) var(--reveal-y)); }
-}
-@keyframes reveal-ignite {
-  from { opacity: 0; transform: scale(.93); }
-  58% { opacity: 1; }
-  to { opacity: 1; transform: scale(1); }
-}
 @keyframes reveal-current {
   0% { stroke-dashoffset: 1; opacity: 0; }
   14% { opacity: 1; }
@@ -1874,18 +1866,15 @@ html:has(.logo-reveal[open]) {
   100% { transform: translateX(50%) skewX(-22deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .logo-reveal[open] {
-    animation: reveal-open .68s cubic-bezier(.4,0,.15,1);
-  }
-  .reveal-art[data-status="ready"] {
-    animation: reveal-ignite 1.1s cubic-bezier(.19,1,.22,1) both;
+  .reveal-scene:not([data-status="fallback"]) {
+    clip-path: inset(100% 100% 0 0);
   }
   .reveal-trace { opacity: 1; }
   .reveal-trace path {
     stroke-dasharray: 1;
-    animation: reveal-current .83s .26s ease-in-out both;
+    animation: reveal-current .79s .72s ease-in-out both;
   }
-  .reveal-trace path:last-child { animation-delay: .78s; }
+  .reveal-trace path:last-child { animation-delay: 1.03s; }
   .reveal-art[data-status="ready"]::after {
     content: "";
     position: absolute;
@@ -1894,7 +1883,7 @@ html:has(.logo-reveal[open]) {
     background: linear-gradient(90deg, transparent 43%, #ffe29588 49%, #fff9db 50%, transparent 57%);
     mask-image: linear-gradient(transparent, black 30%, black 65%, transparent);
     mix-blend-mode: overlay;
-    animation: reveal-glint 1.35s .52s ease-in-out both;
+    animation: reveal-glint 1.35s .93s ease-in-out both;
   }
   .reveal-close { transition: color .2s, border-color .2s, box-shadow .2s; }
 }
