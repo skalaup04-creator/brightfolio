@@ -1,6 +1,6 @@
-// A short wash of gold follows real movement and fades out at rest.
+// A bright gold current follows real movement and fades out at rest.
 type Sample = { x: number; y: number; time: number };
-const lifetime = 155;
+const lifetime = 210;
 
 export function pointerCurrent(layer: SVGSVGElement) {
   const line = layer.querySelector("path")!;
@@ -23,7 +23,7 @@ export function pointerCurrent(layer: SVGSVGElement) {
     while (points.length > 1 && now - points[points.length - 1]!.time >= lifetime) points.pop();
 
     layer.setAttribute("viewBox", `${head.x - 90} ${head.y - 90} 180 180`);
-    layer.style.opacity = String(0.46 * (1 - age / lifetime));
+    layer.style.opacity = String(0.96 * (1 - age / lifetime));
     let d = `M ${head.x} ${head.y}`;
     // Round each turn without inventing any displacement around the pointer.
     if (points.length > 1) {

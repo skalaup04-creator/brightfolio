@@ -1927,8 +1927,9 @@
   width: 180px;
   height: 180px;
   opacity: 0;
-  filter: blur(1.8px);
-  mask-image: radial-gradient(circle, transparent 10px, black 14px, transparent 72px);
+  color: oklch(0.97 0.079 88);
+  filter: drop-shadow(0 0 2px oklch(0.91 0.16 85)) drop-shadow(0 0 7px oklch(0.84 0.19 72 / 0.95));
+  mask-image: radial-gradient(circle, transparent 10px, black 14px, black 42px, transparent 84px);
 }
 .pointer-halo {
   width: 24px;

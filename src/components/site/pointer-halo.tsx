@@ -83,7 +83,7 @@ export function PointerHalo() {
   return (
     <div ref={layer} className="pointer-layer" aria-hidden="true">
       <svg ref={trail} className="pointer-current" focusable="false">
-        <path fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <path fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
       </svg>
       <div className="pointer-halo" />
     </div>
