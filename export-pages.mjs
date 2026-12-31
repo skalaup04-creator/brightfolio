@@ -10,7 +10,7 @@ const staging = '.output/pages'
 await rm(staging, { recursive: true, force: true })
 await mkdir(staging, { recursive: true })
 const pages = (await readdir(source, {recursive:true})).filter(name => name.endsWith('.html') && !name.startsWith('assets/'))
-for (const name of [...pages, 'assets', 'favicon.svg', 'og-image.jpg', 'manrope-license.txt', 'newsreader-license.txt', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
+for (const name of [...pages, 'assets', 'favicon.svg', 'og-image.jpg', 'manrope-license.txt', 'newsreader-license.txt', 'greeting-calendar.json', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
   await cp(join(source, name), join(staging, name), { recursive: true })
 }
 // Rebuild the sitemap and machine-readable overview from the finished HTML.

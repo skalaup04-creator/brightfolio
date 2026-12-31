@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { burnReveal } from "./burn-reveal";
 import type { RevealFeedback } from "./reveal-feedback";
 import { LogoSparks } from "./logo-sparks";
+import { RevealGreeting } from "./reveal-greeting";
 
 type RevealProps = {
   feedback: RevealFeedback;
@@ -149,6 +150,7 @@ export function LogoReveal({ feedback, onDismiss }: RevealProps) {
             </>
           )}
         </div>
+        <RevealGreeting />
       </div>
       <canvas ref={edge} aria-hidden="true" className="reveal-fire" />
       <button

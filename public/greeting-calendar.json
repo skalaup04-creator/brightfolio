@@ -1,0 +1,26 @@
+{
+  "timezone": "Asia/Dubai",
+  "events": [
+    {
+      "event": "lunarNewYear",
+      "start": "2027-02-06",
+      "end": "2027-02-08",
+      "confirmed": true,
+      "source": "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+    },
+    {
+      "event": "holi",
+      "start": "2027-03-23",
+      "end": "2027-03-23",
+      "confirmed": true,
+      "source": "https://www.iirs.gov.in/holidaycalender/"
+    },
+    {
+      "event": "diwali",
+      "start": "2027-10-29",
+      "end": "2027-10-29",
+      "confirmed": true,
+      "source": "https://www.iirs.gov.in/holidaycalender/"
+    }
+  ]
+}

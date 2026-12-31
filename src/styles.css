@@ -2370,3 +2370,65 @@
     min-block-size: calc(4.28 * var(--hero-heading-size) + var(--hero-description-gap) + 13.5 * var(--hero-description-size));
   }
 }
+
+/* The greeting belongs only to the opened logo reveal, not to the homepage. */
+.reveal-scene {
+  --greeting-reserve: clamp(8rem, 26cqh, 12rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-block: clamp(2.65rem, 6cqh, 3.6rem) clamp(0.8rem, 3cqh, 2rem);
+}
+.reveal-art {
+  width: min(104vw, max(8rem, calc(208.5cqh - 2.085 * var(--greeting-reserve))));
+}
+@media (aspect-ratio < 4/3) {
+  .reveal-art { width: min(142vw, max(8rem, calc(208.5cqh - 2.085 * var(--greeting-reserve)))); }
+}
+.reveal-greeting {
+  width: min(90vw, 48rem);
+  padding-inline: 0.7rem;
+  text-align: center;
+  color: var(--gold-light);
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+.reveal-greeting-title {
+  font: 400 clamp(1.4rem, 3.35vw, 2.65rem)/1.12 "Times New Roman", Times, serif;
+  color: var(--gold-light);
+  letter-spacing: 0.012em;
+  text-wrap: balance;
+  text-shadow: 0 0 22px oklch(0.78 0.15 79 / 0.24);
+}
+.reveal-greeting-message {
+  margin-top: 0.5rem;
+  font: 400 clamp(0.95rem, 1.55vw, 1.18rem)/1.4 Manrope, ui-sans-serif, sans-serif;
+  color: oklch(0.94 0.04 86);
+  text-wrap: balance;
+}
+@media (max-height: 500px) {
+  .reveal-scene { --greeting-reserve: clamp(7.5rem, 38cqh, 10rem); padding-block: 2.35rem 0.6rem; }
+  .reveal-greeting-title { font-size: clamp(1.2rem, 3vw, 1.7rem); }
+  .reveal-greeting-message { margin-top: 0.25rem; font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-scene[data-status="ready"] .reveal-greeting { animation: greeting-appear .6s 1.15s ease-out both; }
+  @keyframes greeting-appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .reveal-scene {
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: clamp(0.65rem, 2cqh, 1.25rem);
+  }
+}
+/* Bring the greeting into the feathered lower margin of the artwork. */
+.reveal-greeting { top: calc(-1 * clamp(1rem, 14cqh, 6rem)); }
+@media (max-width: 680px) and (orientation: portrait) {
+  .reveal-greeting { top: calc(-1 * clamp(0.9rem, 4cqh, 2rem)); }
+}
+@media (max-height: 500px) {
+  .reveal-greeting { top: calc(-1 * clamp(0.5rem, 4cqh, 1rem)); }
+}
