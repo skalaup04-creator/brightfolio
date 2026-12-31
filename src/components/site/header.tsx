@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { navLinks } from "@/lib/site-content";
@@ -8,6 +8,36 @@ import { cn } from "@/lib/utils";
 import { HeaderLogo } from "./header-logo";
 import { createRevealFeedback, type RevealFeedback } from "./reveal-feedback";
 import { LogoReveal } from "./logo-reveal";
+
+function ThemeToggle() {
+  const [light, setLight] = useState(false);
+  useEffect(() => {
+    setLight(document.documentElement.dataset["theme"] === "light");
+  }, []);
+
+  const label = light ? "Switch to dark mode" : "Switch to light mode";
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        const next = light ? "dark" : "light";
+        document.documentElement.dataset["theme"] = next;
+        setLight(!light);
+        try {
+          localStorage.setItem("skalaup-theme", next);
+        } catch {
+          // Keep the switch working even when this browser blocks storage.
+        }
+      }}
+    >
+      <Sun aria-hidden="true" size={19} strokeWidth={1.7} />
+      <Moon aria-hidden="true" size={19} strokeWidth={1.7} />
+    </button>
+  );
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -127,7 +157,8 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="header-tools flex items-center gap-2">
+          <ThemeToggle />
           <Button asChild variant="outlineLight" className="studio-nav-cta talk-effect">
             <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               Let’s talk <ArrowUpRight />

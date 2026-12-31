@@ -130,8 +130,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Restore the visitor's explicit choice before painting. First visits use charcoal. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("skalaup-theme")==="light")document.documentElement.dataset.theme="light"}catch{}',
+          }}
+        />
         <HeadContent />
       </head>
       <body>
