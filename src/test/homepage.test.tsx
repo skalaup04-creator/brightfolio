@@ -204,6 +204,8 @@ describe("Homepage", () => {
       move(800);
       move(650);
       expect(path.getAttribute("d")).toMatch(/^M 650 350 L .*800.0 /);
+      expect(Number(path.closest("svg")?.style.opacity)).toBeGreaterThan(0.8);
+      expect(path).toHaveAttribute("stroke-width", "4.5");
       move(705);
       expect(path.getAttribute("d")).toMatch(/^M 705 350 L .*650.0 /);
       act(() => vi.advanceTimersByTime(300));
