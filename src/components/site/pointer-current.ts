@@ -5,6 +5,7 @@ const reach = 245;
 
 export function pointerCurrent(layer: SVGSVGElement) {
   const arc = layer.querySelector("path")!;
+  const corona = layer.querySelector(".pointer-corona")!;
   const glow = layer.querySelector("circle")!;
   const points: Sample[] = [];
   let frame = 0;
@@ -15,6 +16,7 @@ export function pointerCurrent(layer: SVGSVGElement) {
     points.length = 0;
     layer.style.opacity = "0";
     arc.removeAttribute("d");
+    corona.removeAttribute("d");
   }
 
   function draw(now: number) {
@@ -26,8 +28,22 @@ export function pointerCurrent(layer: SVGSVGElement) {
 
     const intensity = 1 - age / lifetime;
     layer.style.opacity = String(intensity);
+    // Keep the filtered surface local to the pointer, even on wide monitors.
+    layer.setAttribute("viewBox", `${head.x - 270} ${head.y - 270} 540 540`);
     glow.setAttribute("cx", String(head.x));
     glow.setAttribute("cy", String(head.y));
+    // Sample the full circle evenly. Each short arc flickers as the tail follows the real path.
+    const radius = layer.parentElement!.hasAttribute("data-interactive") ? 10 : 16;
+    let rim = "";
+    for (let i = 0; i < 72; i++) {
+      const angle = (i * Math.PI) / 36;
+      const spark = Math.sin(i * 2.17 + now / 61) + 0.7 * Math.cos(i * 0.94 - now / 94);
+      const r = radius * (1 + (0.18 + 0.12 * spark) * intensity);
+      const x = head.x + Math.cos(angle) * r;
+      const y = head.y + Math.sin(angle) * r;
+      rim += (i ? " L " : "M ") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    corona.setAttribute("d", rim + " Z");
     let path = "M " + head.x + " " + head.y;
     let remaining = reach * intensity;
     for (let i = 1; i < points.length && remaining > 0; i++) {
