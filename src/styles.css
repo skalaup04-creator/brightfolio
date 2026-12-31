@@ -84,54 +84,72 @@
 
 :root {
   --radius: 0.125rem;
-  /* Off-white paper, charcoal ink, muted gold accent */
-  --background: oklch(0.975 0.006 85);
-  --foreground: oklch(0.2 0.006 70);
-  --card: oklch(0.992 0.003 85);
-  --card-foreground: oklch(0.2 0.006 70);
-  --popover: oklch(0.992 0.003 85);
-  --popover-foreground: oklch(0.2 0.006 70);
-  --primary: oklch(0.2 0.006 70);
-  --primary-foreground: oklch(0.975 0.006 85);
-  --secondary: oklch(0.94 0.006 85);
-  --secondary-foreground: oklch(0.2 0.006 70);
-  --muted: oklch(0.94 0.006 85);
-  --muted-foreground: oklch(0.45 0.01 70);
-  --accent: oklch(0.771 0.104 82);
-  --accent-foreground: oklch(0.2 0.006 70);
-  --destructive: oklch(0.577 0.245 27.325);
+  /* Warm graphite surfaces and ivory typography, with champagne-gold accents. */
+  color-scheme: dark;
+  --background: oklch(0.282 0.005 75);
+  --foreground: oklch(0.966 0.006 85);
+  --card: oklch(0.323 0.005 75);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--gold-light);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.35 0.007 75);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.812 0.009 82);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.62 0.2 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.008 85);
-  --input: oklch(0.88 0.008 85);
-  --ring: oklch(0.6 0.09 78);
+  --border: oklch(0.96 0.02 85 / 0.16);
+  --input: oklch(0.96 0.02 85 / 0.35);
+  --ring: var(--gold-light);
   --chart-1: oklch(0.771 0.104 82);
   --chart-2: oklch(0.2 0.006 70);
   --chart-3: oklch(0.45 0.01 70);
   --chart-4: oklch(0.88 0.008 85);
   --chart-5: oklch(0.52 0.09 75);
-  --sidebar: oklch(0.975 0.006 85);
-  --sidebar-foreground: oklch(0.2 0.006 70);
-  --sidebar-primary: oklch(0.2 0.006 70);
-  --sidebar-primary-foreground: oklch(0.975 0.006 85);
-  --sidebar-accent: oklch(0.94 0.006 85);
-  --sidebar-accent-foreground: oklch(0.2 0.006 70);
-  --sidebar-border: oklch(0.88 0.008 85);
-  --sidebar-ring: oklch(0.6 0.09 78);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--card);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 
   /* Dark sections */
-  --ink: oklch(0.165 0.005 70);
-  --ink-raised: oklch(0.215 0.006 70);
+  --ink: oklch(0.218 0.005 75);
+  --ink-raised: oklch(0.292 0.007 75);
   --ink-foreground: oklch(0.965 0.006 85);
-  --ink-muted: oklch(0.74 0.01 80);
+  --ink-muted: oklch(0.795 0.009 80);
   /* Accent */
   --gold: oklch(0.771 0.104 82);
-  --gold-deep: oklch(0.466 0.092 72);
-  --surface: oklch(0.945 0.006 85);
+  --gold-deep: oklch(0.825 0.083 83);
+  --surface: oklch(0.249 0.005 75);
   --gold-light: oklch(0.845 0.097 83);
   --header-height: clamp(90px, 8.3vw, 142px);
   --scrolled-height: 64px;
   --gutter: clamp(1.25rem, 6.25vw, 7.5rem);
   --section-space: clamp(4.25rem, 7.8vw, 8rem);
+}
+
+/* Both palettes use the same charcoal and gold logo lockup. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: oklch(0.98 0.006 85);
+  --foreground: oklch(0.228 0.006 75);
+  --surface: oklch(0.946 0.009 85);
+  --card: oklch(0.996 0.002 85);
+  --primary: var(--ink);
+  --primary-foreground: var(--background);
+  --secondary: oklch(0.936 0.009 85);
+  --muted-foreground: oklch(0.445 0.01 75);
+  --gold-deep: oklch(0.465 0.092 74);
+  --border: oklch(0.25 0.015 75 / 0.18);
+  --input: oklch(0.25 0.015 75 / 0.35);
+  --ring: var(--gold-deep);
 }
 
 @layer base {
@@ -295,7 +313,7 @@
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   @media not (prefers-reduced-transparency: reduce) {
     .studio-header[data-scrolled]:not(.showing-artwork) {
-      background-color: oklch(0.165 0.005 70 / 0.74);
+      background-color: oklch(0.246 0.005 75 / 0.82);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
     }
@@ -342,6 +360,47 @@
 .studio-nav-cta:hover {
   color: var(--ink);
   background-color: var(--gold-light);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--gold-light);
+  transition: background-color 160ms ease;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: oklch(1 0 0 / 0.1);
+}
+.theme-toggle .lucide-moon,
+[data-theme="light"] .theme-toggle .lucide-sun {
+  display: none;
+}
+[data-theme="light"] .theme-toggle .lucide-moon {
+  display: block;
+}
+@media (max-width: 430px) {
+  .header-tools {
+    gap: 3px;
+  }
+  .studio-nav-cta svg {
+    display: none;
+  }
+  .studio-header .studio-nav-cta {
+    padding-inline: 9px;
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 359px) {
+  .studio-header:not(.studio-header-scrolled) .header-mark .studio-logo {
+    width: 110px;
+  }
+  .studio-header .studio-nav-cta {
+    padding-inline: 7px;
+  }
 }
 .studio-menu-toggle {
   width: 44px;
@@ -502,7 +561,7 @@
 }
 #home {
   position: relative;
-  background: #0b0b0b;
+  background: var(--ink);
   color: white;
   isolation: isolate;
   overflow: hidden;
@@ -527,13 +586,13 @@
   background:
     linear-gradient(
       90deg,
-      rgba(6, 7, 9, 0.93),
-      rgba(8, 9, 11, 0.83) 28%,
-      rgba(8, 9, 11, 0.66) 44%,
-      rgba(8, 9, 11, 0.36) 58%,
+      rgba(30, 30, 31, 0.95),
+      rgba(29, 29, 30, 0.88) 28%,
+      rgba(28, 28, 29, 0.69) 44%,
+      rgba(27, 27, 28, 0.37) 58%,
       transparent 72%
     ),
-    linear-gradient(0deg, #08090bcb 0%, transparent 32%, transparent 77%, #06050565);
+    linear-gradient(0deg, #1a1a1bba 0%, transparent 32%, transparent 77%, #1717174d);
 }
 .hero-stage {
   min-height: 100vh;
@@ -620,14 +679,10 @@
   border-radius: 0 0 0 clamp(15px, 1.26vw, 26px);
   filter: drop-shadow(0 0 6px #ffbd5180);
   mask-image: linear-gradient(0deg, #000 0%, transparent 75%);
-  transition: width 0.25s;
 }
 .hero-shortcut:hover {
   border-color: #dcb366;
   background-color: #332d24ba;
-}
-.hero-shortcut:hover:after {
-  width: 110%;
 }
 .hero-pict {
   flex: none;
@@ -690,7 +745,7 @@
   }
   .hero-scene:after {
     background:
-      linear-gradient(90deg, #080807e6, #080908bc 34%, #0809094d 60%, transparent 75%),
+      linear-gradient(90deg, #1b1b1ce8, #1a1a1bcc 34%, #1a1a1b66 60%, transparent 75%),
       linear-gradient(0deg, #050404cc, transparent 32%, transparent 75%, #040402aa);
   }
   #studio-title {
@@ -742,7 +797,7 @@
   }
   .hero-scene:after {
     background:
-      linear-gradient(90deg, #070608df 0%, #070608a6 44%, #07060822),
+      linear-gradient(90deg, #1b1b1ce5 0%, #1b1b1cb8 44%, #1b1b1c22),
       linear-gradient(0deg, #070608fa, transparent 55%, #07060880);
   }
   .hero-stage {
@@ -793,7 +848,7 @@
     padding-inline: 13px;
   }
   #home {
-    background: #0d0e0f;
+    background: #202021;
   }
   .hero-scene {
     height: clamp(350px, 94vw, 465px);
@@ -804,8 +859,8 @@
   .hero-scene:after {
     background: linear-gradient(
       0deg,
-      #0d0e0f 0%,
-      #0d0e0fcc 26%,
+      #202021 0%,
+      #202021cc 26%,
       transparent 47%,
       #08080817 66%,
       #080807db 100%
@@ -1007,7 +1062,134 @@
   }
 }
 
+/* A warm paper wash keeps the same photography in the light version. */
+[data-theme="light"] #home {
+  color: var(--foreground);
+  background: var(--background);
+}
+[data-theme="light"] .studio-header:not(.studio-header-scrolled):not(.showing-artwork) {
+  background: oklch(0.24 0.006 75 / 0.94);
+}
+[data-theme="light"] .hero-scene:after {
+  background: linear-gradient(90deg, oklch(0.976 0.009 85) 2%, oklch(0.976 0.009 85 / 0.97) 26%,
+    oklch(0.976 0.009 85 / 0.83) 49%, oklch(0.976 0.009 85 / 0.58) 61%, transparent 78%);
+}
+[data-theme="light"] #studio-title,
+[data-theme="light"] .hero-copy p {
+  text-shadow: none;
+  color: var(--foreground);
+}
+[data-theme="light"] #studio-title em,
+[data-theme="light"] .hero-title b {
+  color: var(--gold-deep);
+}
+[data-theme="light"] .hero-g {
+  stroke: var(--gold-deep);
+}
+[data-theme="light"] .hero-outline,
+[data-theme="light"] .hero-shortcut {
+  color: var(--foreground);
+  background: oklch(0.994 0.005 85 / 0.87);
+  border-color: var(--border);
+  box-shadow: 0 6px 20px oklch(0.22 0.01 75 / 0.06);
+}
+[data-theme="light"] .hero-outline:hover,
+[data-theme="light"] .hero-shortcut:hover {
+  border-color: var(--gold);
+  background: var(--card);
+}
+[data-theme="light"] .hero-go,
+[data-theme="light"] .hero-title {
+  border-color: var(--border);
+}
+@media (max-width: 940px) {
+  [data-theme="light"] .hero-scene:after {
+    background: linear-gradient(90deg, var(--background), oklch(0.98 0.006 85 / 0.82) 59%, oklch(0.98 0.006 85 / 0.32));
+  }
+}
+@media (max-width: 680px) {
+  [data-theme="light"] .hero-scene:after {
+    background: linear-gradient(0deg, var(--background) 0%, oklch(0.98 0.006 85 / 0.93) 26%, transparent 50%);
+  }
+}
+[data-theme="light"] .workflow {
+  --workflow-gold: var(--gold-deep);
+  color: var(--foreground);
+  background-color: var(--background);
+}
+[data-theme="light"] .workflow-card {
+  background: var(--card);
+  box-shadow: 0 8px 22px oklch(0.21 0.01 70 / 0.06);
+}
+[data-theme="light"] .service-card {
+  box-shadow: 0 0 0 1px oklch(0.21 0.01 70 / 0.09), 0 6px 18px oklch(0.21 0.01 70 / 0.04);
+}
+[data-theme="light"] #contact {
+  color: var(--foreground);
+}
+[data-theme="light"] #contact .accent-type,
+[data-theme="light"] #contact .label-tech {
+  color: var(--gold-deep);
+}
+[data-theme="light"] #contact .text-ink-muted {
+  color: var(--muted-foreground);
+}
+[data-theme="light"] #contact a.text-ink-foreground {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+[data-theme="light"] #contact a.text-ink-foreground:hover {
+  border-color: var(--gold-deep);
+}
+[data-theme="light"] #contact li a:hover {
+  color: var(--gold-deep);
+}
+[data-theme="light"] [role="dialog"].bg-ink {
+  background: var(--background);
+  color: var(--foreground);
+}
+[data-theme="light"] [role="dialog"].bg-ink .text-ink-muted {
+  color: var(--muted-foreground);
+}
+[data-theme="light"] [role="dialog"].bg-ink .text-gold {
+  color: var(--gold-deep);
+}
+[data-theme="light"] [role="dialog"].bg-ink button[aria-label$="image"] {
+  border-color: var(--border);
+  color: var(--gold-deep);
+}
+[data-theme="light"] .pointer-layer {
+  color: var(--gold-deep);
+}
+[data-theme="light"] .pointer-halo {
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.75);
+}
+
 /* Studio sections */
+#about, #portfolio {
+  background: var(--background);
+}
+#services, #why-us, #contact, footer {
+  border-top: 1px solid oklch(1 0 0 / 0.075);
+}
+#contact {
+  background: radial-gradient(ellipse 65% 100% at 50% 105%, oklch(0.64 0.08 78 / 0.1), transparent), var(--background);
+}
+.about-actions .bg-ink,
+.service-links a {
+  border: 1px solid oklch(0.84 0.075 83 / 0.42);
+}
+.about-actions .bg-ink:hover {
+  border-color: var(--gold-light);
+}
+.project-tile .project-media, .about-study figure {
+  outline: 1px solid oklch(1 0 0 / 0.1);
+}
+#portfolio select option {
+  background: var(--card);
+  color: var(--foreground);
+}
+
 .studio-section {
   padding-block: var(--section-space);
 }
@@ -1248,11 +1430,11 @@
   height: 100%;
   background: var(--card);
   border-radius: 0.875rem;
-  box-shadow: 0 0 0 1px oklch(0.18 0.01 80 / 0.09);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1), 0 10px 24px oklch(0 0 0 / 0.12);
   transition: box-shadow 0.3s;
 }
 .service-card:is(:hover, :focus-within) {
-  box-shadow: 0 12px 32px oklch(0.18 0.01 80 / 0.09);
+  box-shadow: 0 0 0 1px oklch(0.825 0.083 83 / 0.46), 0 14px 32px oklch(0 0 0 / 0.18);
 }
 .service-list > li:target .service-card {
   outline: 2px solid var(--gold);
@@ -1588,7 +1770,7 @@
 
 /* Three stages from design to production. */
 .workflow {
-  --workflow-gold: #efb775;
+  --workflow-gold: var(--gold-light);
   position: relative;
   isolation: isolate;
   padding-block: clamp(2.7rem, 3.2vw, 4rem);
@@ -1641,7 +1823,7 @@
   color: var(--workflow-gold);
 }
 .workflow-heading > p:last-child {
-  color: #dfdcd6;
+  color: var(--muted-foreground);
   line-height: 1.55;
   font-size: clamp(0.95rem, 1.05vw, 1.1rem);
 }
@@ -1654,17 +1836,9 @@
   height: 100%;
   padding: clamp(0.55rem, 0.74vw, 0.8rem);
   border-radius: 1.1rem;
-  border: 1px solid #a38b5d;
-  background:
-    radial-gradient(ellipse 80% 100% at 0 100%, #b8853726, transparent),
-    var(--ink-raised);
-  box-shadow: 0 10px 22px #0006, inset 0 0 0 1px #ffe2a82b;
-}
-.workflow-steps li:nth-child(2) .workflow-card {
-  background: linear-gradient(130deg, #26221a, #342c21);
-}
-.workflow-steps li:last-child .workflow-card {
-  background: linear-gradient(130deg, #24211c, var(--ink-raised));
+  border: 1px solid oklch(0.825 0.083 83 / 0.25);
+  background: var(--ink-raised);
+  box-shadow: 0 8px 18px oklch(0 0 0 / 0.12);
 }
 .workflow-card .project-media {
   border-radius: 0.65rem;
@@ -1701,7 +1875,7 @@
   background: #efbe7112;
 }
 .workflow-body > p {
-  color: #dedad1;
+  color: var(--muted-foreground);
   font-size: clamp(0.895rem, 0.97vw, 1rem);
   margin-top: 0.65rem;
   line-height: 1.5;
@@ -1733,184 +1907,65 @@
   }
 }
 
-/* One click-through layer lets the current, halo and pulse flow into a hovered control. */
+/* Keep the pointer precise, with no sparks or trailing light on controls. */
 .pointer-layer {
-  --ring-radius: 16px;
   display: none;
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1000;
+  color: var(--gold-light);
 }
-.pointer-layer[data-interactive] {
-  --ring-radius: 10px;
-}
-.control-sparks {
+.pointer-current,
+.pointer-halo {
   position: absolute;
-  inset: 0 auto auto 0;
-  display: none;
-  filter: drop-shadow(0 0 1px #96550d) drop-shadow(0 0 3px #ffb234);
-}
-.pointer-layer[data-interactive] .control-sparks {
-  display: block;
-}
-.control-sparks path {
-  stroke-dasharray: 13 5 3 6 7 14;
-  animation: edge-current 0.65s linear infinite;
-}
-@keyframes edge-current {
-  from { stroke-dashoffset: 48; }
-  to { stroke-dashoffset: 0; }
+  top: 0;
+  left: 0;
+  transform: translate3d(var(--pointer-x), var(--pointer-y), 0) translate(-50%, -50%);
 }
 .pointer-current {
-  position: absolute;
-  left: -270px;
-  top: -270px;
-  width: 540px;
-  height: 540px;
-  transform: translate3d(var(--pointer-x), var(--pointer-y), 0);
+  width: 180px;
+  height: 180px;
   opacity: 0;
-  /* Keep the electric trail behind the ring, including on direction changes. */
-  mask-image: radial-gradient(
-    circle at center,
-    transparent calc(var(--ring-radius) - 2px),
-    black var(--ring-radius)
-  );
+  filter: blur(1.8px);
+  mask-image: radial-gradient(circle, transparent 10px, black 14px, transparent 72px);
 }
-.pointer-current path {
-  filter: drop-shadow(0 0 2px #ffbc3a) drop-shadow(0 0 5px #ef921c);
+.pointer-halo {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px oklch(0.21 0.01 75 / 0.44), inset 0 0 0 1px oklch(0.21 0.01 75 / 0.22);
+  transition: width 150ms ease, height 150ms ease;
 }
-/* Let the button label stay legible while the trailing arc passes over it. */
-.pointer-layer[data-interactive] .pointer-current path:not(.pointer-corona) {
-  opacity: 0.48;
+.pointer-layer[data-interactive] .pointer-halo {
+  width: 16px;
+  height: 16px;
+}
+.pointer-layer[data-interactive] .pointer-current {
+  display: none;
 }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html[data-gold-cursor],
-  html[data-gold-cursor] * {
+  html[data-gold-cursor], html[data-gold-cursor] * {
     cursor: none !important;
   }
   .pointer-layer[data-visible] {
     display: block;
   }
-  .pointer-halo {
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 0;
-    height: 0;
-    transform: translate3d(var(--pointer-x), var(--pointer-y), 0);
-  }
-  .pointer-halo::before,
-  .pointer-halo span {
-    position: absolute;
-    inset: calc(-1 * var(--ring-radius));
-    border: 2px solid var(--gold-light);
-    border-radius: 50%;
-    box-shadow: 0 0 1px 1px #39250455, 0 0 15px #efb95766, inset 0 0 8px #f3c96c38;
-  }
-  .pointer-halo::before {
-    content: "";
-    transition: inset 0.16s ease-out, background 0.16s, box-shadow 0.16s;
-  }
-  .pointer-layer[data-interactive] .pointer-halo::before {
-    background: #ffce692e;
-    box-shadow: 0 0 0 1px #39250499, 0 0 16px 4px #ffbd3a88, inset 0 0 5px #39250455;
-  }
-  .pointer-halo span {
-    opacity: 0;
-  }
 }
-
-/* Keep the original transparent logo as the only visible silhouette. */
 .header-mark {
   display: block;
   position: relative;
 }
-.logo-current,
-.logo-light {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-}
-.logo-current {
-  overflow: visible;
-  color: #fff7d4;
-  filter: drop-shadow(0 0 2px #ffc954) drop-shadow(0 0 4px #ffac22);
-  stroke-dasharray: 1;
-}
-.logo-light {
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  background: linear-gradient(105deg, transparent 32%, #ffe492 44%, #fff 50%, #ffe492 56%, transparent 68%) 100% 0 / 300% 100%;
-}
-.talk-effect {
-  background-image: linear-gradient(110deg, transparent 40%, #fff9da8c 49%, transparent 58%);
-  background-size: 270% 100%;
-  background-position: 125% 0;
-}
-@keyframes mark-wire {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  25% { opacity: 1; }
-  55% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: -1; opacity: 0; }
-}
-@keyframes mark-light {
-  0% { background-position: 100% 0; opacity: 0; }
-  20%, 75% { opacity: 1; }
-  100% { background-position: 0 0; opacity: 0; }
-}
-@keyframes mark-glow {
-  0%, 100% { filter: none; }
-  40% { filter: drop-shadow(0 0 4px #efb64aab) brightness(1.25); }
-}
-@keyframes talk-sweep {
-  from { background-position: 125% 0; }
-  to { background-position: -25% 0; }
-}
-@keyframes share-signal {
-  from { transform: scale(.9); opacity: .85; }
-  to { transform: scale(1.22, 1.52); opacity: 0; }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .header-mark[data-charged] .logo-current {
-    animation: mark-wire 840ms ease-out infinite;
-  }
-  .header-mark[data-charged] .logo-light {
-    animation: mark-light 1.65s 135ms ease-in-out infinite;
-  }
-  .header-mark[data-charged="right"] .logo-light {
-    animation-direction: reverse;
-  }
-  .header-mark[data-charged] .studio-logo {
-    animation: mark-glow 1.65s 120ms ease-out infinite;
-  }
-  .talk-effect:is(:hover, :focus-visible) {
-    animation: talk-sweep 650ms ease-out;
-  }
-  .talk-effect svg,
-  .service-share svg,
-  .hero-go svg {
-    transition: transform .32s cubic-bezier(.2,.8,.2,1);
-  }
-  .talk-effect:is(:hover, :focus-visible) svg {
-    transform: translate(3px,-3px) rotate(8deg);
-  }
-  .service-share-badge:is(:hover, :focus-visible)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--gold-light);
-    border-radius: inherit;
-    pointer-events: none;
-    animation: share-signal 600ms ease-out both;
-  }
-  .service-share:is(:hover, :focus-visible) svg {
-    transform: rotate(-14deg) scale(1.17);
+  .hero-go svg, .talk-effect svg {
+    transition: transform 180ms ease-out;
   }
   .hero-shortcut:is(:hover, :focus-visible) .hero-go svg {
     transform: translateX(2px);
+  }
+  .talk-effect:is(:hover, :focus-visible) svg {
+    transform: translate(1px,-1px);
   }
 }
 
