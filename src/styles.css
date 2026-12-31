@@ -129,6 +129,7 @@
   --surface: oklch(0.945 0.006 85);
   --gold-light: oklch(0.845 0.097 83);
   --header-height: clamp(90px, 8.3vw, 142px);
+  --scrolled-height: 64px;
   --gutter: clamp(1.25rem, 6.25vw, 7.5rem);
   --section-space: clamp(4.25rem, 7.8vw, 8rem);
 }
@@ -140,7 +141,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--header-height);
+    scroll-padding-top: var(--scrolled-height);
     overflow-x: clip;
   }
 
@@ -254,6 +255,51 @@
 }
 .studio-nav {
   min-height: var(--header-height);
+}
+/* Only compact the fixed bar after scrolling. Keep the hero and reveal at full size. */
+.studio-header[data-scrolled] {
+  --header-height: calc(var(--scrolled-height) - 1px);
+}
+.studio-header[data-scrolled] .studio-logo {
+  width: 134px;
+}
+.studio-header[data-scrolled] .studio-nav-cta {
+  min-height: 40px;
+  height: 40px;
+  font-size: min(0.875rem, 1.25vw);
+  border-radius: 10px;
+}
+@media (width < 64rem) {
+  :root {
+    --scrolled-height: 56px;
+  }
+  .studio-header[data-scrolled] .studio-logo {
+    width: 116px;
+  }
+  .studio-header[data-scrolled] .logo-trigger {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+  }
+  .studio-header[data-scrolled] .studio-nav-cta {
+    height: 44px;
+    font-size: 0.77rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-nav {
+    transition: min-height 0.22s ease;
+  }
+}
+/* Solid ink is the fallback for older browsers and reduced transparency. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .studio-header[data-scrolled]:not(.showing-artwork) {
+      background-color: oklch(0.165 0.005 70 / 0.74);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
 }
 .studio-nav-links {
   gap: clamp(1.5rem, 2.6vw, 3.25rem);
@@ -1687,55 +1733,87 @@
   }
 }
 
-/* A short gold current behind the cursor ring. Navigation and dialogs stay above it. */
-.pointer-current {
+/* One click-through layer lets the current, halo and pulse flow into a hovered control. */
+.pointer-layer {
+  --ring-radius: 16px;
   display: none;
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-  z-index: 20;
+  z-index: 1000;
+}
+.pointer-layer[data-interactive] {
+  --ring-radius: 10px;
+}
+.control-sparks {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: none;
+  filter: drop-shadow(0 0 1px #96550d) drop-shadow(0 0 3px #ffb234);
+}
+.pointer-layer[data-interactive] .control-sparks {
+  display: block;
+}
+.control-sparks path {
+  stroke-dasharray: 13 5 3 6 7 14;
+  animation: edge-current 0.65s linear infinite;
+}
+@keyframes edge-current {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+.pointer-current {
+  position: absolute;
+  left: -270px;
+  top: -270px;
+  width: 540px;
+  height: 540px;
+  transform: translate3d(var(--pointer-x), var(--pointer-y), 0);
   opacity: 0;
+  /* Keep the electric trail behind the ring, including on direction changes. */
+  mask-image: radial-gradient(
+    circle at center,
+    transparent calc(var(--ring-radius) - 2px),
+    black var(--ring-radius)
+  );
 }
 .pointer-current path {
   filter: drop-shadow(0 0 2px #ffbc3a) drop-shadow(0 0 5px #ef921c);
 }
-@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .pointer-current { display: block; }
+/* Let the button label stay legible while the trailing arc passes over it. */
+.pointer-layer[data-interactive] .pointer-current path:not(.pointer-corona) {
+  opacity: 0.48;
 }
-
-/* A mouse-only accent above the page and dialog portals. */
-.pointer-halo {
-  display: none;
-}
-@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .pointer-halo[data-visible] {
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-gold-cursor],
+  html[data-gold-cursor] * {
+    cursor: none !important;
+  }
+  .pointer-layer[data-visible] {
     display: block;
-    position: fixed;
+  }
+  .pointer-halo {
+    position: absolute;
     inset: 0 auto auto 0;
-    z-index: 1000;
     width: 0;
     height: 0;
-    pointer-events: none;
-    transition: transform 95ms ease-out;
+    transform: translate3d(var(--pointer-x), var(--pointer-y), 0);
   }
   .pointer-halo::before,
   .pointer-halo span {
     position: absolute;
-    inset: -17px;
-    border: 1.5px solid var(--gold);
+    inset: calc(-1 * var(--ring-radius));
+    border: 2px solid var(--gold-light);
     border-radius: 50%;
     box-shadow: 0 0 1px 1px #39250455, 0 0 15px #efb95766, inset 0 0 8px #f3c96c38;
   }
   .pointer-halo::before {
     content: "";
-    transition: transform 0.2s ease-out, background 0.2s;
+    transition: inset 0.16s ease-out, background 0.16s, box-shadow 0.16s;
   }
-  .pointer-halo[data-interactive]::before {
-    transform: scale(1.46);
-    background: #ffce691a;
-    border-color: var(--gold-light);
+  .pointer-layer[data-interactive] .pointer-halo::before {
+    background: #ffce692e;
+    box-shadow: 0 0 0 1px #39250499, 0 0 16px 4px #ffbd3a88, inset 0 0 5px #39250455;
   }
   .pointer-halo span {
     opacity: 0;
