@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { pointerCurrent } from "./pointer-current";
+import { pointerCurrent, sparkCount } from "./pointer-current";
 
 /** A quiet ring on desktop. Controls and navigation never carry a trail. */
 export function PointerHalo() {
@@ -83,7 +83,18 @@ export function PointerHalo() {
   return (
     <div ref={layer} className="pointer-layer" aria-hidden="true">
       <svg ref={trail} className="pointer-current" focusable="false">
-        <path fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeOpacity="0.32"
+          strokeLinecap="round"
+        />
+        <g fill="currentColor">
+          {Array.from({ length: sparkCount }, (_, index) => (
+            <circle className="pointer-spark" key={index} r="0" opacity="0" />
+          ))}
+        </g>
       </svg>
       <div className="pointer-halo" />
     </div>
