@@ -36,8 +36,38 @@ export function PointerHalo() {
         { duration: 470, easing: "ease-out" },
       );
     };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const feedback = (event: MouseEvent) => {
+      if (reduced.matches || !(event.target instanceof Element)) return;
+      const control = event.target.closest<HTMLElement>("button, a[href]");
+      if (!control?.animate) return;
+      if (control.matches(".service-share")) {
+        control.animate(
+          [
+            { boxShadow: "0 0 0 0 #e8b956cf, 0 0 0 0 #e8b95699" },
+            { boxShadow: "0 0 0 6px #e8b95644, 0 0 0 1px #e8b95699" },
+            { boxShadow: "0 0 0 15px #e8b95600, 0 0 0 9px #e8b95600" },
+          ],
+          { duration: 580, easing: "ease-out" },
+        );
+      } else if (control.matches(".talk-effect")) {
+        control.animate([{ backgroundPosition: "125% 0" }, { backgroundPosition: "-25% 0" }], {
+          duration: 550,
+          easing: "ease-out",
+        });
+      } else {
+        control.animate(
+          [
+            { scale: "0.975", filter: "brightness(1.15)", boxShadow: "0 0 0 1px #ffda8da6" },
+            { scale: "1", filter: "brightness(1)", boxShadow: "0 0 0 9px #ffda8d00" },
+          ],
+          { duration: 340, easing: "cubic-bezier(.16,1,.3,1)" },
+        );
+      }
+    };
     const controller = new AbortController();
     const options = { capture: true, passive: true, signal: controller.signal };
+    window.addEventListener("click", feedback, options);
     window.addEventListener("pointermove", move, options);
     window.addEventListener("pointerdown", press, options);
     document.documentElement.addEventListener("pointerleave", hide, { signal: controller.signal });

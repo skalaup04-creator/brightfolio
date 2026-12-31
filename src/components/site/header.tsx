@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { navLinks } from "@/lib/site-content";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
-import { Logo } from "./brand";
+import { HeaderLogo } from "./header-logo";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -74,7 +74,7 @@ export function SiteHeader() {
           aria-label={`${siteConfig.companyName} home`}
           onClick={() => setOpen(false)}
         >
-          <Logo />
+          <HeaderLogo />
         </a>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="studio-nav-links">
@@ -88,7 +88,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild variant="outlineLight" className="studio-nav-cta">
+          <Button asChild variant="outlineLight" className="studio-nav-cta talk-effect">
             <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               Let’s talk <ArrowUpRight />
             </a>
@@ -128,7 +128,7 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <Button asChild variant="gold" size="cta" className="mt-5 w-full">
+            <Button asChild variant="gold" size="cta" className="mt-5 w-full talk-effect">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
