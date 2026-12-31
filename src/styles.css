@@ -1872,9 +1872,9 @@
   .reveal-trace { opacity: 1; }
   .reveal-trace path {
     stroke-dasharray: 1;
-    animation: reveal-current .79s .72s ease-in-out both;
+    animation: reveal-current .79s 1.22s ease-in-out both;
   }
-  .reveal-trace path:last-child { animation-delay: 1.03s; }
+  .reveal-trace path:last-child { animation-delay: 1.53s; }
   .reveal-art[data-status="ready"]::after {
     content: "";
     position: absolute;
@@ -1883,7 +1883,15 @@
     background: linear-gradient(90deg, transparent 43%, #ffe29588 49%, #fff9db 50%, transparent 57%);
     mask-image: linear-gradient(transparent, black 30%, black 65%, transparent);
     mix-blend-mode: overlay;
-    animation: reveal-glint 1.35s .93s ease-in-out both;
+    animation: reveal-glint 1.35s 1.42s ease-in-out both;
   }
   .reveal-close { transition: color .2s, border-color .2s, box-shadow .2s; }
+}
+.studio-header.showing-artwork {
+  background: #000;
+  transition: none;
+}
+.reveal-sound {
+  right: calc(max(1.15rem, env(safe-area-inset-right)) + 3.45rem);
+  color: var(--gold-light);
 }

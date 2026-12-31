@@ -6,14 +6,15 @@ import { navLinks } from "@/lib/site-content";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { HeaderLogo } from "./header-logo";
+import { createRevealFeedback, type RevealFeedback } from "./reveal-feedback";
 import { LogoReveal } from "./logo-reveal";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const logoButton = useRef<HTMLButtonElement>(null);
-  const [artwork, setArtwork] = useState(false);
+  const [artwork, setArtwork] = useState<RevealFeedback | null>(null);
   const hideArtwork = useCallback(() => {
-    setArtwork(false);
+    setArtwork(null);
     logoButton.current?.focus({ preventScroll: true });
   }, []);
   const [scrolled, setScrolled] = useState(false);
@@ -71,7 +72,7 @@ export function SiteHeader() {
           event.target instanceof Element &&
           event.target.closest('a[href^="#"], #menu-toggle')
         )
-          setArtwork(false);
+          setArtwork(null);
       }}
       onBlur={(event) => {
         if (
@@ -81,7 +82,11 @@ export function SiteHeader() {
         )
           setOpen(false);
       }}
-      className={cn("studio-header", (scrolled || open) && "studio-header-scrolled")}
+      className={cn(
+        "studio-header",
+        artwork && "showing-artwork",
+        (scrolled || open) && "studio-header-scrolled",
+      )}
     >
       <div className="container-site studio-nav">
         <button
@@ -89,16 +94,16 @@ export function SiteHeader() {
           className="logo-trigger"
           type="button"
           aria-haspopup="dialog"
-          aria-expanded={artwork}
+          aria-expanded={!!artwork}
           aria-label={`${artwork ? "Close" : "View"} ${siteConfig.companyName} logo artwork`}
           onClick={() => {
             setOpen(false);
-            setArtwork((visible) => !visible);
+            setArtwork(artwork ? null : createRevealFeedback());
           }}
         >
           <HeaderLogo />
         </button>
-        {artwork && <LogoReveal onDismiss={hideArtwork} />}
+        {artwork && <LogoReveal feedback={artwork} onDismiss={hideArtwork} />}
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="studio-nav-links">
             {navLinks.map((link) => (

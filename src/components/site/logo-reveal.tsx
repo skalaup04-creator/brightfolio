@@ -1,22 +1,40 @@
 import { useEffect, useLayoutEffect, useState, useRef } from "react";
-import { X } from "lucide-react";
+import { Volume2, VolumeX, X } from "lucide-react";
 import { logo, logoReveal } from "@/lib/site-content";
 import { siteConfig } from "@/lib/site-config";
 import { burnReveal } from "./burn-reveal";
+import type { RevealFeedback } from "./reveal-feedback";
 import { LogoSparks } from "./logo-sparks";
 
 type RevealProps = {
+  feedback: RevealFeedback;
   onDismiss: () => void;
 };
 
-export function LogoReveal({ onDismiss }: RevealProps) {
+export function LogoReveal({ feedback, onDismiss }: RevealProps) {
+  const [muted, setMuted] = useState(feedback.muted);
   const [state, setState] = useState<"loading" | "ready" | "fallback">("loading");
 
   const scene = useRef<HTMLDivElement>(null);
   const edge = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    return state === "ready" ? burnReveal(scene.current!, edge.current!) : undefined;
-  }, [state]);
+    if (state !== "ready") return undefined;
+    feedback.fire();
+    return burnReveal(scene.current!, edge.current!);
+  }, [state, feedback]);
+  useEffect(() => {
+    const visibility = () => {
+      if (document.hidden) feedback.stop();
+      else feedback.enable();
+    };
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", feedback.stop);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", feedback.stop);
+      feedback.stop();
+    };
+  }, [feedback]);
 
   // Reserve space only for a pre-existing scrollbar so the fixed navigation never shifts.
   useLayoutEffect(() => {
@@ -54,6 +72,7 @@ export function LogoReveal({ onDismiss }: RevealProps) {
   return (
     <div
       className="logo-reveal"
+      onPointerDown={feedback.enable}
       role="dialog"
       aria-label={`${siteConfig.companyName} logo`}
       onClick={(event) => {
@@ -87,12 +106,25 @@ export function LogoReveal({ onDismiss }: RevealProps) {
                 />
                 <path pathLength="1" d="M270 508 H1195" />
               </svg>
-              <LogoSparks />
+              <LogoSparks feedback={feedback} />
             </>
           )}
         </div>
       </div>
       <canvas ref={edge} aria-hidden="true" className="reveal-fire" />
+      <button
+        type="button"
+        className="reveal-close reveal-sound"
+        aria-label={muted ? "Enable sound" : "Mute sound"}
+        title={muted ? "Enable sound" : "Mute sound"}
+        onClick={() => setMuted(feedback.toggle())}
+      >
+        {muted ? (
+          <VolumeX size={19} aria-hidden="true" />
+        ) : (
+          <Volume2 size={19} aria-hidden="true" />
+        )}
+      </button>
       <button type="button" aria-label="Close logo" className="reveal-close" onClick={onDismiss}>
         <X size={20} aria-hidden="true" />
       </button>
