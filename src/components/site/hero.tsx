@@ -190,7 +190,7 @@ export function Hero() {
       </div>
       <div className="hero-stage">
         <div className="hero-copy">
-          <div ref={message}>
+          <div ref={message} className="hero-message">
             <h1 id="studio-title">
               <span>{copy.heading}</span>{" "}
               <span>
