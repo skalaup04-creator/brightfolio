@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Logo } from "./brand";
 
-/** A single current travels from the pointer to the nearest end of the mark. */
+/** A repeating current travels from the pointer to the nearest end of the mark. */
 export function HeaderLogo() {
   const mark = useRef<HTMLSpanElement>(null);
   useEffect(() => {

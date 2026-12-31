@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -6,9 +6,12 @@ import { navLinks } from "@/lib/site-content";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { HeaderLogo } from "./header-logo";
+import { LogoReveal } from "./logo-reveal";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const logoButton = useRef<HTMLButtonElement>(null);
+  const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
 
@@ -69,13 +72,29 @@ export function SiteHeader() {
       className={cn("studio-header", (scrolled || open) && "studio-header-scrolled")}
     >
       <div className="container-site studio-nav">
-        <a
-          href="#home"
-          aria-label={`${siteConfig.companyName} home`}
-          onClick={() => setOpen(false)}
+        <button
+          ref={logoButton}
+          className="logo-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={`View ${siteConfig.companyName} logo full screen`}
+          onClick={({ currentTarget }) => {
+            setOpen(false);
+            const box = currentTarget.getBoundingClientRect();
+            setOrigin({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+          }}
         >
           <HeaderLogo />
-        </a>
+        </button>
+        {origin && (
+          <LogoReveal
+            origin={origin}
+            onDismiss={() => {
+              setOrigin(null);
+              logoButton.current?.focus({ preventScroll: true });
+            }}
+          />
+        )}
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="studio-nav-links">
             {navLinks.map((link) => (
