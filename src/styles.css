@@ -2424,3 +2424,11 @@
     row-gap: clamp(0.65rem, 2cqh, 1.25rem);
   }
 }
+/* Bring the greeting into the feathered lower margin of the artwork. */
+.reveal-greeting { top: calc(-1 * clamp(1rem, 14cqh, 6rem)); }
+@media (max-width: 680px) and (orientation: portrait) {
+  .reveal-greeting { top: calc(-1 * clamp(0.9rem, 4cqh, 2rem)); }
+}
+@media (max-height: 500px) {
+  .reveal-greeting { top: calc(-1 * clamp(0.5rem, 4cqh, 1rem)); }
+}
