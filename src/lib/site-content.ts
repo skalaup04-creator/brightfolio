@@ -4,6 +4,7 @@
  */
 import { siteConfig } from "./site-config";
 import logo from "@/assets/skalaup-logo.png";
+import logoReveal from "@/assets/skalaup-gold-reveal.webp";
 import heroImage from "@/assets/hero-exhibition.jpg";
 import aboutImage from "@/assets/about-studio.jpg";
 import steelImage from "@/assets/service-tekla.jpg";
@@ -32,7 +33,7 @@ import processConcept from "@/assets/process-concept-3d.webp";
 import processTechnical from "@/assets/process-technical-drawing.jpg";
 import processProduction from "@/assets/process-production-drawing.jpg";
 
-export { aboutImage, logo };
+export { aboutImage, logo, logoReveal };
 
 export const heroCopy = {
   heading: "From Concept to Creation.",

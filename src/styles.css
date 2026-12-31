@@ -1703,16 +1703,16 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .header-mark[data-charged] .logo-current {
-    animation: mark-wire 460ms ease-out;
+    animation: mark-wire 840ms ease-out infinite;
   }
   .header-mark[data-charged] .logo-light {
-    animation: mark-light 850ms 135ms ease-in-out;
+    animation: mark-light 1.65s 135ms ease-in-out infinite;
   }
   .header-mark[data-charged="right"] .logo-light {
     animation-direction: reverse;
   }
   .header-mark[data-charged] .studio-logo {
-    animation: mark-glow 920ms 120ms ease-out;
+    animation: mark-glow 1.65s 120ms ease-out infinite;
   }
   .talk-effect:is(:hover, :focus-visible) {
     animation: talk-sweep 650ms ease-out;
@@ -1745,4 +1745,145 @@
   }
   .study-controls button:first-child:hover svg { transform: translateX(-2px); }
   .study-controls button:last-child:hover svg { transform: translateX(2px); }
+}
+
+/* Reveal the artwork below the fixed navigation without displacing the current slide. */
+.logo-trigger {
+  cursor: pointer;
+  border-radius: .375rem;
+}
+.logo-trigger:focus-visible,
+.reveal-close:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+.logo-reveal {
+  position: fixed;
+  inset: calc(var(--header-height) + 1px) 0 0;
+  container-type: size;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--ink-foreground);
+  background: transparent;
+  isolation: isolate;
+}
+.reveal-fire, .reveal-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.reveal-fire {
+  pointer-events: none;
+}
+.reveal-scene {
+  background: radial-gradient(ellipse closest-side, #271e10, #000);
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.reveal-close {
+  position: absolute;
+  top: max(1.15rem, env(safe-area-inset-top));
+  right: max(1.15rem, env(safe-area-inset-right));
+  width: 2.875rem;
+  height: 2.875rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #fffdf3e0;
+  background: #191919c9;
+  border: 1px solid #fff8da4a;
+  border-radius: 50%;
+}
+.reveal-close:is(:hover, :focus-visible) {
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  box-shadow: 0 0 22px #f0ba502b;
+}
+.reveal-art {
+  position: relative;
+  width: min(104vw, 222vh);
+  width: min(104vw, 222cqh);
+  aspect-ratio: 1468 / 704;
+  user-select: none;
+  touch-action: pinch-zoom;
+}
+@media (aspect-ratio < 4/3) {
+  .reveal-art { width: min(142vw, 173cqh); }
+}
+.reveal-art img,
+.reveal-sparks,
+.reveal-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Feather the black edges and hide the screenshot's printed X under the real close control. */
+.reveal-art img {
+  mask-image: linear-gradient(transparent, black 13%, black 87%, transparent),
+    linear-gradient(90deg, transparent, black 6%, black 93%, transparent 96%);
+  mask-composite: intersect;
+}
+.reveal-art[data-status="fallback"] img {
+  object-fit: contain;
+  padding: 0 20%;
+}
+.reveal-art[data-status="loading"]::before {
+  content: "";
+  position: absolute;
+  inset: 50% 29% auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  filter: drop-shadow(0 0 8px var(--gold));
+}
+.reveal-trace {
+  opacity: 0;
+  color: #fff6c5;
+  filter: drop-shadow(0 0 5px #ffc056) drop-shadow(0 0 10px #ffad29);
+}
+.reveal-sparks {
+  mix-blend-mode: screen;
+}
+@keyframes reveal-current {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  14% { opacity: 1; }
+  78% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes reveal-glint {
+  0% { transform: translateX(-50%) skewX(-22deg); opacity: 0; }
+  35%, 65% { opacity: .72; }
+  100% { transform: translateX(50%) skewX(-22deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-scene:not([data-status="fallback"]) {
+    clip-path: inset(100% 100% 0 0);
+  }
+  .reveal-trace { opacity: 1; }
+  .reveal-trace path {
+    stroke-dasharray: 1;
+    animation: reveal-current .79s .72s ease-in-out both;
+  }
+  .reveal-trace path:last-child { animation-delay: 1.03s; }
+  .reveal-art[data-status="ready"]::after {
+    content: "";
+    position: absolute;
+    inset: 25% 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 43%, #ffe29588 49%, #fff9db 50%, transparent 57%);
+    mask-image: linear-gradient(transparent, black 30%, black 65%, transparent);
+    mix-blend-mode: overlay;
+    animation: reveal-glint 1.35s .93s ease-in-out both;
+  }
+  .reveal-close { transition: color .2s, border-color .2s, box-shadow .2s; }
 }
