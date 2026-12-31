@@ -455,7 +455,7 @@
   color: var(--gold-light);
   margin-top: 0.08em;
 }
-/* The gallery is the single fixed composition for the opening screen. */
+/* Preserve the opening gallery composition and manual design studies. */
 :root {
   --side: 6.5%;
   --serif: "Times New Roman", Times, serif;
@@ -2116,4 +2116,128 @@
 .reveal-sound {
   right: calc(max(1.15rem, env(safe-area-inset-right)) + 3.45rem);
   color: var(--gold-light);
+}
+
+/* Manual carousel controls: keep the current theme and fixed homepage artwork. */
+#home {
+  touch-action: pan-y pinch-zoom;
+}
+.study-controls,
+.study-caption,
+.study-count {
+  display: flex;
+  align-items: center;
+}
+.study-controls {
+  gap: 1rem;
+}
+.study-caption {
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.study-count {
+  font-variant-numeric: tabular-nums;
+  gap: 0.65rem;
+  color: var(--ink-muted);
+}
+.study-count b {
+  color: var(--gold-light);
+  font-size: 1rem;
+}
+.study-count span[aria-hidden] {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+.study-controls button {
+  display: grid;
+  place-items: center;
+  width: clamp(2.75rem, 3.6vw, 3.25rem);
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid #ebca888a;
+  border-radius: 50%;
+  color: var(--gold-light);
+  background: #131314a8;
+  backdrop-filter: blur(10px);
+  transition:
+    color 0.22s,
+    border-color 0.22s,
+    background-color 0.22s,
+    scale 0.18s;
+}
+.study-controls button:is(:hover, :focus-visible) {
+  background: var(--gold-light);
+  color: var(--ink);
+  border-color: var(--gold-light);
+}
+.study-controls button:active {
+  scale: 0.91;
+}
+.study-controls button:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+@media (min-width: 1151px) {
+  .study-controls button {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 2;
+  }
+  .study-controls button:first-child {
+    left: clamp(0.5rem, 1.15vw, 1.5rem);
+  }
+  .study-controls button:last-child {
+    right: clamp(0.5rem, 1.15vw, 1.5rem);
+  }
+  .study-caption {
+    position: absolute;
+    bottom: clamp(1rem, 2.75svh, 2.5rem);
+    right: var(--side);
+  }
+}
+@media (max-width: 1150px) {
+  .study-controls {
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    max-width: 29em;
+  }
+  .study-caption {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.2rem;
+  }
+  .hero-copy .hero-actions {
+    margin-top: 1.25rem;
+  }
+}
+@media (max-width: 680px) {
+  #studio-title span {
+    white-space: normal;
+  }
+  .hero-scene img[data-secondary="true"] {
+    object-position: 60% 50%;
+  }
+}
+[data-theme="light"] .study-count {
+  color: var(--muted-foreground);
+}
+[data-theme="light"] .study-count b {
+  color: var(--gold-deep);
+}
+[data-theme="light"] .study-controls button {
+  color: var(--gold-deep);
+  background: var(--card);
+  border-color: var(--gold);
+}
+[data-theme="light"] .study-controls button:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--gold-light);
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-controls button {
+    transition: none;
+  }
 }
