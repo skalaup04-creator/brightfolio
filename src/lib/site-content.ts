@@ -5,7 +5,7 @@
 import { siteConfig } from "./site-config";
 import logo from "@/assets/skalaup-logo.png";
 import logoReveal from "@/assets/skalaup-gold-reveal.webp";
-import heroImage from "@/assets/hero-exhibition.jpg";
+import heroImage from "@/assets/gallery.webp";
 import aboutImage from "@/assets/about-studio.jpg";
 import steelImage from "@/assets/service-tekla.jpg";
 import exhibition1 from "@/assets/service-exhibition.jpg";
@@ -36,19 +36,20 @@ import processProduction from "@/assets/process-production-drawing.jpg";
 export { aboutImage, logo, logoReveal };
 
 export const heroCopy = {
+  image: heroImage,
+  imageAlt: "A sunlit tree and sculpture plinths inside a gallery with brass lighting",
   heading: "From Concept to Creation.",
   accent: "We",
   secondLine: "Bring Ideas to\u00a0Life.",
   description:
-    "We design exhibition stands that put your products in focus, from 3D concepts to detailed shop drawings.",
+    "From exhibition stands and custom joinery to structural steel, signage, branding, and websites, we deliver precision 3D visuals and fabrication-ready technical drawings—built to take your project seamlessly from concept to reality.",
   enquiry: "Discuss your project",
   services: "Explore our services",
   shortcuts: [
-    { icon: "technical", label: "Engineering & Technical Design", href: "#services" },
+    { icon: "technical", label: "Engineering & Technical Design", href: "#tekla-structures" },
     { icon: "branding", label: "Graphic Design & Branding", href: "#graphic-design" },
     { icon: "web", label: "Website Design & Development", href: "#website-development" },
   ],
-  discover: "Discover the studio",
 } as const;
 
 export const navLinks = [
@@ -217,82 +218,6 @@ export const services: Service[] = [
     usesProcess: false,
   },
 ];
-
-function studyService(id: string) {
-  const service = services.find((item) => item.id === id);
-  if (!service) throw new Error("Unknown slide service " + id);
-  return service;
-}
-
-export const designStudies = [
-  {
-    title: "Exhibition design",
-    image: heroImage,
-    alt: "Exhibition interior with stone plinths, a timber ceiling and brass lighting",
-    service: null,
-    copy: heroCopy,
-  },
-  {
-    title: "Structural steel detailing",
-    image: teklaService.image,
-    alt: teklaService.imageAlt,
-    service: teklaService,
-    copy: {
-      heading: "Steel Detailing with",
-      accent: "Tekla",
-      secondLine: "Structures.",
-      description:
-        "We turn your steel plans into a Tekla model, assembly drawings and part lists for the fabrication shop.",
-      enquiry: "Discuss steelwork",
-      services: "View service",
-    },
-  },
-  {
-    title: "Signage design",
-    image: signage1,
-    alt: "Illuminated dimensional letters on a dark stone shopfront",
-    service: studyService("signage"),
-    copy: {
-      heading: "Shopfront Signage.",
-      accent: "Letters",
-      secondLine: "in Light.",
-      description:
-        "Preview your sign after dark. Our drawings show how each letter is lit, wired and fixed to the wall.",
-      enquiry: "Discuss signage",
-      services: "View signage",
-    },
-  },
-  {
-    title: "Joinery & custom furniture",
-    image: joinery1,
-    alt: "Fitted oak panels and a stone reception counter",
-    service: studyService("joinery"),
-    copy: {
-      heading: "Bespoke Joinery.",
-      accent: "Drawn",
-      secondLine: "to Fit.",
-      description:
-        "We detail the panels, joints and fittings your workshop needs to build cabinetry and reception counters.",
-      enquiry: "Discuss joinery",
-      services: "View joinery",
-    },
-  },
-  {
-    title: "Website development",
-    image: web1,
-    alt: "Dubai villa website on a laptop and phone",
-    service: studyService("website-development"),
-    copy: {
-      heading: "Business Websites.",
-      accent: "Built",
-      secondLine: "for Enquiries.",
-      description:
-        "Show your work and turn visits into enquiries with a website designed for phones, tablets and desktops.",
-      enquiry: "Discuss a website",
-      services: "View web services",
-    },
-  },
-] as const;
 
 export const processCopy = {
   eyebrow: "Our Workflow",
