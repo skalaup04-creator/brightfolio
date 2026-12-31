@@ -195,6 +195,10 @@ describe("Homepage", () => {
     try {
       const { container } = render(<PointerHalo />);
       const path = container.querySelector(".pointer-current path")!;
+      expect(container.querySelector("svg.pointer-halo path")).toHaveAttribute(
+        "d",
+        expect.stringContaining("M3 3L19"),
+      );
       const move = (x: number, pointerType = "mouse") => {
         const event = new MouseEvent("pointermove", { clientX: x, clientY: 350, bubbles: true });
         Object.defineProperty(event, "pointerType", { value: pointerType });
