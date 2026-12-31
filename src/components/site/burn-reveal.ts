@@ -1,3 +1,4 @@
+import { burnDuration } from "./reveal-feedback";
 // One moving contour clips the picture and paints the luminous edge in the same frame.
 export function burnReveal(scene: HTMLElement, canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d");
@@ -14,9 +15,24 @@ export function burnReveal(scene: HTMLElement, canvas: HTMLCanvasElement) {
     return;
   }
   reduced.addEventListener("change", finish);
+  // Advect a low-resolution heat field upwards. Only sample the band near the edge.
+  const fire = document.createElement("canvas");
+  const raster = fire.getContext("2d");
+  const field = Float32Array.from({ length: 65536 }, () => Math.random());
+  const noise = (x: number, y: number) => {
+    const i = Math.floor(x),
+      j = Math.floor(y);
+    const u = x - i,
+      v = y - j;
+    const a = u * u * (3 - 2 * u),
+      b = v * v * (3 - 2 * v);
+    const row = (k: number) => field[(k + i) & 65535]! * (1 - a) + field[(k + i + 1) & 65535]! * a;
+    return row(j * 256) * (1 - b) + row((j + 1) * 256) * b;
+  };
+  let pixels: ImageData | undefined;
   const start = performance.now();
   const draw = (now: number) => {
-    const t = Math.max(0, (now - start) / 1650);
+    const t = Math.max(0, (now - start) / burnDuration);
     if (t >= 1) {
       finish();
       return;
@@ -37,7 +53,7 @@ export function burnReveal(scene: HTMLElement, canvas: HTMLCanvasElement) {
     const unit = Math.max(0.55, Math.min(w, h) / 690);
     const pitch = Math.max(2, w / 450);
     // Distance from the bottom left moves through the centre to the upper right.
-    const progress = (t - 0.11 * Math.sin(t * Math.PI * 2)) * 1.18 - 0.09;
+    const progress = (t - 0.042 * Math.sin(t * Math.PI * 2)) * 1.14 - 0.055;
     const contour = (x: number) => {
       const u = x / unit;
       const wave =
@@ -50,24 +66,13 @@ export function burnReveal(scene: HTMLElement, canvas: HTMLCanvasElement) {
     };
     const base = new Path2D();
     const clip = ["0px " + h + "px"];
-    const hot = new Path2D();
-    const flame = new Path2D();
+
     const steps = Math.ceil(w / pitch);
     for (let i = 0; i <= steps; i++) {
       const x = (i * w) / steps,
-        y = contour(x),
-        u = x / unit;
+        y = contour(x);
       clip.push(x.toFixed(1) + "px " + y.toFixed(1) + "px");
       base.lineTo(x, y);
-      const tongues = Math.max(
-        0,
-        Math.sin(0.087 * u + 18 * t) +
-          0.56 * Math.sin(0.25 * u - 36 * t) +
-          0.28 * Math.cos(0.43 * u + 40 * t),
-      );
-      const length = unit * (5 + 17 * tongues ** 2 + 6 * Math.cos(u * 0.046 + t * 9));
-      flame.lineTo(x + Math.sin(u * 0.062 + 23 * t) * length * 0.27, y - length);
-      hot.lineTo(x, y - 2 * unit - length * 0.29);
     }
     clip.push(w + "px " + h + "px");
     scene.style.clipPath = "polygon(" + clip.join(",") + ")";
@@ -78,27 +83,62 @@ export function burnReveal(scene: HTMLElement, canvas: HTMLCanvasElement) {
       ctx.lineWidth = width * unit;
       ctx.stroke(base);
     };
-    stroke("#230e04b5", 18);
-    ctx.globalCompositeOperation = "lighter";
-    for (const [path, color] of [
-      [flame, "#ff560c9c"],
-      [hot, "#ffa522e6"],
-    ] as const) {
-      path.lineTo(w, contour(w) + 3 * unit);
-      for (let i = steps; i >= 0; i--) {
-        const x = (i * w) / steps;
-        path.lineTo(x, contour(x) + 3 * unit);
+    stroke("#190c03e0", 22);
+    if (raster) {
+      const fw = Math.min(660, Math.round(w)),
+        fh = Math.min(640, Math.round(h));
+      if (!pixels || pixels.width !== fw || pixels.height !== fh) {
+        fire.width = fw;
+        fire.height = fh;
+        pixels = raster.createImageData(fw, fh);
       }
-      ctx.fillStyle = color;
-      ctx.fill(path);
+      const data = pixels.data;
+      data.fill(0);
+      const time = (now - start) / 1000;
+      for (let col = 0; col < fw; col++) {
+        const x = ((col + 0.5) * w) / fw;
+        const front = contour(x);
+        if (front < -30 * unit || front > h + 220 * unit) continue;
+        const u = x / unit;
+        const first = Math.max(0, Math.floor(((front - unit * 220) * fh) / h));
+        const end = Math.min(fh, Math.ceil(((front + unit * 20) * fh) / h));
+        for (let j = first; j < end; j++) {
+          const y = ((j + 0.5) * h) / fh,
+            rise = (front - y) / unit;
+          const up = y / unit + time * 188;
+          const swirl = noise(u * 0.023, up * 0.018);
+          const flow = u + rise * (swirl - 0.54) * 0.64;
+          const texture =
+            0.52 * noise(flow * 0.042, up * 0.017) +
+            0.31 * noise(flow * 0.089, up * 0.039) +
+            0.17 * noise(flow * 0.18, up * 0.08);
+          const heat =
+            (texture - 0.33) * 1.92 + swirl * 0.42 - 0.11 - Math.max(rise * 0.009, -rise * 0.043);
+          const idx = (j * fw + col) * 4;
+          if (heat > 0) {
+            data[idx] = 255;
+            data[idx + 1] = 46 + heat * 228;
+            data[idx + 2] = Math.max(0, heat - 0.49) * 338;
+            data[idx + 3] = Math.min(244, heat * 520);
+          } else if (rise > 0) {
+            data[idx] = 91;
+            data[idx + 1] = 77;
+            data[idx + 2] = 62;
+            data[idx + 3] = Math.max(0, (texture + swirl * 0.34 - 0.47) * 200 * (1 - rise / 220));
+          }
+        }
+      }
+      raster.putImageData(pixels, 0, 0);
+      ctx.drawImage(fire, 0, 0, w, h);
     }
+    ctx.globalCompositeOperation = "lighter";
     ctx.shadowColor = "#ff7110";
     ctx.shadowBlur = 26 * scale * unit;
-    stroke("#ff6e0d95", 12);
+    stroke("#ff6e0d6b", 9);
     ctx.shadowColor = "#ffbe37";
     ctx.shadowBlur = 9 * scale * unit;
-    stroke("#ffb929", 5.5);
-    stroke("#ffffdf", 2.4);
+    stroke("#ff9e24", 4);
+    stroke("#fff9d8", 1.8);
     ctx.shadowBlur = 0;
     // Embers float upwards from just behind the fire, then cool and fall away.
     for (let i = 0; i < 190; i++) {
@@ -106,9 +146,19 @@ export function burnReveal(scene: HTMLElement, canvas: HTMLCanvasElement) {
       const life = (t * (1.2 + (i % 7) * 0.23) + i * 0.37) % 1;
       const y = contour(x) + unit * (i % 2 ? 1 : -1) * (9 + life * (48 + (i % 91)));
       if (y < 0 || y > h) continue;
-      const drift = unit * (life * life * 19 + Math.sin(t * 12 + i) * 6);
+      const drift = unit * (life * life * 29 + Math.sin(t * 12 + i) * 8);
       ctx.fillStyle = `rgba(255,${150 + (i % 90)},68,${1 - life})`;
-      ctx.fillRect(x + drift, y, unit * (1 + (i % 3) * 0.55), unit * (1 + (i % 6) * 0.58));
+      ctx.beginPath();
+      ctx.ellipse(
+        x + drift,
+        y,
+        unit * (0.6 + (i % 3) * 0.29),
+        unit * (0.7 + (i % 5) * 0.4),
+        0.48,
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
     frame = requestAnimationFrame(draw);

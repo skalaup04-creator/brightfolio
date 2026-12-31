@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+import type { RevealFeedback } from "./reveal-feedback";
+
 // Tie arcs to the edges of the uploaded artwork in its original pixel coordinates.
 const contacts = [
   [303, 366],
@@ -20,7 +22,7 @@ const contacts = [
   [1138, 349],
 ] as const;
 
-export function LogoSparks() {
+export function LogoSparks({ feedback }: { feedback: RevealFeedback }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const layer = canvas.current!;
@@ -34,6 +36,11 @@ export function LogoSparks() {
       until = 0;
     let pointer: { x: number; y: number } | null = null;
     let hovering = false;
+    let movedAt = -Infinity,
+      lastPulse = -Infinity,
+      intensity = 0;
+    const image = art.querySelector("img");
+    let shake: Animation | undefined;
 
     // Interpolated bends keep the fine electrical filaments moving between mouse events.
     function arc(x: number, y: number, endX: number, endY: number, t: number) {
@@ -75,11 +82,12 @@ export function LogoSparks() {
         return;
       }
       const t = now / 1000;
+      const energy = intensity * Math.exp(-(now - movedAt) / 180);
       ctx.globalAlpha = hovering ? 1 : Math.min(1, (until - now) / 350);
       const point = pointer;
       const x = point?.x ?? 546,
         y = point?.y ?? 216;
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, 90);
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, 64 + energy * 26);
       glow.addColorStop(0, "#fff3b6a8");
       glow.addColorStop(0.16, "#feb74750");
       glow.addColorStop(1, "#feac2500");
@@ -92,11 +100,12 @@ export function LogoSparks() {
           distance(next) < distance(best) ? next : best,
         );
         arc(x, y, a, b, t);
+        if (energy > 0.32) arc(x, y, a + 15 * Math.sin(t * 8), b + 18 * Math.cos(t * 8), t + 1.4);
       }
       // Follow the lightning and glints already photographed in the gold graphic.
       arc(381, 290, 450 + 18 * Math.sin(2 * t), 263 + 13 * Math.cos(3 * t), t + 1);
       arc(1135, 340, 1180 + 19 * Math.cos(3 * t), 291 + 20 * Math.sin(2 * t), t + 3);
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 24 + energy * 20; i++) {
         const life = (t * (0.6 + (i % 5) * 0.11) + i * 0.618) % 1;
         const angle = i * 2.4 + Math.floor(t * (0.6 + (i % 5) * 0.11) + i * 0.618) * 0.73;
         const r = (1 - (1 - life) ** 2) * (33 + (i % 8) * 9);
@@ -115,6 +124,8 @@ export function LogoSparks() {
       if (!frame) frame = requestAnimationFrame(paint);
     };
     const leave = () => {
+      feedback.leave();
+      movedAt = -Infinity;
       hovering = false;
       wake(350);
     };
@@ -127,11 +138,38 @@ export function LogoSparks() {
         if (hovering) leave();
         return;
       }
+      const now = performance.now();
+      const elapsed = now - movedAt;
+      const touch = event.pointerType !== "mouse";
+      intensity = touch
+        ? 0.76
+        : !pointer || elapsed > 200
+          ? 0.42
+          : Math.min(1, Math.hypot(x - pointer.x, y - pointer.y) / Math.max(9, elapsed) / 2.2);
+      if (now - lastPulse > 280 && intensity > 0.3) {
+        lastPulse = now;
+        const px = 0.3 + intensity * 0.85;
+        shake?.cancel();
+        shake = image?.animate?.(
+          [
+            { translate: "0" },
+            { translate: px + "px -0.45px" },
+            { translate: -px + "px 0.25px" },
+            { translate: px * 0.4 + "px 0" },
+            { translate: "0" },
+          ],
+          { duration: 140 },
+        );
+      }
+      feedback.move(intensity, touch);
+      movedAt = now;
       pointer = { x, y };
       hovering = event.pointerType === "mouse";
       wake(1250);
     };
     const stop = () => {
+      feedback.leave();
+      shake?.cancel();
       hovering = false;
       pointer = null;
       cancelAnimationFrame(frame);
@@ -177,7 +215,7 @@ export function LogoSparks() {
       controller.abort();
       stop();
     };
-  }, []);
+  }, [feedback]);
   return (
     <canvas ref={canvas} width={1468} height={704} className="reveal-sparks" aria-hidden="true" />
   );
