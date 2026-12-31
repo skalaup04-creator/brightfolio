@@ -87,7 +87,7 @@ export function PointerHalo() {
           fill="none"
           stroke="currentColor"
           strokeWidth="4.5"
-          strokeOpacity="0.32"
+          strokeOpacity="0.23"
           strokeLinecap="round"
         />
         <g fill="currentColor">

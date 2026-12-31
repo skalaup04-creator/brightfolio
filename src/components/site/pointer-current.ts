@@ -1,7 +1,7 @@
 // A gold comet trail follows actual mouse movement, with bounded glowing particles.
 type Sample = { x: number; y: number; time: number };
 type Spark = Sample & { radius: number; spreadX: number; spreadY: number; brightness: number };
-const lifetime = 245;
+const lifetime = 270;
 export const sparkCount = 56;
 
 export function pointerCurrent(layer: SVGSVGElement) {
@@ -30,7 +30,7 @@ export function pointerCurrent(layer: SVGSVGElement) {
     while (points.length > 1 && now - points[points.length - 1]!.time >= lifetime) points.pop();
 
     layer.setAttribute("viewBox", `${head.x - 130} ${head.y - 130} 260 260`);
-    layer.style.opacity = String(0.96 * (1 - age / lifetime));
+    layer.style.opacity = String(0.96 * Math.pow(1 - age / lifetime, 1.12));
     let d = `M ${head.x} ${head.y}`;
     // Round each turn without inventing any displacement around the pointer.
     if (points.length > 1) {
@@ -56,7 +56,7 @@ export function pointerCurrent(layer: SVGSVGElement) {
       const drift = 1 + (1 - fade) * 0.55;
       star.setAttribute("cx", (spark.x + spark.spreadX * drift).toFixed(2));
       star.setAttribute("cy", (spark.y + spark.spreadY * drift).toFixed(2));
-      star.setAttribute("r", (spark.radius * (0.45 + fade * 0.55)).toFixed(2));
+      star.setAttribute("r", (spark.radius * (0.58 + fade * 0.42)).toFixed(2));
       star.setAttribute("opacity", (spark.brightness * fade).toFixed(3));
     }
     frame = requestAnimationFrame(draw);
@@ -85,7 +85,7 @@ export function pointerCurrent(layer: SVGSVGElement) {
           radius: n % 6 === 0 ? 2.3 : 0.75 + (n % 4) * 0.38,
           spreadX: (-dy / distance) * spread,
           spreadY: (dx / distance) * spread,
-          brightness: 0.65 + (n % 5) * 0.08,
+          brightness: 0.72 + (n % 5) * 0.055,
         });
       }
       sparks.length = Math.min(sparks.length, sparkCount);
