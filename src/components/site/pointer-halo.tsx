@@ -1,23 +1,29 @@
 import { useEffect, useRef } from "react";
 
+import { pointerCurrent } from "./pointer-current";
+
 /** The native cursor remains in charge of pointing, selection and clicks. */
 export function PointerHalo() {
   const halo = useRef<HTMLDivElement>(null);
+  const trail = useRef<SVGSVGElement>(null);
   useEffect(() => {
+    const current = pointerCurrent(trail.current!);
     const node = halo.current!;
     const ripple = node.querySelector("span")!;
     const enabled = window.matchMedia(
       "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     const hide = () => {
+      current.clear();
       delete node.dataset["visible"];
-      ripple.getAnimations().forEach((animation) => animation.cancel());
+      ripple.getAnimations?.().forEach((animation) => animation.cancel());
     };
     const move = (event: PointerEvent) => {
       if (!enabled.matches || event.pointerType !== "mouse") {
         if (node.dataset["visible"]) hide();
         return;
       }
+      if (event.type === "pointermove") current.move(event.clientX, event.clientY);
       const control =
         event.target instanceof Element &&
         event.target.closest("a[href], button, select, summary, [role=button]");
@@ -75,12 +81,33 @@ export function PointerHalo() {
     window.addEventListener("keydown", hide, options);
     document.addEventListener("visibilitychange", hide, options);
     enabled.addEventListener("change", hide, options);
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      current.clear();
+    };
   }, []);
 
   return (
-    <div ref={halo} className="pointer-halo" aria-hidden="true">
-      <span />
-    </div>
+    <>
+      <svg ref={trail} className="pointer-current" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="current-light">
+            <stop stopColor="#ffc458" stopOpacity=".19" />
+            <stop offset="1" stopColor="#ffb832" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle r="108" fill="url(#current-light)" />
+        <path
+          fill="none"
+          stroke="#fff4c3"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <div ref={halo} className="pointer-halo" aria-hidden="true">
+        <span />
+      </div>
+    </>
   );
 }
