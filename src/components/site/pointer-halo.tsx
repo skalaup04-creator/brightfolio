@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { pointerCurrent, sparkCount } from "./pointer-current";
 
-/** A quiet ring on desktop. Controls and navigation never carry a trail. */
+/** A gold-backlit arrow on desktop. Controls and navigation never carry a trail. */
 export function PointerHalo() {
   const layer = useRef<HTMLDivElement>(null);
   const trail = useRef<SVGSVGElement>(null);
@@ -96,7 +96,9 @@ export function PointerHalo() {
           ))}
         </g>
       </svg>
-      <div className="pointer-halo" />
+      <svg className="pointer-halo" viewBox="0 0 24 24" focusable="false">
+        <path d="M3 3L19 13.5L11.4 14.9L14.7 21.1L11.4 22.7L8.1 16.3L3 21Z" />
+      </svg>
     </div>
   );
 }

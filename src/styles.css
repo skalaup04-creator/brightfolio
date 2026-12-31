@@ -1162,7 +1162,8 @@
   color: var(--gold-deep);
 }
 [data-theme="light"] .pointer-halo {
-  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.75);
+  fill: oklch(0.78 0.14 80);
+  stroke: oklch(0.48 0.11 73);
 }
 
 /* Studio sections */
@@ -1938,14 +1939,14 @@
 .pointer-halo {
   width: 24px;
   height: 24px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px oklch(0.21 0.01 75 / 0.44), inset 0 0 0 1px oklch(0.21 0.01 75 / 0.22);
-  transition: width 150ms ease, height 150ms ease;
-}
-.pointer-layer[data-interactive] .pointer-halo {
-  width: 16px;
-  height: 16px;
+  /* Anchor the arrow tip exactly on the real pointer position. */
+  transform: translate3d(var(--pointer-x), var(--pointer-y), 0) translate(-3px, -3px);
+  overflow: visible;
+  fill: oklch(0.96 0.085 88);
+  stroke: oklch(0.72 0.15 75);
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px oklch(0.91 0.16 85 / 0.95)) drop-shadow(0 0 6px oklch(0.84 0.19 72 / 0.67));
 }
 .pointer-layer[data-interactive] .pointer-current {
   display: none;
