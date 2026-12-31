@@ -219,6 +219,82 @@ export const services: Service[] = [
   },
 ];
 
+function studyService(id: string) {
+  const service = services.find((item) => item.id === id);
+  if (!service) throw new Error("Unknown slide service " + id);
+  return service;
+}
+
+export const designStudies = [
+  {
+    title: "Studio overview",
+    image: heroCopy.image,
+    alt: heroCopy.imageAlt,
+    service: null,
+    copy: heroCopy,
+  },
+  {
+    title: "Structural steel detailing",
+    image: teklaService.image,
+    alt: teklaService.imageAlt,
+    service: teklaService,
+    copy: {
+      heading: "Steel Detailing with",
+      accent: "Tekla",
+      secondLine: "Structures.",
+      description:
+        "We turn your steel plans into a Tekla model, assembly drawings and part lists for the fabrication shop.",
+      enquiry: "Discuss steelwork",
+      services: "View service",
+    },
+  },
+  {
+    title: "Signage design",
+    image: signage1,
+    alt: "Illuminated dimensional letters on a dark stone shopfront",
+    service: studyService("signage"),
+    copy: {
+      heading: "Shopfront Signage.",
+      accent: "Letters",
+      secondLine: "in Light.",
+      description:
+        "Preview your sign after dark. Our drawings show how each letter is lit, wired and fixed to the wall.",
+      enquiry: "Discuss signage",
+      services: "View signage",
+    },
+  },
+  {
+    title: "Joinery & custom furniture",
+    image: joinery1,
+    alt: "Fitted oak panels and a stone reception counter",
+    service: studyService("joinery"),
+    copy: {
+      heading: "Bespoke Joinery.",
+      accent: "Drawn",
+      secondLine: "to Fit.",
+      description:
+        "We detail the panels, joints and fittings your workshop needs to build cabinetry and reception counters.",
+      enquiry: "Discuss joinery",
+      services: "View joinery",
+    },
+  },
+  {
+    title: "Website development",
+    image: web1,
+    alt: "Dubai villa website on a laptop and phone",
+    service: studyService("website-development"),
+    copy: {
+      heading: "Business Websites.",
+      accent: "Built",
+      secondLine: "for Enquiries.",
+      description:
+        "Show your work and turn visits into enquiries with a website designed for phones, tablets and desktops.",
+      enquiry: "Discuss a website",
+      services: "View web services",
+    },
+  },
+] as const;
+
 export const processCopy = {
   eyebrow: "Our Workflow",
   title: "How We Bring",
