@@ -22,14 +22,17 @@ const serviceKeywords = [
   "visual merchandising",
   "custom furniture design",
   "concept 3D drawing",
+  "remote CAD drafting and technical design",
+  "signage and wayfinding detailing",
+  "exhibition stand shop drawings",
   "technical drawing for client approval",
   "production drawing for fabrication",
   siteConfig.companyName,
 ];
 
 export const homeSeo = {
-  title: `${siteConfig.companyName} | UAE Exhibition, Signage & Website Design`,
-  description: `${siteConfig.companyName} provides exhibition and signage design, joinery shop drawings, Tekla steel detailing, graphic design and website development across the UAE.`,
+  title: `${siteConfig.companyName} | CAD Detailing, Signage, Exhibitions & Websites`,
+  description: `Dubai-based ${siteConfig.companyName} provides remote exhibition and signage design, joinery shop drawings, Tekla steel detailing and website development worldwide.`,
   keywords: serviceKeywords.join(", "),
   canonicalUrl: `${siteConfig.siteUrl}/`,
   ogImageUrl: `${siteConfig.siteUrl}/og-image.jpg`,
@@ -76,8 +79,7 @@ export function buildStructuredData(): Record<string, unknown> {
         description: siteConfig.intro,
         areaServed: [
           ...siteConfig.emirates.map((name) => ({ "@type": "AdministrativeArea", name })),
-          { "@type": "Country", name: "United Arab Emirates" },
-          { "@type": "Country", name: "India" },
+          ...siteConfig.serviceCountries.map((name) => ({ "@type": "Country", name })),
         ],
         contactPoint: siteConfig.whatsappNumbers.map((entry) => ({
           "@type": "ContactPoint",

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildStructuredData, homeSeo } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
-import { services } from "@/lib/site-content";
+import { aboutCopy, services } from "@/lib/site-content";
 
 describe("SEO configuration", () => {
   it("sets canonical URL, og:image, and service-focused metadata", () => {
@@ -14,6 +14,8 @@ describe("SEO configuration", () => {
     expect(homeSeo.description.toLowerCase()).toContain("website development");
     expect(homeSeo.keywords.toLowerCase()).toContain("graphic design");
     expect(homeSeo.keywords.toLowerCase()).toContain("exhibition design");
+    expect(homeSeo.description).toContain("remote");
+    expect(aboutCopy.intro).toContain("remote design and detailing support");
   });
 
   it("includes public/llms.txt, public/sitemap.xml, and public/og-image.jpg", () => {
@@ -31,6 +33,7 @@ describe("SEO configuration", () => {
     const schema = buildStructuredData() as {
       "@graph": Array<{
         "@type": string;
+        areaServed?: Array<{ "@type": string; name: string }>;
         hasOfferCatalog?: { itemListElement: Array<{ itemOffered: { name: string } }> };
       }>;
     };
@@ -38,5 +41,13 @@ describe("SEO configuration", () => {
     const catalogNames = org?.hasOfferCatalog?.itemListElement.map((item) => item.itemOffered.name);
 
     expect(catalogNames).toEqual(services.map((service) => service.title));
+    expect(
+      org?.areaServed?.filter((area) => area["@type"] === "Country").map((area) => area.name),
+    ).toEqual([...siteConfig.serviceCountries]);
+    expect(
+      org?.areaServed
+        ?.filter((area) => area["@type"] === "AdministrativeArea")
+        .map((area) => area.name),
+    ).toEqual([...siteConfig.emirates]);
   });
 });
