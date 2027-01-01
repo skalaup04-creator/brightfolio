@@ -230,8 +230,6 @@ function studyService(id: string) {
   return service;
 }
 
-const apartment = studyService("civil-architectural-2d-to-3d");
-
 export const designStudies = [
   {
     title: "Studio overview",
@@ -298,21 +296,6 @@ export const designStudies = [
         "Show your work and turn visits into enquiries with a website designed for phones, tablets and desktops.",
       enquiry: "Discuss a website",
       services: "View web services",
-    },
-  },
-  {
-    title: "2D to 3D floor plans",
-    image: apartment.image,
-    alt: apartment.imageAlt,
-    service: apartment,
-    copy: {
-      heading: "Your Floor Plan.",
-      accent: "Furnished",
-      secondLine: "in 3D.",
-      description:
-        "See how the sofa and dining table fit in this 63.5\u00a0m² apartment.",
-      enquiry: "Send your plan",
-      services: "View service",
     },
   },
 ] as const;
