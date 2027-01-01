@@ -9,257 +9,509 @@
   "audience": "For retailers, property developers, architects, hospitality operators, fit-out contractors, exhibition companies and signage fabricators requiring project-based creative and technical design support.",
   "illustrationCaption": "Illustrative dimensional brass shopfront lettering from the existing SkalaUp portfolio.",
   "typesHeading": "Explore signage types, uses and benefits",
-  "typesIntro": "Choose the sign around the audience, viewing distance, location, brand identity, access needs and installation conditions. The following guide covers the principal types used across commercial, hospitality, retail, public and industrial projects.",
+  "typesIntro": "Select a category, then compare realistic signage concept renders, applications and typical construction options. Choose the type that fits your project and send a specific enquiry.",
   "categories": [
     {
-      "id": "building-identity",
-      "title": "Building identity & exterior signage",
-      "text": "Make a business or destination easy to recognise from the street.",
+      "id": "illuminated",
+      "tabLabel": "Facade letters",
+      "title": "Facade lettering & illumination",
+      "text": "Compare single-letter samples A–F at the same scale. Choose the light direction, finish and depth before developing your brand lettering.",
+      "board": "facade",
       "types": [
         {
-          "name": "Shopfront / fascia signs",
-          "use": "Retail stores, offices, restaurants and commercial entrances.",
-          "benefit": "Identify the tenant and create a consistent first impression."
+          "name": "A · Front-lit channel letters",
+          "use": "Retail fascias and commercial entrances.",
+          "benefit": "Bright, readable illuminated face.",
+          "material": "Translucent acrylic face; aluminium returns",
+          "lighting": "Internal LED modules; light through face",
+          "mounting": "Concealed studs or raceway",
+          "example": "400 mm high × 80 mm deep"
         },
         {
-          "name": "Dimensional letters & logos",
-          "use": "Metal, acrylic or fabricated letters on facades, entrance walls and branded features.",
-          "benefit": "Add depth, material character and a premium architectural finish."
+          "name": "B · Halo-lit / backlit letters",
+          "use": "Hotels, corporate and luxury retail.",
+          "benefit": "Soft rear glow, with a solid metal face.",
+          "material": "Brushed brass-finish metal; translucent rear",
+          "lighting": "Rear-facing LEDs; halo on wall",
+          "mounting": "Stand-off studs with wiring access",
+          "example": "400 mm high × 60 mm deep"
         },
         {
-          "name": "Flat cut letters & panels",
-          "use": "Building names, suite numbers, reception walls and simple exterior signs.",
-          "benefit": "Offer clean identification where the design calls for a slim profile."
+          "name": "C · Edge-lit acrylic letters",
+          "use": "Boutiques and interior brand features.",
+          "benefit": "Highlights the glowing perimeter.",
+          "material": "Clear cast acrylic; polished edges",
+          "lighting": "LED coupled into acrylic edge",
+          "mounting": "Concealed brackets or stand-offs",
+          "example": "400 mm high × 25 mm thick"
         },
         {
-          "name": "Projecting / blade signs",
-          "use": "Pedestrian streets, mall corridors and shopfronts viewed from the side.",
-          "benefit": "Make entrances easier to identify from approaching foot traffic."
+          "name": "D · Face & halo-lit letters",
+          "use": "Prominent hospitality and retail identity.",
+          "benefit": "Combines a luminous face with a wall halo.",
+          "material": "Translucent acrylic face; metal returns; rear diffuser",
+          "lighting": "Separate face and rear LED illumination",
+          "mounting": "Stand-offs with concealed cabling",
+          "example": "400 mm high × 100 mm deep"
         },
         {
-          "name": "Monument signs",
-          "use": "Low freestanding identity signs at campuses, residential developments and hotels.",
-          "benefit": "Create a landmark at ground level and identify the property's entrance."
+          "name": "E · Non-lit built-up letters",
+          "use": "Reception walls and architectural facades.",
+          "benefit": "Premium visual depth without internal lighting.",
+          "material": "Fabricated metal with brushed or coated finish",
+          "lighting": "None; optional external wash",
+          "mounting": "Concealed studs or cleats",
+          "example": "400 mm high × 40 mm deep"
         },
         {
-          "name": "Pylon & pole signs",
-          "use": "Retail parks, roadside businesses, service stations and business complexes.",
-          "benefit": "Improve long-distance recognition and display multiple tenants where required."
-        },
-        {
-          "name": "Rooftop & high-level facade signs",
-          "use": "Large buildings, hospitality venues and prominent commercial properties.",
-          "benefit": "Help identify the building from distant approaches and skyline views."
+          "name": "F · Non-lit flat-cut letters",
+          "use": "Suite numbers, building names and reception logos.",
+          "benefit": "Clean, slim and understated profile.",
+          "material": "Laser-cut brass-finish aluminium or stainless steel",
+          "lighting": "None",
+          "mounting": "Flush studs or suitable adhesive system",
+          "example": "400 mm high × 3 mm thick"
         }
       ]
     },
     {
-      "id": "illuminated",
-      "title": "Illuminated & digital signage",
-      "text": "Plan visibility, lighting character and integration with the built environment.",
+      "id": "freestanding",
+      "tabLabel": "Totems & pylons",
+      "title": "Freestanding totems, monument & pylon signs",
+      "text": "Identify properties and guide visitors at approach roads, entrances and pedestrian paths.",
+      "board": "freestanding",
       "types": [
         {
-          "name": "Front-lit channel letters",
-          "use": "Shopfronts, building entrances and commercial brand marks.",
-          "benefit": "Provide an illuminated letter face that can improve recognition after dark."
+          "name": "Monument sign",
+          "use": "Hotels, residential entrances and business parks.",
+          "benefit": "Creates a low architectural landmark.",
+          "material": "Metal cladding, stone or composite panels on frame",
+          "lighting": "Optional integrated or external LEDs",
+          "mounting": "Engineered frame and foundation",
+          "example": "2,000 W × 800 H mm"
         },
         {
-          "name": "Halo-lit / reverse-lit letters",
-          "use": "Hotels, premium retail, corporate entrances and interior branding.",
-          "benefit": "Create a soft backlit outline for a refined architectural appearance."
+          "name": "Double-sided identity totem",
+          "use": "Commercial entrances and approach routes.",
+          "benefit": "Keeps the property visible from both directions.",
+          "material": "Metal clad frame with acrylic or metal faces",
+          "lighting": "Optional internal illumination",
+          "mounting": "Engineered base plate and foundation",
+          "example": "1,000 W × 3,000 H mm"
         },
         {
-          "name": "Face and halo-lit letters",
-          "use": "Prominent retail and hospitality brand lettering.",
-          "benefit": "Combine lit faces with a backlit effect where the design and mounting permit."
+          "name": "Multi-tenant pylon",
+          "use": "Retail parks and mixed-use developments.",
+          "benefit": "Organises several tenant identities at a distance.",
+          "material": "Steel support; replaceable aluminium or acrylic panels",
+          "lighting": "Optional individually lit panels",
+          "mounting": "Engineered support and footing",
+          "example": "1,500 W × 5,000 H mm"
         },
         {
-          "name": "Lightbox signs",
-          "use": "Shopfront panels, transit advertising frames, directories and menu displays.",
-          "benefit": "Present graphics on an illuminated surface with a defined visual identity."
+          "name": "Pedestrian wayfinding totem",
+          "use": "Resorts, parks, campuses and heritage destinations.",
+          "benefit": "Clear destinations at pedestrian decision points.",
+          "material": "Powder-coated metal with printed or cut graphics",
+          "lighting": "Optional concealed illumination",
+          "mounting": "Base plate fixed to designed foundation",
+          "example": "650 W × 2,200 H mm"
         },
         {
-          "name": "Flexible-face illuminated signs",
-          "use": "Larger illuminated fascia and commercial display panels.",
-          "benefit": "Support broad graphic faces suited to the specified sign construction."
+          "name": "Digital information totem",
+          "use": "Malls, airports and hospitality lobbies.",
+          "benefit": "Flexible, updateable information display.",
+          "material": "Metal enclosure, protective glass, specialist screen",
+          "lighting": "Display illumination",
+          "mounting": "Base or anchored support; power/data route",
+          "example": "800 W × 1,900 H mm"
         },
         {
-          "name": "Neon-style & LED accent signs",
-          "use": "Restaurants, experiential retail, entertainment venues and feature walls.",
-          "benefit": "Create distinctive accent lighting and character."
-        },
-        {
-          "name": "Digital screens & LED display signs",
-          "use": "Retail promotions, lobby information and changeable commercial displays.",
-          "benefit": "Enable changing content. Design detailing can coordinate the display surround and mounting with a specialist supplier."
+          "name": "Directory & map lectern",
+          "use": "Visitor centres, museums and public landscapes.",
+          "benefit": "Accessible map orientation and interpretive information.",
+          "material": "Angled metal frame with printed panel",
+          "lighting": "Optional external lighting",
+          "mounting": "Anchored pedestal or frame",
+          "example": "900 W × 1,050 H mm"
         }
-      ],
-      "visual": {
-        "projectTitle": "Shopfront Sign Concept",
-        "width": 1312,
-        "height": 1199
-      }
+      ]
+    },
+    {
+      "id": "building-identity",
+      "tabLabel": "Building signage",
+      "title": "Building identity & exterior signage",
+      "text": "Coordinate scale, fixing zones and site visibility with the architecture and appointed specialists.",
+      "board": "building",
+      "types": [
+        {
+          "name": "Rooftop signage",
+          "use": "Hotels, towers and major commercial properties.",
+          "benefit": "Makes identity recognisable from distant viewpoints.",
+          "material": "Fabricated metal letters on support frame",
+          "lighting": "Front-lit or non-lit",
+          "mounting": "Engineered roof support; coordinate waterproofing",
+          "example": "6,000 W × 1,200 H mm"
+        },
+        {
+          "name": "High-level facade signage",
+          "use": "Office towers and commercial buildings.",
+          "benefit": "Identifies an occupied building from approach routes.",
+          "material": "Fabricated aluminium letters or logo",
+          "lighting": "Optional face or halo lighting",
+          "mounting": "Engineered facade support; access for maintenance",
+          "example": "4,000 W × 900 H mm"
+        },
+        {
+          "name": "Shopfront / fascia sign",
+          "use": "Stores, restaurants and tenant entrances.",
+          "benefit": "Creates a consistent brand frontage.",
+          "material": "Aluminium composite or metal fascia; applied letters",
+          "lighting": "Optional internal LED letters",
+          "mounting": "Subframe to approved fascia fixing points",
+          "example": "3,000 W × 600 H mm"
+        },
+        {
+          "name": "Projecting / blade sign",
+          "use": "Pedestrian streets and mall corridors.",
+          "benefit": "Reads from sideways approaches.",
+          "material": "Metal cabinet and double-sided face",
+          "lighting": "Optional LED illumination",
+          "mounting": "Cantilever bracket to verified structure",
+          "example": "600 W × 800 H mm"
+        },
+        {
+          "name": "Canopy & portal identity",
+          "use": "Hotel arrivals and commercial entrance canopies.",
+          "benefit": "Marks the entrance at the arrival point.",
+          "material": "Metal letters or integrated sign panel",
+          "lighting": "Optional concealed lighting",
+          "mounting": "Fixing to approved canopy framing",
+          "example": "2,400 W × 450 H mm"
+        },
+        {
+          "name": "Building address plaque",
+          "use": "Entrances, gates and office blocks.",
+          "benefit": "Confirms the destination and building number.",
+          "material": "Brass-finish or powder-coated metal plate",
+          "lighting": "Non-lit or external wash",
+          "mounting": "Concealed anchors to verified substrate",
+          "example": "450 W × 300 H mm"
+        }
+      ]
     },
     {
       "id": "wayfinding",
+      "tabLabel": "Wayfinding",
       "title": "Wayfinding & destination signage",
-      "text": "Help visitors understand where they are and where they need to go.",
+      "text": "Create a coordinated visitor journey using clear information, placement and visual hierarchy.",
+      "board": "wayfinding",
       "types": [
         {
-          "name": "Directional signs",
-          "use": "Hospitals, airports, malls, offices, campuses and public destinations.",
-          "benefit": "Reduce confusion by placing clear directions at decision points."
+          "name": "Wall-mounted directional signs",
+          "use": "Hospitals, airports, malls and workplaces.",
+          "benefit": "Helps visitors choose the correct route.",
+          "material": "Metal or acrylic panel; applied graphics",
+          "lighting": "Optional external or edge illumination",
+          "mounting": "Wall brackets or concealed cleats",
+          "example": "900 W × 200 H mm"
         },
         {
-          "name": "Freestanding wayfinding totems",
-          "use": "Outdoor walkways, public spaces, resorts and mixed-use developments.",
-          "benefit": "Organise multiple destinations into a visible, recognisable information point."
+          "name": "Suspended overhead signs",
+          "use": "Concourse aisles, corridors and large lobbies.",
+          "benefit": "Visible above pedestrian traffic.",
+          "material": "Lightweight metal cabinet and graphic face",
+          "lighting": "Optional internal LED modules",
+          "mounting": "Engineered ceiling rods or suspension cables",
+          "example": "1,200 W × 250 H mm"
         },
         {
-          "name": "Directories & map signs",
-          "use": "Building lobbies, mall entrances, healthcare facilities and business parks.",
-          "benefit": "Help visitors plan routes and locate tenants or services."
+          "name": "Interior directory tower",
+          "use": "Mall lobbies, offices and hotels.",
+          "benefit": "Organises floors, destinations and maps.",
+          "material": "Aluminium frame with graphic inserts",
+          "lighting": "Optional display lighting",
+          "mounting": "Anchored base or weighted design",
+          "example": "700 W × 1,800 H mm"
         },
         {
-          "name": "Room, door & identification signs",
-          "use": "Hotels, clinics, offices, meeting rooms and residential buildings.",
-          "benefit": "Confirm destinations and create a consistent identification system."
-        },
-        {
-          "name": "Suspended directional signs",
-          "use": "Long corridors, concourses, airports and shopping centres.",
-          "benefit": "Support visibility above crowds or where wall space is limited."
+          "name": "Room & door identification",
+          "use": "Guest rooms, clinics and meeting rooms.",
+          "benefit": "Confirms individual destinations.",
+          "material": "Metal or acrylic plate with applied characters",
+          "lighting": "Typically non-lit",
+          "mounting": "Concealed wall fixings or suitable adhesive",
+          "example": "200 W × 160 H mm"
         },
         {
           "name": "Accessible & tactile signs",
-          "use": "Public-facing buildings, lifts, rooms and designated accessible routes.",
-          "benefit": "Support inclusive navigation when designed to the applicable accessibility requirements."
+          "use": "Toilets, rooms and designated accessible facilities.",
+          "benefit": "Supports inclusive navigation when properly specified.",
+          "material": "Durable high-contrast substrate; raised symbols and approved Braille",
+          "lighting": "Typically non-lit",
+          "mounting": "Secure wall fixing at specified location",
+          "example": "200 W × 200 H mm"
         },
         {
-          "name": "Interpretive & heritage signs",
-          "use": "Museums, parks, cultural attractions and visitor destinations.",
-          "benefit": "Communicate stories and contextual information while supporting the place identity."
+          "name": "Floor directional graphics",
+          "use": "Retail, exhibition and circulation routes.",
+          "benefit": "Directs attention at ground level.",
+          "material": "Slip-resistant graphic film suited to floor surface",
+          "lighting": "None",
+          "mounting": "Approved adhesive application",
+          "example": "600 W × 600 H mm"
         }
-      ],
-      "visual": {
-        "projectTitle": "Wayfinding Totem",
-        "width": 1344,
-        "height": 756
-      }
+      ]
+    },
+    {
+      "id": "plates",
+      "tabLabel": "Plates & plaques",
+      "title": "Plate signage, plaques & room signs",
+      "text": "Compare premium material finishes, engraving and mounting options for small-format identification.",
+      "board": "plates",
+      "types": [
+        {
+          "name": "Engraved brass plate",
+          "use": "Reception, hospitality and executive spaces.",
+          "benefit": "Rich metal finish and permanent lettering.",
+          "material": "Brushed brass or brass-finish metal; engraved fill",
+          "lighting": "None",
+          "mounting": "Concealed studs or screws",
+          "example": "300 W × 120 H mm"
+        },
+        {
+          "name": "Etched stainless steel plate",
+          "use": "Management offices and commercial facilities.",
+          "benefit": "Durable, precise identification.",
+          "material": "Brushed stainless steel; etched or engraved graphics",
+          "lighting": "None",
+          "mounting": "Concealed studs or mechanical fixing",
+          "example": "300 W × 120 H mm"
+        },
+        {
+          "name": "Acrylic stand-off plaque",
+          "use": "Office logos and tenant identification.",
+          "benefit": "Creates a light, floating appearance.",
+          "material": "Clear cast acrylic with printed or etched artwork",
+          "lighting": "None",
+          "mounting": "Metal stand-offs at corners",
+          "example": "300 W × 200 H mm"
+        },
+        {
+          "name": "Printed aluminium composite plate",
+          "use": "Conference rooms and commercial interiors.",
+          "benefit": "Supports full-colour brand graphics.",
+          "material": "Aluminium composite panel; printed or applied vinyl",
+          "lighting": "None",
+          "mounting": "Concealed fixing or suitable adhesive",
+          "example": "300 W × 150 H mm"
+        },
+        {
+          "name": "Engraved timber plate",
+          "use": "Boutique hotels and warm interior schemes.",
+          "benefit": "Adds a natural material character.",
+          "material": "Sealed timber or veneered substrate; engraving",
+          "lighting": "None",
+          "mounting": "Concealed screws or cleat",
+          "example": "300 W × 120 H mm"
+        },
+        {
+          "name": "Modular slide-in plate",
+          "use": "Offices, desks and changing room assignments.",
+          "benefit": "Replaceable information without replacing the frame.",
+          "material": "Extruded aluminium frame; changeable insert",
+          "lighting": "None",
+          "mounting": "Wall-fixed frame",
+          "example": "300 W × 100 H mm"
+        }
+      ]
     },
     {
       "id": "interior-retail",
-      "title": "Interior, hospitality & retail signage",
-      "text": "Carry the brand into the customer journey and help people make decisions.",
+      "tabLabel": "Retail & digital",
+      "title": "Retail, hospitality & illuminated display signage",
+      "text": "Combine brand presentation with clear product, service and visitor information.",
+      "board": "retail",
       "types": [
         {
-          "name": "Reception & lobby identity signs",
-          "use": "Office receptions, hotels, clinics and corporate headquarters.",
-          "benefit": "Reinforce brand identity at the visitor's arrival point."
+          "name": "Rigid-face lightbox",
+          "use": "Shopfronts, lobbies and directories.",
+          "benefit": "Evenly illuminated graphics.",
+          "material": "Metal housing; translucent acrylic or diffuser face",
+          "lighting": "Internal LED modules",
+          "mounting": "Wall brackets or built-in support",
+          "example": "1,200 W × 600 H mm"
         },
         {
-          "name": "Wall-mounted graphic panels",
-          "use": "Feature walls, corporate interiors, museums and branded environments.",
-          "benefit": "Communicate messages or narratives through an integrated interior design."
+          "name": "Flexible-face illuminated cabinet",
+          "use": "Large retail fascias and broad advertising panels.",
+          "benefit": "Supports large continuous illuminated graphics.",
+          "material": "Metal frame; tensioned translucent flexible face",
+          "lighting": "Internal LED lighting",
+          "mounting": "Designed support frame and access",
+          "example": "3,000 W × 1,000 H mm"
+        },
+        {
+          "name": "Digital LED display",
+          "use": "Retail promotions and lobby information.",
+          "benefit": "Allows changing content.",
+          "material": "Specialist LED or digital display; metal surround",
+          "lighting": "Self-illuminated screen",
+          "mounting": "Supplier-approved brackets; power/data coordination",
+          "example": "1,500 W × 900 H mm"
+        },
+        {
+          "name": "Menu boards",
+          "use": "Restaurants, cafes and food courts.",
+          "benefit": "Presents products and prices clearly.",
+          "material": "Printed panel or digital screen with frame",
+          "lighting": "Optional lit panel or screen",
+          "mounting": "Wall, ceiling or counter mount as specified",
+          "example": "1,200 W × 500 H mm"
+        },
+        {
+          "name": "Point-of-sale display sign",
+          "use": "Retail counters and product displays.",
+          "benefit": "Highlights products near purchase decisions.",
+          "material": "Acrylic, timber or metal graphic display",
+          "lighting": "Optional integrated accent lighting",
+          "mounting": "Counter or display fixture",
+          "example": "400 W × 550 H mm"
         },
         {
           "name": "Window graphics & decorative films",
-          "use": "Retail glazing, office partitions and hospitality interiors.",
-          "benefit": "Display promotions, add visual privacy or mark transparent surfaces where required."
-        },
-        {
-          "name": "Point-of-sale & product display signs",
-          "use": "Retail shelves, counters, product displays and promotional zones.",
-          "benefit": "Highlight products and organise information near purchase decisions."
-        },
-        {
-          "name": "Menu boards & food-service displays",
-          "use": "Cafes, restaurants, food courts and takeaway counters.",
-          "benefit": "Present clear product and price information while supporting the brand."
-        },
-        {
-          "name": "Hotel & guest-service signs",
-          "use": "Guest rooms, lifts, amenities, dining areas and reception points.",
-          "benefit": "Create a coherent guest journey and identify services consistently."
-        },
-        {
-          "name": "Decorative floor graphics",
-          "use": "Exhibitions, retail displays and branded circulation routes.",
-          "benefit": "Guide attention or reinforce a campaign, with surface suitability reviewed for the site."
+          "use": "Shopfront glazing and office partitions.",
+          "benefit": "Promotes brands and adds visual privacy.",
+          "material": "Printed or cut window film",
+          "lighting": "None",
+          "mounting": "Applied to compatible glazing",
+          "example": "1,200 W × 1,800 H mm"
         }
       ]
     },
     {
       "id": "safety-parking",
+      "tabLabel": "Safety & parking",
       "title": "Parking, safety & operational signage",
-      "text": "Communicate essential information clearly within the project's approved system.",
+      "text": "Integrate approved information with the site routing and specialist requirements. These are concept illustrations, not compliance templates.",
+      "board": "safety",
       "types": [
         {
-          "name": "Parking identification & bay signs",
-          "use": "Car parks, offices, hotels, residential sites and visitor parking.",
-          "benefit": "Help users identify entrances, zones, bays and designated areas."
+          "name": "Vehicular directional signs",
+          "use": "Business parks, service roads and private sites.",
+          "benefit": "Supports organised vehicle circulation.",
+          "material": "Metal panel with suitable reflective graphics",
+          "lighting": "Reflective or external lighting as specified",
+          "mounting": "Engineered post and foundation",
+          "example": "900 W × 600 H mm"
         },
         {
-          "name": "Vehicular directional & site circulation signs",
-          "use": "Business parks, campuses, service areas and private development roads.",
-          "benefit": "Support organised movement using the approved site routing and sign schedule."
+          "name": "Parking bay identification",
+          "use": "Hotels, offices and visitor parking.",
+          "benefit": "Identifies bays and designated zones.",
+          "material": "Powder-coated metal or durable printed panel",
+          "lighting": "Non-lit or reflective",
+          "mounting": "Post, wall or approved support",
+          "example": "300 W × 450 H mm"
         },
         {
-          "name": "Safety, warning & prohibition signs",
-          "use": "Industrial facilities, workshops, construction sites and operational areas.",
-          "benefit": "Communicate the specified hazard, restriction or safety instruction clearly."
+          "name": "Warning & prohibition signs",
+          "use": "Workshops, construction sites and operational areas.",
+          "benefit": "Communicates approved hazards and restrictions.",
+          "material": "Durable printed or enamel-coated panel",
+          "lighting": "As specified by safety specialist",
+          "mounting": "Secure wall, fence or post fixing",
+          "example": "300 W × 300 H mm"
         },
         {
-          "name": "Emergency & evacuation identification",
-          "use": "Commercial and institutional buildings as part of an approved life-safety system.",
-          "benefit": "Support recognition of emergency information using the responsible specialist's requirements."
+          "name": "Emergency & exit identification",
+          "use": "Commercial and institutional buildings.",
+          "benefit": "Supports the approved life-safety system.",
+          "material": "Specialist sign assembly and approved pictograms",
+          "lighting": "As specified for life-safety system",
+          "mounting": "Approved wall or ceiling mount",
+          "example": "300 W × 150 H mm"
         },
         {
-          "name": "Industrial asset & equipment signs",
-          "use": "Factories, plant rooms, warehouses and service installations.",
-          "benefit": "Identify equipment, operational zones and maintenance information."
+          "name": "Asset & equipment labels",
+          "use": "Factories, warehouses and plant rooms.",
+          "benefit": "Identifies equipment and maintenance information.",
+          "material": "Engraved metal or durable laminate",
+          "lighting": "None",
+          "mounting": "Mechanical fixing or specified adhesive",
+          "example": "150 W × 75 H mm"
         },
         {
           "name": "Regulatory & informational signs",
-          "use": "Managed public and commercial environments where instructions or restrictions apply.",
-          "benefit": "Present approved site rules and information consistently."
+          "use": "Managed public and commercial environments.",
+          "benefit": "Communicates approved site rules.",
+          "material": "Printed metal or composite panel",
+          "lighting": "None or reflective finish",
+          "mounting": "Wall or post fixing",
+          "example": "450 W × 600 H mm"
         }
       ]
     },
     {
       "id": "exhibition-promotional",
-      "title": "Exhibition, event & temporary signage",
-      "text": "Build a temporary visual identity around event requirements and assembly.",
+      "tabLabel": "Events & graphics",
+      "title": "Exhibition, events & temporary graphics",
+      "text": "Create a temporary identity coordinated with transport, assembly, branding and venue requirements.",
+      "board": "event",
       "types": [
         {
-          "name": "Exhibition stand fascia & branding",
-          "use": "Trade show stands, exhibition booths and branded displays.",
-          "benefit": "Make exhibitor identity easy to recognise while coordinating with stand construction."
+          "name": "Exhibition stand fascia",
+          "use": "Trade show booths and brand displays.",
+          "benefit": "Makes exhibitor identity easy to recognise.",
+          "material": "Fabricated fascia, applied letters or logo",
+          "lighting": "Optional internal LED lighting",
+          "mounting": "Integrated into approved stand structure",
+          "example": "3,000 W × 500 H mm"
         },
         {
-          "name": "Event directional & sponsor signs",
-          "use": "Conferences, festivals, launches and temporary venues.",
-          "benefit": "Help guests find event spaces and provide consistent sponsor visibility."
+          "name": "Event directional & sponsor boards",
+          "use": "Conferences, launches and festivals.",
+          "benefit": "Guides visitors and displays sponsor identity.",
+          "material": "Printed composite board or framed panel",
+          "lighting": "Typically non-lit",
+          "mounting": "Portable base or secured venue support",
+          "example": "800 W × 1,800 H mm"
         },
         {
-          "name": "Banner, fabric & tension-frame signage",
-          "use": "Temporary displays, exhibitions, promotional campaigns and interior features.",
-          "benefit": "Support projected brand graphics in a format chosen for the agreed display system."
+          "name": "Tension-fabric banner",
+          "use": "Exhibition booths and temporary campaigns.",
+          "benefit": "Creates a smooth interchangeable graphic surface.",
+          "material": "Printed textile and aluminium tension frame",
+          "lighting": "Optional backlit system",
+          "mounting": "Frame mounted to approved support",
+          "example": "2,400 W × 2,400 H mm"
         },
         {
           "name": "Hoarding & construction graphics",
-          "use": "Development perimeters, project launches and worksite branding.",
-          "benefit": "Communicate approved information and improve the visual presentation of temporary boundaries."
+          "use": "Development boundaries and project launches.",
+          "benefit": "Displays approved information and project imagery.",
+          "material": "Printed film or graphic panels on hoarding",
+          "lighting": "Optional external lighting",
+          "mounting": "Approved hoarding frame",
+          "example": "2,400 W × 2,000 H mm per panel"
         },
         {
-          "name": "Portable & A-frame signs",
-          "use": "Retail entrances, pop-ups and temporary information points.",
-          "benefit": "Provide flexible short-term identification where placement is permitted."
+          "name": "Portable A-frame sign",
+          "use": "Store entrances and pop-ups.",
+          "benefit": "Provides flexible short-term visibility.",
+          "material": "Metal or timber folding frame with inserts",
+          "lighting": "Typically non-lit",
+          "mounting": "Freestanding; secure placement as needed",
+          "example": "600 W × 1,000 H mm"
         },
         {
           "name": "Vehicle & fleet graphics",
-          "use": "Commercial vehicles, service fleets and promotional vehicles.",
-          "benefit": "Extend brand recognition through coordinated artwork and vehicle-specific layouts."
+          "use": "Commercial service vehicles and promotional fleets.",
+          "benefit": "Extends brand visibility across vehicles.",
+          "material": "Vehicle-grade printed or cut wrap film",
+          "lighting": "None",
+          "mounting": "Applied to prepared compatible bodywork",
+          "example": "Sized to vehicle template"
         }
       ]
     }

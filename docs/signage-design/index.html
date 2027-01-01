@@ -265,77 +265,170 @@ footer .wrap {
     scroll-behavior: auto;
   }
 }
-/* The signage taxonomy shares the guide's existing typography and palette. */
-.signage-catalog {
-  scroll-margin-top: 1rem;
+/* Catalogue only: retain the existing logo and guide palette. */
+.catalog-page {
+  --catalog-header: 66px;
+}
+.catalog-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #191815;
+  box-shadow: 0 4px 18px #0003;
+}
+.catalog-header .wrap {
+  min-height: var(--catalog-header);
+  gap: 14px;
+}
+.catalog-header .logo {
+  width: 150px;
+}
+.catalog-page .skip:focus {
+  position: fixed;
+  z-index: 40;
+}
+.catalog-page #main,
+.catalog-page #quote,
+.signage-catalog,
+.signage-group {
+  scroll-margin-top: calc(var(--catalog-header) + 18px);
+}
+.catalog-disclaimer {
+  font-size: 0.82rem;
+  max-width: 92ch;
 }
 .signage-jump {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  margin: 24px 0 36px;
+  margin: 24px 0 30px;
+  padding: 10px 6px;
+  overflow-x: auto;
+  position: sticky;
+  top: var(--catalog-header);
+  z-index: 20;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--card);
 }
 .signage-jump a {
+  flex: 0 0 auto;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 9px 12px;
+  border-radius: 7px;
+  padding: 10px 13px;
   color: var(--gold-light);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 .signage-jump a:hover {
   border-color: var(--gold);
   color: var(--text);
 }
+.signage-jump a[aria-selected="true"] {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--ink);
+}
+.signage-jump a:focus-visible {
+  outline-offset: 2px;
+}
 .signage-group {
-  margin-top: 36px;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(var(--catalog-header) + 82px);
+  margin-top: 32px;
+}
+.signage-group[hidden] {
+  display: none !important;
 }
 .signage-group h3 {
   color: var(--gold-light);
-  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
 }
-.signage-group > p {
+.signage-group-intro {
   margin-bottom: 20px;
 }
 .signage-types {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 .signage-types li {
   min-width: 0;
-  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--card);
 }
+.signage-render {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #28241f;
+}
+/* Six equally sized square renders share one optimized WebP request per category. */
+.signage-render img {
+  position: absolute;
+  width: 300%;
+  max-width: none;
+  height: 200%;
+  left: calc(-100% * var(--col));
+  top: calc(-100% * var(--row));
+  object-fit: fill;
+}
+.signage-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
 .signage-types h4 {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   line-height: 1.35;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   color: var(--text);
 }
 .signage-types dl {
-  margin: 0;
+  margin: 0 0 18px;
 }
 .signage-types dt {
   color: var(--gold-light);
-  font-size: 0.73rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 750;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.075em;
 }
 .signage-types dd {
   margin: 2px 0 12px;
   color: var(--muted);
-  font-size: 0.91rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .signage-types dd:last-child {
   margin-bottom: 0;
+}
+.type-enquiry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.type-enquiry:hover {
+  background: var(--gold-light);
+  color: var(--ink);
 }
 .catalog-callout {
   display: flex;
@@ -352,51 +445,48 @@ footer .wrap {
   margin: 0;
   max-width: 65ch;
 }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
+  .signage-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .catalog-page {
+    --catalog-header: 62px;
+  }
+  .catalog-header .logo {
+    width: 114px;
+  }
+  .catalog-header nav {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .catalog-header nav a {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .catalog-header nav a:first-child {
+    display: none;
+  }
   .signage-types {
     grid-template-columns: minmax(0, 1fr);
   }
-  .signage-types li {
+  .signage-detail {
     padding: 18px;
   }
-}
-
-.signage-group-intro {
-  margin-bottom: 20px;
-}
-.signage-group-intro.with-example {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
-  align-items: center;
-  gap: 24px;
-}
-.signage-example img {
-  border-radius: 8px;
-  max-height: 210px;
-  width: 100%;
-  object-fit: contain;
-  background: var(--card);
-}
-.signage-example figcaption {
-  margin-top: 7px;
-}
-@media (max-width: 760px) {
-  .signage-group-intro.with-example {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .signage-example img {
-    max-height: 280px;
+  .signage-jump {
+    margin-inline: -4px;
   }
 }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://skalaup.com/signage-design/#webpage","url":"https://skalaup.com/signage-design/","name":"Signage Design, Wayfinding & Fabrication Drawings | SkalaUp","description":"Explore signage types, uses and design benefits. Remote signage design, 3D concepts, shop drawings and wayfinding detailing for businesses, contractors and fabricators.","isPartOf":{"@id":"https://skalaup.com/#website"},"about":{"@id":"https://skalaup.com/signage-design/#service"},"inLanguage":"en"},{"@type":"Service","@id":"https://skalaup.com/signage-design/#service","name":"Signage Design, Wayfinding & Fabrication Drawings","serviceType":["3D signage concepts and placement studies","Sign layouts, dimensions and finish specifications","Letter sections, fixing details and installation drawings"],"description":"Explore signage types, uses and design benefits. Remote signage design, 3D concepts, shop drawings and wayfinding detailing for businesses, contractors and fabricators.","provider":{"@id":"https://skalaup.com/#organization"},"areaServed":[{"@type":"AdministrativeArea","name":"Abu Dhabi"},{"@type":"AdministrativeArea","name":"Ajman"},{"@type":"AdministrativeArea","name":"Dubai"},{"@type":"AdministrativeArea","name":"Fujairah"},{"@type":"AdministrativeArea","name":"Ras Al Khaimah"},{"@type":"AdministrativeArea","name":"Sharjah"},{"@type":"AdministrativeArea","name":"Umm Al Quwain"},{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"Saudi Arabia"},{"@type":"Country","name":"Qatar"},{"@type":"Country","name":"Kuwait"},{"@type":"Country","name":"Bahrain"},{"@type":"Country","name":"Oman"},{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"Switzerland"},{"@type":"Country","name":"Germany"},{"@type":"Country","name":"Netherlands"},{"@type":"Country","name":"France"},{"@type":"Country","name":"Denmark"},{"@type":"Country","name":"Sweden"},{"@type":"Country","name":"Norway"},{"@type":"Country","name":"Finland"},{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"},{"@type":"Country","name":"Australia"},{"@type":"Country","name":"India"}],"image":"https://skalaup.com/assets/service-signage-Dzz-0IVQ.jpg","url":"https://skalaup.com/signage-design/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skalaup.com/"},{"@type":"ListItem","position":2,"name":"Signage Design, Wayfinding & Fabrication Drawings","item":"https://skalaup.com/signage-design/"}]}]}</script>
 </head>
-<body>
+<body class="catalog-page">
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="catalog-header">
   <div class="wrap">
     <a href="../" aria-label="SkalaUp home"><img class="logo" src="../assets/skalaup-logo-D07lgE-m.png" srcset="../assets/skalaup-logo.png.224-C4CPG4w6.webp 224w, ../assets/skalaup-logo.png.448-oDyOnYO7.webp 448w, ../assets/skalaup-logo.png.896-D0uYZLfm.webp 896w" sizes="(max-width: 760px) 138px, 174px" width="1024" height="367" alt="SkalaUp"></a>
-    <nav aria-label="Main navigation"><a href="../#services">All services</a><a href="#quote">Project enquiry</a></nav>
+    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../#services">All services</a><a href="#quote">Project enquiry</a></nav>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -414,94 +504,351 @@ footer .wrap {
   <section class="signage-catalog" id="signage-types" aria-labelledby="signage-types-heading">
     <p class="eyebrow">Signage selection guide</p>
     <h2 id="signage-types-heading">Explore signage types, uses and benefits</h2>
-    <p>Choose the sign around the audience, viewing distance, location, brand identity, access needs and installation conditions. The following guide covers the principal types used across commercial, hospitality, retail, public and industrial projects.</p>
-    <nav class="signage-jump" aria-label="Signage categories"><a href="#building-identity">Building identity &amp; exterior signage</a>
-<a href="#illuminated">Illuminated &amp; digital signage</a>
-<a href="#wayfinding">Wayfinding &amp; destination signage</a>
-<a href="#interior-retail">Interior, hospitality &amp; retail signage</a>
-<a href="#safety-parking">Parking, safety &amp; operational signage</a>
-<a href="#exhibition-promotional">Exhibition, event &amp; temporary signage</a></nav>
-    <section class="signage-group" id="building-identity" aria-labelledby="building-identity-heading">
+    <p>Select a category, then compare realistic signage concept renders, applications and typical construction options. Choose the type that fits your project and send a specific enquiry.</p>
+    <p class="catalog-disclaimer">Concept renders and example dimensions are illustrative, not completed projects, brand affiliations or approved fabrication specifications. Final materials, lighting, fixing, accessibility and safety requirements depend on the project and specialist review.</p>
+    <nav class="signage-jump" data-signage-tabs aria-label="Signage categories"><a id="tab-illuminated" href="#illuminated" data-tab="illuminated">Facade letters</a>
+<a id="tab-freestanding" href="#freestanding" data-tab="freestanding">Totems &amp; pylons</a>
+<a id="tab-building-identity" href="#building-identity" data-tab="building-identity">Building signage</a>
+<a id="tab-wayfinding" href="#wayfinding" data-tab="wayfinding">Wayfinding</a>
+<a id="tab-plates" href="#plates" data-tab="plates">Plates &amp; plaques</a>
+<a id="tab-interior-retail" href="#interior-retail" data-tab="interior-retail">Retail &amp; digital</a>
+<a id="tab-safety-parking" href="#safety-parking" data-tab="safety-parking">Safety &amp; parking</a>
+<a id="tab-exhibition-promotional" href="#exhibition-promotional" data-tab="exhibition-promotional">Events &amp; graphics</a></nav>
+    <section class="signage-group" id="illuminated" aria-labelledby="illuminated-heading" data-tab-panel>
       <div class="signage-group-intro">
-        <div><h3 id="building-identity-heading">Building identity &amp; exterior signage</h3>
-        <p>Make a business or destination easy to recognise from the street.</p></div>
-        
+        <h3 id="illuminated-heading">Facade lettering &amp; illumination</h3>
+        <p>Compare single-letter samples A–F at the same scale. Choose the light direction, finish and depth before developing your brand lettering.</p>
       </div>
-      <ul class="signage-types"><li data-signage-type><h4>Shopfront / fascia signs</h4><dl><dt>Typical use</dt><dd>Retail stores, offices, restaurants and commercial entrances.</dd><dt>Why it matters</dt><dd>Identify the tenant and create a consistent first impression.</dd></dl></li>
-<li data-signage-type><h4>Dimensional letters &amp; logos</h4><dl><dt>Typical use</dt><dd>Metal, acrylic or fabricated letters on facades, entrance walls and branded features.</dd><dt>Why it matters</dt><dd>Add depth, material character and a premium architectural finish.</dd></dl></li>
-<li data-signage-type><h4>Flat cut letters &amp; panels</h4><dl><dt>Typical use</dt><dd>Building names, suite numbers, reception walls and simple exterior signs.</dd><dt>Why it matters</dt><dd>Offer clean identification where the design calls for a slim profile.</dd></dl></li>
-<li data-signage-type><h4>Projecting / blade signs</h4><dl><dt>Typical use</dt><dd>Pedestrian streets, mall corridors and shopfronts viewed from the side.</dd><dt>Why it matters</dt><dd>Make entrances easier to identify from approaching foot traffic.</dd></dl></li>
-<li data-signage-type><h4>Monument signs</h4><dl><dt>Typical use</dt><dd>Low freestanding identity signs at campuses, residential developments and hotels.</dd><dt>Why it matters</dt><dd>Create a landmark at ground level and identify the property&#39;s entrance.</dd></dl></li>
-<li data-signage-type><h4>Pylon &amp; pole signs</h4><dl><dt>Typical use</dt><dd>Retail parks, roadside businesses, service stations and business complexes.</dd><dt>Why it matters</dt><dd>Improve long-distance recognition and display multiple tenants where required.</dd></dl></li>
-<li data-signage-type><h4>Rooftop &amp; high-level facade signs</h4><dl><dt>Typical use</dt><dd>Large buildings, hospitality venues and prominent commercial properties.</dd><dt>Why it matters</dt><dd>Help identify the building from distant approaches and skyline views.</dd></dl></li></ul>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/facade.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of A · Front-lit channel letters"></div>
+          <div class="signage-detail"><h4>A · Front-lit channel letters</h4>
+          <dl><dt>Typical use</dt><dd>Retail fascias and commercial entrances.</dd><dt>Why it matters</dt><dd>Bright, readable illuminated face.</dd><dt>Material options</dt><dd>Translucent acrylic face; aluminium returns</dd><dt>Illumination</dt><dd>Internal LED modules; light through face</dd><dt>Mounting concept</dt><dd>Concealed studs or raceway</dd><dt>Example size</dt><dd>400 mm high × 80 mm deep</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+A+%C2%B7+Front-lit+channel+letters+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about A · Front-lit channel letters">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/facade.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of B · Halo-lit / backlit letters"></div>
+          <div class="signage-detail"><h4>B · Halo-lit / backlit letters</h4>
+          <dl><dt>Typical use</dt><dd>Hotels, corporate and luxury retail.</dd><dt>Why it matters</dt><dd>Soft rear glow, with a solid metal face.</dd><dt>Material options</dt><dd>Brushed brass-finish metal; translucent rear</dd><dt>Illumination</dt><dd>Rear-facing LEDs; halo on wall</dd><dt>Mounting concept</dt><dd>Stand-off studs with wiring access</dd><dt>Example size</dt><dd>400 mm high × 60 mm deep</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+B+%C2%B7+Halo-lit+%2F+backlit+letters+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about B · Halo-lit / backlit letters">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/facade.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of C · Edge-lit acrylic letters"></div>
+          <div class="signage-detail"><h4>C · Edge-lit acrylic letters</h4>
+          <dl><dt>Typical use</dt><dd>Boutiques and interior brand features.</dd><dt>Why it matters</dt><dd>Highlights the glowing perimeter.</dd><dt>Material options</dt><dd>Clear cast acrylic; polished edges</dd><dt>Illumination</dt><dd>LED coupled into acrylic edge</dd><dt>Mounting concept</dt><dd>Concealed brackets or stand-offs</dd><dt>Example size</dt><dd>400 mm high × 25 mm thick</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+C+%C2%B7+Edge-lit+acrylic+letters+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about C · Edge-lit acrylic letters">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/facade.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of D · Face &amp; halo-lit letters"></div>
+          <div class="signage-detail"><h4>D · Face &amp; halo-lit letters</h4>
+          <dl><dt>Typical use</dt><dd>Prominent hospitality and retail identity.</dd><dt>Why it matters</dt><dd>Combines a luminous face with a wall halo.</dd><dt>Material options</dt><dd>Translucent acrylic face; metal returns; rear diffuser</dd><dt>Illumination</dt><dd>Separate face and rear LED illumination</dd><dt>Mounting concept</dt><dd>Stand-offs with concealed cabling</dd><dt>Example size</dt><dd>400 mm high × 100 mm deep</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+D+%C2%B7+Face+%26+halo-lit+letters+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about D · Face &amp; halo-lit letters">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/facade.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of E · Non-lit built-up letters"></div>
+          <div class="signage-detail"><h4>E · Non-lit built-up letters</h4>
+          <dl><dt>Typical use</dt><dd>Reception walls and architectural facades.</dd><dt>Why it matters</dt><dd>Premium visual depth without internal lighting.</dd><dt>Material options</dt><dd>Fabricated metal with brushed or coated finish</dd><dt>Illumination</dt><dd>None; optional external wash</dd><dt>Mounting concept</dt><dd>Concealed studs or cleats</dd><dt>Example size</dt><dd>400 mm high × 40 mm deep</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+E+%C2%B7+Non-lit+built-up+letters+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about E · Non-lit built-up letters">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/facade.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of F · Non-lit flat-cut letters"></div>
+          <div class="signage-detail"><h4>F · Non-lit flat-cut letters</h4>
+          <dl><dt>Typical use</dt><dd>Suite numbers, building names and reception logos.</dd><dt>Why it matters</dt><dd>Clean, slim and understated profile.</dd><dt>Material options</dt><dd>Laser-cut brass-finish aluminium or stainless steel</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Flush studs or suitable adhesive system</dd><dt>Example size</dt><dd>400 mm high × 3 mm thick</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+F+%C2%B7+Non-lit+flat-cut+letters+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about F · Non-lit flat-cut letters">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
     </section>
-<section class="signage-group" id="illuminated" aria-labelledby="illuminated-heading">
-      <div class="signage-group-intro with-example">
-        <div><h3 id="illuminated-heading">Illuminated &amp; digital signage</h3>
-        <p>Plan visibility, lighting character and integration with the built environment.</p></div>
-        <figure class="signage-example"><img loading="lazy" decoding="async" src="../assets/portfolio-signage-3-CB28lL3e.jpg" srcset="../assets/portfolio-signage-3.jpg.1080-Cz2hbr0e.webp 1080w, ../assets/portfolio-signage-3.jpg.400-N0M9s8rX.webp 400w, ../assets/portfolio-signage-3.jpg.720-BhHys8Pd.webp 720w" sizes="(max-width:760px) calc(100vw - 32px), 300px" width="1312" height="1199" alt="Charcoal shopfront with halo-lit brass signage at early evening"><figcaption>Shopfront Sign Concept · Design concept</figcaption></figure>
-      </div>
-      <ul class="signage-types"><li data-signage-type><h4>Front-lit channel letters</h4><dl><dt>Typical use</dt><dd>Shopfronts, building entrances and commercial brand marks.</dd><dt>Why it matters</dt><dd>Provide an illuminated letter face that can improve recognition after dark.</dd></dl></li>
-<li data-signage-type><h4>Halo-lit / reverse-lit letters</h4><dl><dt>Typical use</dt><dd>Hotels, premium retail, corporate entrances and interior branding.</dd><dt>Why it matters</dt><dd>Create a soft backlit outline for a refined architectural appearance.</dd></dl></li>
-<li data-signage-type><h4>Face and halo-lit letters</h4><dl><dt>Typical use</dt><dd>Prominent retail and hospitality brand lettering.</dd><dt>Why it matters</dt><dd>Combine lit faces with a backlit effect where the design and mounting permit.</dd></dl></li>
-<li data-signage-type><h4>Lightbox signs</h4><dl><dt>Typical use</dt><dd>Shopfront panels, transit advertising frames, directories and menu displays.</dd><dt>Why it matters</dt><dd>Present graphics on an illuminated surface with a defined visual identity.</dd></dl></li>
-<li data-signage-type><h4>Flexible-face illuminated signs</h4><dl><dt>Typical use</dt><dd>Larger illuminated fascia and commercial display panels.</dd><dt>Why it matters</dt><dd>Support broad graphic faces suited to the specified sign construction.</dd></dl></li>
-<li data-signage-type><h4>Neon-style &amp; LED accent signs</h4><dl><dt>Typical use</dt><dd>Restaurants, experiential retail, entertainment venues and feature walls.</dd><dt>Why it matters</dt><dd>Create distinctive accent lighting and character.</dd></dl></li>
-<li data-signage-type><h4>Digital screens &amp; LED display signs</h4><dl><dt>Typical use</dt><dd>Retail promotions, lobby information and changeable commercial displays.</dd><dt>Why it matters</dt><dd>Enable changing content. Design detailing can coordinate the display surround and mounting with a specialist supplier.</dd></dl></li></ul>
-    </section>
-<section class="signage-group" id="wayfinding" aria-labelledby="wayfinding-heading">
-      <div class="signage-group-intro with-example">
-        <div><h3 id="wayfinding-heading">Wayfinding &amp; destination signage</h3>
-        <p>Help visitors understand where they are and where they need to go.</p></div>
-        <figure class="signage-example"><img loading="lazy" decoding="async" src="../assets/wayfinding-totem-D4plhGw8.webp" width="1344" height="756" alt="Curved bronze and gold wayfinding totem with Arabic and English directions on a desert walkway"><figcaption>Wayfinding Totem · Design concept</figcaption></figure>
-      </div>
-      <ul class="signage-types"><li data-signage-type><h4>Directional signs</h4><dl><dt>Typical use</dt><dd>Hospitals, airports, malls, offices, campuses and public destinations.</dd><dt>Why it matters</dt><dd>Reduce confusion by placing clear directions at decision points.</dd></dl></li>
-<li data-signage-type><h4>Freestanding wayfinding totems</h4><dl><dt>Typical use</dt><dd>Outdoor walkways, public spaces, resorts and mixed-use developments.</dd><dt>Why it matters</dt><dd>Organise multiple destinations into a visible, recognisable information point.</dd></dl></li>
-<li data-signage-type><h4>Directories &amp; map signs</h4><dl><dt>Typical use</dt><dd>Building lobbies, mall entrances, healthcare facilities and business parks.</dd><dt>Why it matters</dt><dd>Help visitors plan routes and locate tenants or services.</dd></dl></li>
-<li data-signage-type><h4>Room, door &amp; identification signs</h4><dl><dt>Typical use</dt><dd>Hotels, clinics, offices, meeting rooms and residential buildings.</dd><dt>Why it matters</dt><dd>Confirm destinations and create a consistent identification system.</dd></dl></li>
-<li data-signage-type><h4>Suspended directional signs</h4><dl><dt>Typical use</dt><dd>Long corridors, concourses, airports and shopping centres.</dd><dt>Why it matters</dt><dd>Support visibility above crowds or where wall space is limited.</dd></dl></li>
-<li data-signage-type><h4>Accessible &amp; tactile signs</h4><dl><dt>Typical use</dt><dd>Public-facing buildings, lifts, rooms and designated accessible routes.</dd><dt>Why it matters</dt><dd>Support inclusive navigation when designed to the applicable accessibility requirements.</dd></dl></li>
-<li data-signage-type><h4>Interpretive &amp; heritage signs</h4><dl><dt>Typical use</dt><dd>Museums, parks, cultural attractions and visitor destinations.</dd><dt>Why it matters</dt><dd>Communicate stories and contextual information while supporting the place identity.</dd></dl></li></ul>
-    </section>
-<section class="signage-group" id="interior-retail" aria-labelledby="interior-retail-heading">
+<section class="signage-group" id="freestanding" aria-labelledby="freestanding-heading" data-tab-panel>
       <div class="signage-group-intro">
-        <div><h3 id="interior-retail-heading">Interior, hospitality &amp; retail signage</h3>
-        <p>Carry the brand into the customer journey and help people make decisions.</p></div>
-        
+        <h3 id="freestanding-heading">Freestanding totems, monument &amp; pylon signs</h3>
+        <p>Identify properties and guide visitors at approach roads, entrances and pedestrian paths.</p>
       </div>
-      <ul class="signage-types"><li data-signage-type><h4>Reception &amp; lobby identity signs</h4><dl><dt>Typical use</dt><dd>Office receptions, hotels, clinics and corporate headquarters.</dd><dt>Why it matters</dt><dd>Reinforce brand identity at the visitor&#39;s arrival point.</dd></dl></li>
-<li data-signage-type><h4>Wall-mounted graphic panels</h4><dl><dt>Typical use</dt><dd>Feature walls, corporate interiors, museums and branded environments.</dd><dt>Why it matters</dt><dd>Communicate messages or narratives through an integrated interior design.</dd></dl></li>
-<li data-signage-type><h4>Window graphics &amp; decorative films</h4><dl><dt>Typical use</dt><dd>Retail glazing, office partitions and hospitality interiors.</dd><dt>Why it matters</dt><dd>Display promotions, add visual privacy or mark transparent surfaces where required.</dd></dl></li>
-<li data-signage-type><h4>Point-of-sale &amp; product display signs</h4><dl><dt>Typical use</dt><dd>Retail shelves, counters, product displays and promotional zones.</dd><dt>Why it matters</dt><dd>Highlight products and organise information near purchase decisions.</dd></dl></li>
-<li data-signage-type><h4>Menu boards &amp; food-service displays</h4><dl><dt>Typical use</dt><dd>Cafes, restaurants, food courts and takeaway counters.</dd><dt>Why it matters</dt><dd>Present clear product and price information while supporting the brand.</dd></dl></li>
-<li data-signage-type><h4>Hotel &amp; guest-service signs</h4><dl><dt>Typical use</dt><dd>Guest rooms, lifts, amenities, dining areas and reception points.</dd><dt>Why it matters</dt><dd>Create a coherent guest journey and identify services consistently.</dd></dl></li>
-<li data-signage-type><h4>Decorative floor graphics</h4><dl><dt>Typical use</dt><dd>Exhibitions, retail displays and branded circulation routes.</dd><dt>Why it matters</dt><dd>Guide attention or reinforce a campaign, with surface suitability reviewed for the site.</dd></dl></li></ul>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/freestanding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Monument sign"></div>
+          <div class="signage-detail"><h4>Monument sign</h4>
+          <dl><dt>Typical use</dt><dd>Hotels, residential entrances and business parks.</dd><dt>Why it matters</dt><dd>Creates a low architectural landmark.</dd><dt>Material options</dt><dd>Metal cladding, stone or composite panels on frame</dd><dt>Illumination</dt><dd>Optional integrated or external LEDs</dd><dt>Mounting concept</dt><dd>Engineered frame and foundation</dd><dt>Example size</dt><dd>2,000 W × 800 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Monument+sign+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Monument sign">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/freestanding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Double-sided identity totem"></div>
+          <div class="signage-detail"><h4>Double-sided identity totem</h4>
+          <dl><dt>Typical use</dt><dd>Commercial entrances and approach routes.</dd><dt>Why it matters</dt><dd>Keeps the property visible from both directions.</dd><dt>Material options</dt><dd>Metal clad frame with acrylic or metal faces</dd><dt>Illumination</dt><dd>Optional internal illumination</dd><dt>Mounting concept</dt><dd>Engineered base plate and foundation</dd><dt>Example size</dt><dd>1,000 W × 3,000 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Double-sided+identity+totem+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Double-sided identity totem">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/freestanding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Multi-tenant pylon"></div>
+          <div class="signage-detail"><h4>Multi-tenant pylon</h4>
+          <dl><dt>Typical use</dt><dd>Retail parks and mixed-use developments.</dd><dt>Why it matters</dt><dd>Organises several tenant identities at a distance.</dd><dt>Material options</dt><dd>Steel support; replaceable aluminium or acrylic panels</dd><dt>Illumination</dt><dd>Optional individually lit panels</dd><dt>Mounting concept</dt><dd>Engineered support and footing</dd><dt>Example size</dt><dd>1,500 W × 5,000 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Multi-tenant+pylon+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Multi-tenant pylon">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/freestanding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Pedestrian wayfinding totem"></div>
+          <div class="signage-detail"><h4>Pedestrian wayfinding totem</h4>
+          <dl><dt>Typical use</dt><dd>Resorts, parks, campuses and heritage destinations.</dd><dt>Why it matters</dt><dd>Clear destinations at pedestrian decision points.</dd><dt>Material options</dt><dd>Powder-coated metal with printed or cut graphics</dd><dt>Illumination</dt><dd>Optional concealed illumination</dd><dt>Mounting concept</dt><dd>Base plate fixed to designed foundation</dd><dt>Example size</dt><dd>650 W × 2,200 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Pedestrian+wayfinding+totem+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Pedestrian wayfinding totem">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/freestanding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Digital information totem"></div>
+          <div class="signage-detail"><h4>Digital information totem</h4>
+          <dl><dt>Typical use</dt><dd>Malls, airports and hospitality lobbies.</dd><dt>Why it matters</dt><dd>Flexible, updateable information display.</dd><dt>Material options</dt><dd>Metal enclosure, protective glass, specialist screen</dd><dt>Illumination</dt><dd>Display illumination</dd><dt>Mounting concept</dt><dd>Base or anchored support; power/data route</dd><dt>Example size</dt><dd>800 W × 1,900 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Digital+information+totem+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Digital information totem">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/freestanding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Directory &amp; map lectern"></div>
+          <div class="signage-detail"><h4>Directory &amp; map lectern</h4>
+          <dl><dt>Typical use</dt><dd>Visitor centres, museums and public landscapes.</dd><dt>Why it matters</dt><dd>Accessible map orientation and interpretive information.</dd><dt>Material options</dt><dd>Angled metal frame with printed panel</dd><dt>Illumination</dt><dd>Optional external lighting</dd><dt>Mounting concept</dt><dd>Anchored pedestal or frame</dd><dt>Example size</dt><dd>900 W × 1,050 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Directory+%26+map+lectern+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Directory &amp; map lectern">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
     </section>
-<section class="signage-group" id="safety-parking" aria-labelledby="safety-parking-heading">
+<section class="signage-group" id="building-identity" aria-labelledby="building-identity-heading" data-tab-panel>
       <div class="signage-group-intro">
-        <div><h3 id="safety-parking-heading">Parking, safety &amp; operational signage</h3>
-        <p>Communicate essential information clearly within the project&#39;s approved system.</p></div>
-        
+        <h3 id="building-identity-heading">Building identity &amp; exterior signage</h3>
+        <p>Coordinate scale, fixing zones and site visibility with the architecture and appointed specialists.</p>
       </div>
-      <ul class="signage-types"><li data-signage-type><h4>Parking identification &amp; bay signs</h4><dl><dt>Typical use</dt><dd>Car parks, offices, hotels, residential sites and visitor parking.</dd><dt>Why it matters</dt><dd>Help users identify entrances, zones, bays and designated areas.</dd></dl></li>
-<li data-signage-type><h4>Vehicular directional &amp; site circulation signs</h4><dl><dt>Typical use</dt><dd>Business parks, campuses, service areas and private development roads.</dd><dt>Why it matters</dt><dd>Support organised movement using the approved site routing and sign schedule.</dd></dl></li>
-<li data-signage-type><h4>Safety, warning &amp; prohibition signs</h4><dl><dt>Typical use</dt><dd>Industrial facilities, workshops, construction sites and operational areas.</dd><dt>Why it matters</dt><dd>Communicate the specified hazard, restriction or safety instruction clearly.</dd></dl></li>
-<li data-signage-type><h4>Emergency &amp; evacuation identification</h4><dl><dt>Typical use</dt><dd>Commercial and institutional buildings as part of an approved life-safety system.</dd><dt>Why it matters</dt><dd>Support recognition of emergency information using the responsible specialist&#39;s requirements.</dd></dl></li>
-<li data-signage-type><h4>Industrial asset &amp; equipment signs</h4><dl><dt>Typical use</dt><dd>Factories, plant rooms, warehouses and service installations.</dd><dt>Why it matters</dt><dd>Identify equipment, operational zones and maintenance information.</dd></dl></li>
-<li data-signage-type><h4>Regulatory &amp; informational signs</h4><dl><dt>Typical use</dt><dd>Managed public and commercial environments where instructions or restrictions apply.</dd><dt>Why it matters</dt><dd>Present approved site rules and information consistently.</dd></dl></li></ul>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/building.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Rooftop signage"></div>
+          <div class="signage-detail"><h4>Rooftop signage</h4>
+          <dl><dt>Typical use</dt><dd>Hotels, towers and major commercial properties.</dd><dt>Why it matters</dt><dd>Makes identity recognisable from distant viewpoints.</dd><dt>Material options</dt><dd>Fabricated metal letters on support frame</dd><dt>Illumination</dt><dd>Front-lit or non-lit</dd><dt>Mounting concept</dt><dd>Engineered roof support; coordinate waterproofing</dd><dt>Example size</dt><dd>6,000 W × 1,200 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Rooftop+signage+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Rooftop signage">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/building.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of High-level facade signage"></div>
+          <div class="signage-detail"><h4>High-level facade signage</h4>
+          <dl><dt>Typical use</dt><dd>Office towers and commercial buildings.</dd><dt>Why it matters</dt><dd>Identifies an occupied building from approach routes.</dd><dt>Material options</dt><dd>Fabricated aluminium letters or logo</dd><dt>Illumination</dt><dd>Optional face or halo lighting</dd><dt>Mounting concept</dt><dd>Engineered facade support; access for maintenance</dd><dt>Example size</dt><dd>4,000 W × 900 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+High-level+facade+signage+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about High-level facade signage">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/building.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Shopfront / fascia sign"></div>
+          <div class="signage-detail"><h4>Shopfront / fascia sign</h4>
+          <dl><dt>Typical use</dt><dd>Stores, restaurants and tenant entrances.</dd><dt>Why it matters</dt><dd>Creates a consistent brand frontage.</dd><dt>Material options</dt><dd>Aluminium composite or metal fascia; applied letters</dd><dt>Illumination</dt><dd>Optional internal LED letters</dd><dt>Mounting concept</dt><dd>Subframe to approved fascia fixing points</dd><dt>Example size</dt><dd>3,000 W × 600 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Shopfront+%2F+fascia+sign+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Shopfront / fascia sign">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/building.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Projecting / blade sign"></div>
+          <div class="signage-detail"><h4>Projecting / blade sign</h4>
+          <dl><dt>Typical use</dt><dd>Pedestrian streets and mall corridors.</dd><dt>Why it matters</dt><dd>Reads from sideways approaches.</dd><dt>Material options</dt><dd>Metal cabinet and double-sided face</dd><dt>Illumination</dt><dd>Optional LED illumination</dd><dt>Mounting concept</dt><dd>Cantilever bracket to verified structure</dd><dt>Example size</dt><dd>600 W × 800 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Projecting+%2F+blade+sign+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Projecting / blade sign">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/building.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Canopy &amp; portal identity"></div>
+          <div class="signage-detail"><h4>Canopy &amp; portal identity</h4>
+          <dl><dt>Typical use</dt><dd>Hotel arrivals and commercial entrance canopies.</dd><dt>Why it matters</dt><dd>Marks the entrance at the arrival point.</dd><dt>Material options</dt><dd>Metal letters or integrated sign panel</dd><dt>Illumination</dt><dd>Optional concealed lighting</dd><dt>Mounting concept</dt><dd>Fixing to approved canopy framing</dd><dt>Example size</dt><dd>2,400 W × 450 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Canopy+%26+portal+identity+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Canopy &amp; portal identity">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/building.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Building address plaque"></div>
+          <div class="signage-detail"><h4>Building address plaque</h4>
+          <dl><dt>Typical use</dt><dd>Entrances, gates and office blocks.</dd><dt>Why it matters</dt><dd>Confirms the destination and building number.</dd><dt>Material options</dt><dd>Brass-finish or powder-coated metal plate</dd><dt>Illumination</dt><dd>Non-lit or external wash</dd><dt>Mounting concept</dt><dd>Concealed anchors to verified substrate</dd><dt>Example size</dt><dd>450 W × 300 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Building+address+plaque+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Building address plaque">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
     </section>
-<section class="signage-group" id="exhibition-promotional" aria-labelledby="exhibition-promotional-heading">
+<section class="signage-group" id="wayfinding" aria-labelledby="wayfinding-heading" data-tab-panel>
       <div class="signage-group-intro">
-        <div><h3 id="exhibition-promotional-heading">Exhibition, event &amp; temporary signage</h3>
-        <p>Build a temporary visual identity around event requirements and assembly.</p></div>
-        
+        <h3 id="wayfinding-heading">Wayfinding &amp; destination signage</h3>
+        <p>Create a coordinated visitor journey using clear information, placement and visual hierarchy.</p>
       </div>
-      <ul class="signage-types"><li data-signage-type><h4>Exhibition stand fascia &amp; branding</h4><dl><dt>Typical use</dt><dd>Trade show stands, exhibition booths and branded displays.</dd><dt>Why it matters</dt><dd>Make exhibitor identity easy to recognise while coordinating with stand construction.</dd></dl></li>
-<li data-signage-type><h4>Event directional &amp; sponsor signs</h4><dl><dt>Typical use</dt><dd>Conferences, festivals, launches and temporary venues.</dd><dt>Why it matters</dt><dd>Help guests find event spaces and provide consistent sponsor visibility.</dd></dl></li>
-<li data-signage-type><h4>Banner, fabric &amp; tension-frame signage</h4><dl><dt>Typical use</dt><dd>Temporary displays, exhibitions, promotional campaigns and interior features.</dd><dt>Why it matters</dt><dd>Support projected brand graphics in a format chosen for the agreed display system.</dd></dl></li>
-<li data-signage-type><h4>Hoarding &amp; construction graphics</h4><dl><dt>Typical use</dt><dd>Development perimeters, project launches and worksite branding.</dd><dt>Why it matters</dt><dd>Communicate approved information and improve the visual presentation of temporary boundaries.</dd></dl></li>
-<li data-signage-type><h4>Portable &amp; A-frame signs</h4><dl><dt>Typical use</dt><dd>Retail entrances, pop-ups and temporary information points.</dd><dt>Why it matters</dt><dd>Provide flexible short-term identification where placement is permitted.</dd></dl></li>
-<li data-signage-type><h4>Vehicle &amp; fleet graphics</h4><dl><dt>Typical use</dt><dd>Commercial vehicles, service fleets and promotional vehicles.</dd><dt>Why it matters</dt><dd>Extend brand recognition through coordinated artwork and vehicle-specific layouts.</dd></dl></li></ul>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/wayfinding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Wall-mounted directional signs"></div>
+          <div class="signage-detail"><h4>Wall-mounted directional signs</h4>
+          <dl><dt>Typical use</dt><dd>Hospitals, airports, malls and workplaces.</dd><dt>Why it matters</dt><dd>Helps visitors choose the correct route.</dd><dt>Material options</dt><dd>Metal or acrylic panel; applied graphics</dd><dt>Illumination</dt><dd>Optional external or edge illumination</dd><dt>Mounting concept</dt><dd>Wall brackets or concealed cleats</dd><dt>Example size</dt><dd>900 W × 200 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Wall-mounted+directional+signs+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Wall-mounted directional signs">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/wayfinding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Suspended overhead signs"></div>
+          <div class="signage-detail"><h4>Suspended overhead signs</h4>
+          <dl><dt>Typical use</dt><dd>Concourse aisles, corridors and large lobbies.</dd><dt>Why it matters</dt><dd>Visible above pedestrian traffic.</dd><dt>Material options</dt><dd>Lightweight metal cabinet and graphic face</dd><dt>Illumination</dt><dd>Optional internal LED modules</dd><dt>Mounting concept</dt><dd>Engineered ceiling rods or suspension cables</dd><dt>Example size</dt><dd>1,200 W × 250 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Suspended+overhead+signs+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Suspended overhead signs">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/wayfinding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Interior directory tower"></div>
+          <div class="signage-detail"><h4>Interior directory tower</h4>
+          <dl><dt>Typical use</dt><dd>Mall lobbies, offices and hotels.</dd><dt>Why it matters</dt><dd>Organises floors, destinations and maps.</dd><dt>Material options</dt><dd>Aluminium frame with graphic inserts</dd><dt>Illumination</dt><dd>Optional display lighting</dd><dt>Mounting concept</dt><dd>Anchored base or weighted design</dd><dt>Example size</dt><dd>700 W × 1,800 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Interior+directory+tower+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Interior directory tower">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/wayfinding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Room &amp; door identification"></div>
+          <div class="signage-detail"><h4>Room &amp; door identification</h4>
+          <dl><dt>Typical use</dt><dd>Guest rooms, clinics and meeting rooms.</dd><dt>Why it matters</dt><dd>Confirms individual destinations.</dd><dt>Material options</dt><dd>Metal or acrylic plate with applied characters</dd><dt>Illumination</dt><dd>Typically non-lit</dd><dt>Mounting concept</dt><dd>Concealed wall fixings or suitable adhesive</dd><dt>Example size</dt><dd>200 W × 160 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Room+%26+door+identification+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Room &amp; door identification">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/wayfinding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Accessible &amp; tactile signs"></div>
+          <div class="signage-detail"><h4>Accessible &amp; tactile signs</h4>
+          <dl><dt>Typical use</dt><dd>Toilets, rooms and designated accessible facilities.</dd><dt>Why it matters</dt><dd>Supports inclusive navigation when properly specified.</dd><dt>Material options</dt><dd>Durable high-contrast substrate; raised symbols and approved Braille</dd><dt>Illumination</dt><dd>Typically non-lit</dd><dt>Mounting concept</dt><dd>Secure wall fixing at specified location</dd><dt>Example size</dt><dd>200 W × 200 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Accessible+%26+tactile+signs+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Accessible &amp; tactile signs">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/wayfinding.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Floor directional graphics"></div>
+          <div class="signage-detail"><h4>Floor directional graphics</h4>
+          <dl><dt>Typical use</dt><dd>Retail, exhibition and circulation routes.</dd><dt>Why it matters</dt><dd>Directs attention at ground level.</dd><dt>Material options</dt><dd>Slip-resistant graphic film suited to floor surface</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Approved adhesive application</dd><dt>Example size</dt><dd>600 W × 600 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Floor+directional+graphics+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Floor directional graphics">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
+    </section>
+<section class="signage-group" id="plates" aria-labelledby="plates-heading" data-tab-panel>
+      <div class="signage-group-intro">
+        <h3 id="plates-heading">Plate signage, plaques &amp; room signs</h3>
+        <p>Compare premium material finishes, engraving and mounting options for small-format identification.</p>
+      </div>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/plates.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Engraved brass plate"></div>
+          <div class="signage-detail"><h4>Engraved brass plate</h4>
+          <dl><dt>Typical use</dt><dd>Reception, hospitality and executive spaces.</dd><dt>Why it matters</dt><dd>Rich metal finish and permanent lettering.</dd><dt>Material options</dt><dd>Brushed brass or brass-finish metal; engraved fill</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Concealed studs or screws</dd><dt>Example size</dt><dd>300 W × 120 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Engraved+brass+plate+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Engraved brass plate">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/plates.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Etched stainless steel plate"></div>
+          <div class="signage-detail"><h4>Etched stainless steel plate</h4>
+          <dl><dt>Typical use</dt><dd>Management offices and commercial facilities.</dd><dt>Why it matters</dt><dd>Durable, precise identification.</dd><dt>Material options</dt><dd>Brushed stainless steel; etched or engraved graphics</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Concealed studs or mechanical fixing</dd><dt>Example size</dt><dd>300 W × 120 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Etched+stainless+steel+plate+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Etched stainless steel plate">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/plates.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Acrylic stand-off plaque"></div>
+          <div class="signage-detail"><h4>Acrylic stand-off plaque</h4>
+          <dl><dt>Typical use</dt><dd>Office logos and tenant identification.</dd><dt>Why it matters</dt><dd>Creates a light, floating appearance.</dd><dt>Material options</dt><dd>Clear cast acrylic with printed or etched artwork</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Metal stand-offs at corners</dd><dt>Example size</dt><dd>300 W × 200 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Acrylic+stand-off+plaque+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Acrylic stand-off plaque">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/plates.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Printed aluminium composite plate"></div>
+          <div class="signage-detail"><h4>Printed aluminium composite plate</h4>
+          <dl><dt>Typical use</dt><dd>Conference rooms and commercial interiors.</dd><dt>Why it matters</dt><dd>Supports full-colour brand graphics.</dd><dt>Material options</dt><dd>Aluminium composite panel; printed or applied vinyl</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Concealed fixing or suitable adhesive</dd><dt>Example size</dt><dd>300 W × 150 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Printed+aluminium+composite+plate+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Printed aluminium composite plate">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/plates.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Engraved timber plate"></div>
+          <div class="signage-detail"><h4>Engraved timber plate</h4>
+          <dl><dt>Typical use</dt><dd>Boutique hotels and warm interior schemes.</dd><dt>Why it matters</dt><dd>Adds a natural material character.</dd><dt>Material options</dt><dd>Sealed timber or veneered substrate; engraving</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Concealed screws or cleat</dd><dt>Example size</dt><dd>300 W × 120 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Engraved+timber+plate+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Engraved timber plate">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/plates.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Modular slide-in plate"></div>
+          <div class="signage-detail"><h4>Modular slide-in plate</h4>
+          <dl><dt>Typical use</dt><dd>Offices, desks and changing room assignments.</dd><dt>Why it matters</dt><dd>Replaceable information without replacing the frame.</dd><dt>Material options</dt><dd>Extruded aluminium frame; changeable insert</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Wall-fixed frame</dd><dt>Example size</dt><dd>300 W × 100 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Modular+slide-in+plate+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Modular slide-in plate">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
+    </section>
+<section class="signage-group" id="interior-retail" aria-labelledby="interior-retail-heading" data-tab-panel>
+      <div class="signage-group-intro">
+        <h3 id="interior-retail-heading">Retail, hospitality &amp; illuminated display signage</h3>
+        <p>Combine brand presentation with clear product, service and visitor information.</p>
+      </div>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/retail.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Rigid-face lightbox"></div>
+          <div class="signage-detail"><h4>Rigid-face lightbox</h4>
+          <dl><dt>Typical use</dt><dd>Shopfronts, lobbies and directories.</dd><dt>Why it matters</dt><dd>Evenly illuminated graphics.</dd><dt>Material options</dt><dd>Metal housing; translucent acrylic or diffuser face</dd><dt>Illumination</dt><dd>Internal LED modules</dd><dt>Mounting concept</dt><dd>Wall brackets or built-in support</dd><dt>Example size</dt><dd>1,200 W × 600 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Rigid-face+lightbox+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Rigid-face lightbox">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/retail.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Flexible-face illuminated cabinet"></div>
+          <div class="signage-detail"><h4>Flexible-face illuminated cabinet</h4>
+          <dl><dt>Typical use</dt><dd>Large retail fascias and broad advertising panels.</dd><dt>Why it matters</dt><dd>Supports large continuous illuminated graphics.</dd><dt>Material options</dt><dd>Metal frame; tensioned translucent flexible face</dd><dt>Illumination</dt><dd>Internal LED lighting</dd><dt>Mounting concept</dt><dd>Designed support frame and access</dd><dt>Example size</dt><dd>3,000 W × 1,000 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Flexible-face+illuminated+cabinet+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Flexible-face illuminated cabinet">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/retail.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Digital LED display"></div>
+          <div class="signage-detail"><h4>Digital LED display</h4>
+          <dl><dt>Typical use</dt><dd>Retail promotions and lobby information.</dd><dt>Why it matters</dt><dd>Allows changing content.</dd><dt>Material options</dt><dd>Specialist LED or digital display; metal surround</dd><dt>Illumination</dt><dd>Self-illuminated screen</dd><dt>Mounting concept</dt><dd>Supplier-approved brackets; power/data coordination</dd><dt>Example size</dt><dd>1,500 W × 900 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Digital+LED+display+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Digital LED display">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/retail.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Menu boards"></div>
+          <div class="signage-detail"><h4>Menu boards</h4>
+          <dl><dt>Typical use</dt><dd>Restaurants, cafes and food courts.</dd><dt>Why it matters</dt><dd>Presents products and prices clearly.</dd><dt>Material options</dt><dd>Printed panel or digital screen with frame</dd><dt>Illumination</dt><dd>Optional lit panel or screen</dd><dt>Mounting concept</dt><dd>Wall, ceiling or counter mount as specified</dd><dt>Example size</dt><dd>1,200 W × 500 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Menu+boards+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Menu boards">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/retail.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Point-of-sale display sign"></div>
+          <div class="signage-detail"><h4>Point-of-sale display sign</h4>
+          <dl><dt>Typical use</dt><dd>Retail counters and product displays.</dd><dt>Why it matters</dt><dd>Highlights products near purchase decisions.</dd><dt>Material options</dt><dd>Acrylic, timber or metal graphic display</dd><dt>Illumination</dt><dd>Optional integrated accent lighting</dd><dt>Mounting concept</dt><dd>Counter or display fixture</dd><dt>Example size</dt><dd>400 W × 550 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Point-of-sale+display+sign+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Point-of-sale display sign">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/retail.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Window graphics &amp; decorative films"></div>
+          <div class="signage-detail"><h4>Window graphics &amp; decorative films</h4>
+          <dl><dt>Typical use</dt><dd>Shopfront glazing and office partitions.</dd><dt>Why it matters</dt><dd>Promotes brands and adds visual privacy.</dd><dt>Material options</dt><dd>Printed or cut window film</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Applied to compatible glazing</dd><dt>Example size</dt><dd>1,200 W × 1,800 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Window+graphics+%26+decorative+films+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Window graphics &amp; decorative films">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
+    </section>
+<section class="signage-group" id="safety-parking" aria-labelledby="safety-parking-heading" data-tab-panel>
+      <div class="signage-group-intro">
+        <h3 id="safety-parking-heading">Parking, safety &amp; operational signage</h3>
+        <p>Integrate approved information with the site routing and specialist requirements. These are concept illustrations, not compliance templates.</p>
+      </div>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/safety.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Vehicular directional signs"></div>
+          <div class="signage-detail"><h4>Vehicular directional signs</h4>
+          <dl><dt>Typical use</dt><dd>Business parks, service roads and private sites.</dd><dt>Why it matters</dt><dd>Supports organised vehicle circulation.</dd><dt>Material options</dt><dd>Metal panel with suitable reflective graphics</dd><dt>Illumination</dt><dd>Reflective or external lighting as specified</dd><dt>Mounting concept</dt><dd>Engineered post and foundation</dd><dt>Example size</dt><dd>900 W × 600 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Vehicular+directional+signs+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Vehicular directional signs">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/safety.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Parking bay identification"></div>
+          <div class="signage-detail"><h4>Parking bay identification</h4>
+          <dl><dt>Typical use</dt><dd>Hotels, offices and visitor parking.</dd><dt>Why it matters</dt><dd>Identifies bays and designated zones.</dd><dt>Material options</dt><dd>Powder-coated metal or durable printed panel</dd><dt>Illumination</dt><dd>Non-lit or reflective</dd><dt>Mounting concept</dt><dd>Post, wall or approved support</dd><dt>Example size</dt><dd>300 W × 450 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Parking+bay+identification+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Parking bay identification">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/safety.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Warning &amp; prohibition signs"></div>
+          <div class="signage-detail"><h4>Warning &amp; prohibition signs</h4>
+          <dl><dt>Typical use</dt><dd>Workshops, construction sites and operational areas.</dd><dt>Why it matters</dt><dd>Communicates approved hazards and restrictions.</dd><dt>Material options</dt><dd>Durable printed or enamel-coated panel</dd><dt>Illumination</dt><dd>As specified by safety specialist</dd><dt>Mounting concept</dt><dd>Secure wall, fence or post fixing</dd><dt>Example size</dt><dd>300 W × 300 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Warning+%26+prohibition+signs+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Warning &amp; prohibition signs">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/safety.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Emergency &amp; exit identification"></div>
+          <div class="signage-detail"><h4>Emergency &amp; exit identification</h4>
+          <dl><dt>Typical use</dt><dd>Commercial and institutional buildings.</dd><dt>Why it matters</dt><dd>Supports the approved life-safety system.</dd><dt>Material options</dt><dd>Specialist sign assembly and approved pictograms</dd><dt>Illumination</dt><dd>As specified for life-safety system</dd><dt>Mounting concept</dt><dd>Approved wall or ceiling mount</dd><dt>Example size</dt><dd>300 W × 150 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Emergency+%26+exit+identification+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Emergency &amp; exit identification">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/safety.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Asset &amp; equipment labels"></div>
+          <div class="signage-detail"><h4>Asset &amp; equipment labels</h4>
+          <dl><dt>Typical use</dt><dd>Factories, warehouses and plant rooms.</dd><dt>Why it matters</dt><dd>Identifies equipment and maintenance information.</dd><dt>Material options</dt><dd>Engraved metal or durable laminate</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Mechanical fixing or specified adhesive</dd><dt>Example size</dt><dd>150 W × 75 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Asset+%26+equipment+labels+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Asset &amp; equipment labels">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/safety.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Regulatory &amp; informational signs"></div>
+          <div class="signage-detail"><h4>Regulatory &amp; informational signs</h4>
+          <dl><dt>Typical use</dt><dd>Managed public and commercial environments.</dd><dt>Why it matters</dt><dd>Communicates approved site rules.</dd><dt>Material options</dt><dd>Printed metal or composite panel</dd><dt>Illumination</dt><dd>None or reflective finish</dd><dt>Mounting concept</dt><dd>Wall or post fixing</dd><dt>Example size</dt><dd>450 W × 600 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Regulatory+%26+informational+signs+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Regulatory &amp; informational signs">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
+    </section>
+<section class="signage-group" id="exhibition-promotional" aria-labelledby="exhibition-promotional-heading" data-tab-panel>
+      <div class="signage-group-intro">
+        <h3 id="exhibition-promotional-heading">Exhibition, events &amp; temporary graphics</h3>
+        <p>Create a temporary identity coordinated with transport, assembly, branding and venue requirements.</p>
+      </div>
+      <ul class="signage-types"><li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:0"><img src="../signage-catalog/event.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Exhibition stand fascia"></div>
+          <div class="signage-detail"><h4>Exhibition stand fascia</h4>
+          <dl><dt>Typical use</dt><dd>Trade show booths and brand displays.</dd><dt>Why it matters</dt><dd>Makes exhibitor identity easy to recognise.</dd><dt>Material options</dt><dd>Fabricated fascia, applied letters or logo</dd><dt>Illumination</dt><dd>Optional internal LED lighting</dd><dt>Mounting concept</dt><dd>Integrated into approved stand structure</dd><dt>Example size</dt><dd>3,000 W × 500 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Exhibition+stand+fascia+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Exhibition stand fascia">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:0"><img src="../signage-catalog/event.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Event directional &amp; sponsor boards"></div>
+          <div class="signage-detail"><h4>Event directional &amp; sponsor boards</h4>
+          <dl><dt>Typical use</dt><dd>Conferences, launches and festivals.</dd><dt>Why it matters</dt><dd>Guides visitors and displays sponsor identity.</dd><dt>Material options</dt><dd>Printed composite board or framed panel</dd><dt>Illumination</dt><dd>Typically non-lit</dd><dt>Mounting concept</dt><dd>Portable base or secured venue support</dd><dt>Example size</dt><dd>800 W × 1,800 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Event+directional+%26+sponsor+boards+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Event directional &amp; sponsor boards">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:0"><img src="../signage-catalog/event.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Tension-fabric banner"></div>
+          <div class="signage-detail"><h4>Tension-fabric banner</h4>
+          <dl><dt>Typical use</dt><dd>Exhibition booths and temporary campaigns.</dd><dt>Why it matters</dt><dd>Creates a smooth interchangeable graphic surface.</dd><dt>Material options</dt><dd>Printed textile and aluminium tension frame</dd><dt>Illumination</dt><dd>Optional backlit system</dd><dt>Mounting concept</dt><dd>Frame mounted to approved support</dd><dt>Example size</dt><dd>2,400 W × 2,400 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Tension-fabric+banner+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Tension-fabric banner">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:0;--row:1"><img src="../signage-catalog/event.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Hoarding &amp; construction graphics"></div>
+          <div class="signage-detail"><h4>Hoarding &amp; construction graphics</h4>
+          <dl><dt>Typical use</dt><dd>Development boundaries and project launches.</dd><dt>Why it matters</dt><dd>Displays approved information and project imagery.</dd><dt>Material options</dt><dd>Printed film or graphic panels on hoarding</dd><dt>Illumination</dt><dd>Optional external lighting</dd><dt>Mounting concept</dt><dd>Approved hoarding frame</dd><dt>Example size</dt><dd>2,400 W × 2,000 H mm per panel</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Hoarding+%26+construction+graphics+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Hoarding &amp; construction graphics">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:1;--row:1"><img src="../signage-catalog/event.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Portable A-frame sign"></div>
+          <div class="signage-detail"><h4>Portable A-frame sign</h4>
+          <dl><dt>Typical use</dt><dd>Store entrances and pop-ups.</dd><dt>Why it matters</dt><dd>Provides flexible short-term visibility.</dd><dt>Material options</dt><dd>Metal or timber folding frame with inserts</dd><dt>Illumination</dt><dd>Typically non-lit</dd><dt>Mounting concept</dt><dd>Freestanding; secure placement as needed</dd><dt>Example size</dt><dd>600 W × 1,000 H mm</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Portable+A-frame+sign+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Portable A-frame sign">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>
+<li data-signage-type>
+          <div class="signage-render" style="--col:2;--row:1"><img src="../signage-catalog/event.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative render of Vehicle &amp; fleet graphics"></div>
+          <div class="signage-detail"><h4>Vehicle &amp; fleet graphics</h4>
+          <dl><dt>Typical use</dt><dd>Commercial service vehicles and promotional fleets.</dd><dt>Why it matters</dt><dd>Extends brand visibility across vehicles.</dd><dt>Material options</dt><dd>Vehicle-grade printed or cut wrap film</dd><dt>Illumination</dt><dd>None</dd><dt>Mounting concept</dt><dd>Applied to prepared compatible bodywork</dd><dt>Example size</dt><dd>Sized to vehicle template</dd></dl>
+          <a class="type-enquiry" href="https://wa.me/971527594102?text=Hello+SkalaUp%2C+I+am+interested+in+Vehicle+%26+fleet+graphics+design+and+detailing.+Please+share+a+quotation+for+my+project.+Location%3A+%7C+Quantity%3A+%7C+Approximate+size%3A+" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Vehicle &amp; fleet graphics">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li></ul>
     </section>
     <div class="catalog-callout"><p>Planning a signage programme? Share your drawings, site details and required sign types so we can define your design package.</p><a class="cta" href="#quote">Discuss your project</a></div>
   </section>
@@ -532,5 +879,6 @@ footer .wrap {
   </section>
 </main>
 <footer><div class="wrap"><span>SkalaUp · Technical design &amp; digital services</span><a href="../#services">Explore all SkalaUp services</a></div></footer>
+<script defer src="../signage-catalog/tabs.js"></script>
 </body>
 </html>
