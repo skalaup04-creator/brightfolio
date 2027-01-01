@@ -9,7 +9,7 @@ This repository hosts the SkalaUp portfolio on GitHub Pages. The site is a singl
 - Update business information and social links in `src/lib/site-config.ts`.
 - Edit services, portfolio entries and section text in `src/lib/site-content.ts`.
 - Keep local photos and the logo in `src/assets/`. The share image and favicon live in `public/`.
-- Edit the dedicated Tekla guide in `src/lib/tekla-guide.json` and its page styles in `src/lib/tekla-guide.css`. The Pages export renders the script-free companion page from the existing home service data. Edit the signage catalogue in `src/lib/signage-guide.json` and its catalogue styles in `src/lib/signage-guide.css`. Both guides share the export renderer and preserve homepage service dialogs. Preview them from the built `docs/` folder after `npm run build:pages`. The homepage and in-page service dialogs retain their existing routes.
+- Edit the dedicated Tekla guide in `src/lib/tekla-guide.json` and its page styles in `src/lib/tekla-guide.css`. The Pages export renders the standalone companion page from the existing home service data. Edit the signage catalogue in `src/lib/signage-guide.json` and its catalogue styles in `src/lib/signage-guide.css`. Both guides read the homepage theme preference before first paint and still work without JavaScript. Day Mode styles for the homepage live in `src/daylight.css`. Both guides share the export renderer and preserve homepage service dialogs. Preview them from the built `docs/` folder after `npm run build:pages`. The homepage and in-page service dialogs retain their existing routes.
 
 ## Publishing changes
 

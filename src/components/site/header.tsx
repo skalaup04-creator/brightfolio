@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { navLinks } from "@/lib/site-content";
-import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { HeaderLogo } from "./header-logo";
 import { createRevealFeedback, type RevealFeedback } from "./reveal-feedback";
@@ -159,11 +158,6 @@ export function SiteHeader() {
         </nav>
         <div className="header-tools flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild variant="outlineLight" className="studio-nav-cta talk-effect">
-            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-              Let’s talk <ArrowUpRight />
-            </a>
-          </Button>
           <button
             id="menu-toggle"
             type="button"
@@ -199,16 +193,6 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <Button asChild variant="gold" size="cta" className="mt-5 w-full talk-effect">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-              >
-                Let’s talk <ArrowUpRight />
-              </a>
-            </Button>
           </nav>
         </div>
       </div>

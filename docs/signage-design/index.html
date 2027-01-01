@@ -26,8 +26,9 @@
   <meta name="twitter:image" content="https://skalaup.com/assets/service-signage-Dzz-0IVQ.jpg">
   <meta name="twitter:image:alt" content="Backlit brass dimensional signage mounted on a dark stone facade">
   <link rel="preload" as="font" href="../assets/manrope-latin-wght-normal-DJf-PKTH.woff2" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem("skalaup-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
   <style>@font-face {font-family:Manrope;src:url("../assets/manrope-latin-wght-normal-DJf-PKTH.woff2") format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
-  /* Standalone, script-free companion page. Keep these colours aligned with src/styles.css. */
+  /* Base styles for both standalone guides. Keep these colours aligned with src/styles.css. */
 :root {
   color-scheme: dark;
   --ink: oklch(0.218 0.005 75);
@@ -264,6 +265,61 @@ footer .wrap {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Match the homepage preference on both exported guides, including the catalogue. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #faf8f4;
+  --card: #fff;
+  --text: #211f1c;
+  --muted: #514c45;
+  --gold: #795514;
+  --gold-light: #795514;
+  --line: #e3dbce;
+}
+:root[data-theme="light"] header {
+  background: var(--ink);
+  box-shadow: 0 3px 16px #34220009;
+}
+:root[data-theme="light"] .logo {
+  background: #232220;
+  border-radius: 7px;
+  padding: 3px 10px;
+}
+:root[data-theme="light"] nav a {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+:root[data-theme="light"] nav a:hover { color: var(--gold); }
+:root[data-theme="light"] :is(.panel, .quote, .catalog-callout, .signage-types li, .deliverables li, figure img) {
+  box-shadow: 0 8px 26px #3422000c;
+}
+:root[data-theme="light"] :is(.cta, .type-enquiry, .signage-jump a) {
+  border: 1px solid #998563;
+  border-radius: .65rem;
+  min-height: 44px;
+  transition: background-color .2s, color .2s;
+}
+:root[data-theme="light"] :is(.cta, .signage-jump a[aria-selected="true"]) {
+  color: var(--text);
+  border-color: #c59b51;
+  background: #deb86f;
+}
+:root[data-theme="light"] :is(.type-enquiry, .cta, .signage-jump a):hover {
+  color: var(--text);
+  background: #f6e5c5;
+}
+@media (max-width: 430px) {
+  :root[data-theme="light"] header .wrap { gap: 6px; }
+  :root[data-theme="light"] header .logo { width: 110px; padding-inline: 6px; }
+  :root[data-theme="light"] header nav { gap: 7px; }
+  :root[data-theme="light"] header nav a { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] a { transition: none; }
 }
 /* Catalogue only: retain the existing logo and guide palette. */
 .catalog-page {

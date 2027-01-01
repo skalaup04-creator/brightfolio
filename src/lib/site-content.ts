@@ -24,7 +24,7 @@ import graphic1 from "@/assets/service-graphic-design.jpg";
 import graphic2 from "@/assets/portfolio-graphic-design-2.jpg";
 import web1 from "@/assets/service-website-development.jpg";
 import web2 from "@/assets/portfolio-website-development-2.jpg";
-import apartmentPlan from "@/assets/apartment-plan-2d.webp";
+import apartmentPlan from "@/assets/apartment-plan-2d-sketch.jpg";
 import apartmentView from "@/assets/apartment-plan-3d.webp";
 import exhibition3 from "@/assets/portfolio-exhibition-3.jpg";
 import signage3 from "@/assets/portfolio-signage-3.jpg";
