@@ -55,12 +55,11 @@ describe("Homepage", () => {
 
   it("cycles through the studio images while keeping the enquiry and services links", () => {
     render(<Hero />);
-    const image = screen.getByRole("img");
-    expect(image).toHaveAttribute("alt", designStudies[0].alt);
+    expect(screen.getByRole("img")).toHaveAttribute("alt", designStudies[0].alt);
     fireEvent.click(screen.getByRole("button", { name: "Previous design study" }));
-    expect(image).toHaveAttribute("alt", designStudies.at(-1)!.alt);
+    expect(screen.getByAltText(designStudies.at(-1)!.alt)).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Next design study" }));
-    expect(image).toHaveAttribute("alt", designStudies[0].alt);
+    expect(screen.getByRole("img")).toHaveAttribute("alt", designStudies[0].alt);
     expect(screen.getByRole("link", { name: "Discuss your project" })).toHaveAttribute(
       "href",
       buildWhatsAppUrl(),
@@ -72,6 +71,40 @@ describe("Homepage", () => {
       "href",
       "#services",
     );
+  });
+
+  it("compares the apartment on the final slide without turning a drag into a swipe", () => {
+    render(<Hero />);
+    const apartment = services.find((item) => item.id === "civil-architectural-2d-to-3d")!;
+    const next = screen.getByRole("button", { name: "Next design study" });
+    for (let i = 1; i < designStudies.length; i++) {
+      expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+      fireEvent.click(next);
+    }
+    const slider = screen.getByRole("slider", { name: "Compare 2D floor plan and 3D view" });
+    expect(screen.getByAltText(apartment.comparison!.planAlt)).toHaveAttribute(
+      "src",
+      apartment.comparison!.plan,
+    );
+    expect(screen.getByAltText(apartment.imageAlt)).toHaveAttribute("src", apartment.image);
+    expect(slider).toHaveValue("50");
+    const drag = (type: string, x: number) => {
+      const event = new MouseEvent(type, { clientX: x, clientY: 150, bubbles: true });
+      Object.defineProperties(event, {
+        pointerType: { value: "touch" },
+        isPrimary: { value: true },
+        pointerId: { value: 1 },
+      });
+      fireEvent(slider, event);
+    };
+    drag("pointerdown", 150);
+    fireEvent.change(slider, { target: { value: "85" } });
+    drag("pointerup", 255);
+    expect(slider).toHaveAttribute("aria-valuetext", "85% 2D plan, 15% 3D view");
+    expect(slider).toBeInTheDocument();
+    fireEvent.click(next);
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    expect(screen.getByAltText(designStudies[0].alt)).toBeVisible();
   });
 
   it("keeps the hero still on scroll and over time until a visitor changes the slide", () => {
@@ -107,7 +140,7 @@ describe("Homepage", () => {
     const next = screen.getByRole("button", { name: "Next design study" });
     for (const { copy, service } of designStudies) {
       titles.add(screen.getByRole("heading", { level: 1 }).textContent);
-      descriptions.add(screen.getByText(copy.description).textContent!);
+      descriptions.add(screen.getByText(copy.description, { collapseWhitespace: false }).textContent!);
       expect(screen.getByRole("link", { name: copy.services })).toHaveAttribute(
         "href",
         service ? `#${service.id}` : "#services",
@@ -129,19 +162,18 @@ describe("Homepage", () => {
     const bounds = vi
       .spyOn(region, "getBoundingClientRect")
       .mockReturnValue({ ...rect, top: 0, bottom: 900 });
-    const image = screen.getByRole("img");
     fireEvent.keyDown(document.body, { key: "ArrowLeft" });
-    expect(image).toHaveAttribute("alt", designStudies.at(-1)!.alt);
+    expect(screen.getByAltText(designStudies.at(-1)!.alt)).toBeVisible();
     fireEvent.keyDown(document.body, { key: "ArrowRight" });
     fireEvent.keyDown(document.body, { key: "ArrowRight", ctrlKey: true });
     expect(fireEvent.wheel(region, { deltaY: 120 })).toBe(true);
-    expect(image).toHaveAttribute("alt", designStudies[0].alt);
+    expect(screen.getByRole("img")).toHaveAttribute("alt", designStudies[0].alt);
     const next = screen.getByRole("button", { name: "Next design study" });
     expect(fireEvent.wheel(next, { deltaY: 120 })).toBe(false);
-    expect(image).toHaveAttribute("alt", designStudies[1].alt);
+    expect(screen.getByRole("img")).toHaveAttribute("alt", designStudies[1].alt);
     bounds.mockReturnValue({ ...rect, top: -950, bottom: -50 });
     fireEvent.keyDown(document.body, { key: "ArrowLeft" });
-    expect(image).toHaveAttribute("alt", designStudies[1].alt);
+    expect(screen.getByRole("img")).toHaveAttribute("alt", designStudies[1].alt);
     bounds.mockRestore();
   });
 

@@ -3,6 +3,7 @@ import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { designStudies, heroCopy } from "@/lib/site-content";
 import { buildServiceWhatsAppUrl, buildWhatsAppUrl } from "@/lib/site-config";
 import { WhatsAppIcon } from "./brand";
+import { PlanComparison } from "./plan-comparison";
 import { responsiveImage } from "@/lib/responsive-images";
 
 const count = designStudies.length;
@@ -138,7 +139,9 @@ export function Hero() {
       onPointerDown={(event) => {
         blockTapUntil.current = 0;
         touch.current =
-          event.pointerType === "touch" && event.isPrimary
+          event.pointerType === "touch" &&
+          event.isPrimary &&
+          !(event.target instanceof Element && event.target.closest("input[type=range]"))
             ? { id: event.pointerId, x: event.clientX, y: event.clientY }
             : null;
       }}
@@ -170,25 +173,28 @@ export function Hero() {
         }
       }}
     >
-      <div className="hero-scene" data-study={service?.id ?? "studio"}>
-        <img
-          {...responsiveImage(study.image, "100vw")}
-          data-secondary={active !== 0}
-          fetchPriority="high"
-          width={1672}
-          height={941}
-          alt={study.alt}
-          onLoad={({ currentTarget }) => {
-            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              currentTarget.animate?.([{ opacity: 0.35 }, {}], {
-                duration: 460,
-                easing: "ease-out",
-              });
-            }
-          }}
-        />
-      </div>
-      <div className="hero-stage">
+      {!service?.comparison && (
+        <div className="hero-scene" data-study={service?.id ?? "studio"}>
+          <img
+            {...responsiveImage(study.image, "100vw")}
+            data-secondary={active !== 0}
+            fetchPriority="high"
+            width={1672}
+            height={941}
+            alt={study.alt}
+            onLoad={({ currentTarget }) => {
+              if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                currentTarget.animate?.([{ opacity: 0.35 }, {}], {
+                  duration: 460,
+                  easing: "ease-out",
+                });
+              }
+            }}
+          />
+        </div>
+      )}
+      <div className="hero-stage" data-comparison={service?.comparison ? "" : undefined}>
+        {service?.comparison && <PlanComparison service={service} />}
         <div className="hero-copy">
           <div ref={message} className="hero-message">
             <h1 id="studio-title">
