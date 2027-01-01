@@ -5,6 +5,7 @@ import { join } from 'node:path'
 
 import seo from './scripts/seo-files.cjs'
 import guide from './scripts/tekla-guide.cjs'
+import signageGuide from './scripts/signage-guide.cjs'
 
 const source = '.output/public'
 const staging = '.output/pages'
@@ -43,6 +44,7 @@ for (const name of ['index.html', ...filenames.filter(x => x.endsWith('.js') || 
 if (!routerFound) throw new Error('Review the router base path before publishing this build.')
 await writeFile(join(staging, '.nojekyll'), '\n')
 guide.render(staging)
+signageGuide.render(staging)
 seo.generate(staging)
 await rm('docs', { recursive: true, force: true })
 await rename(staging, 'docs')

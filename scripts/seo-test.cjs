@@ -82,3 +82,41 @@ test("Tekla guide is a standalone, linked indexable page with genuine service sc
     homeEnquiry.getAttribute("href"),
   );
 });
+
+test("signage guide includes the complete catalogue, uses, benefits and quotation link", () => {
+  const url = base + "signage-design/";
+  const doc = parse(fs.readFileSync("docs/signage-design/index.html", "utf8"));
+  const home = parse(fs.readFileSync("docs/index.html", "utf8"));
+  const state = JSON.parse(fs.readFileSync("seo-pages.json", "utf8"));
+  const guide = require("../src/lib/signage-guide.json");
+  assert.equal(indexable("signage-design/index.html", doc, base), url);
+  assert.ok(state[url]);
+  assert.equal(doc.querySelectorAll("h1").length, 1);
+  const card = home.querySelector('#signage a[data-service-guide="signage"]');
+  assert.equal(new URL(card.getAttribute("href"), base).href, url);
+  assert.notEqual(doc.title, home.title);
+  const items = [...doc.querySelectorAll("[data-signage-type]")];
+  const expected = guide.categories.flatMap((category) => category.types);
+  assert.equal(items.length, expected.length);
+  assert.equal(new Set(expected.map((item) => item.name)).size, expected.length);
+  items.forEach((element, i) => {
+    assert.equal(element.querySelector("h4").textContent, expected[i].name);
+    assert.deepEqual(
+      [...element.querySelectorAll("dd")].map((dd) => dd.textContent),
+      [expected[i].use, expected[i].benefit],
+    );
+    assert.ok(expected[i].use && expected[i].benefit);
+  });
+  assert.equal(doc.querySelectorAll(".signage-jump a").length, guide.categories.length);
+  assert.equal(
+    doc.querySelectorAll(".signage-example img[alt]").length,
+    guide.categories.filter((category) => category.visual).length,
+  );
+  assert.ok(fs.readFileSync("docs/llms.txt", "utf8").includes(url));
+  assert.ok(fs.readFileSync("docs/sitemap.xml", "utf8").includes(url));
+  const homeEnquiry = home.querySelector('#signage a[aria-label^="Enquire Now"]');
+  assert.equal(
+    doc.querySelector("#quote a.cta").getAttribute("href"),
+    homeEnquiry.getAttribute("href"),
+  );
+});

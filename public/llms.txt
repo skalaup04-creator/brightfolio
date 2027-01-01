@@ -23,6 +23,7 @@ We design exhibition stands and shopfronts across the UAE and prepare AutoCAD sh
 
 ## Dedicated service guides
 
+- [Signage Design, Wayfinding & Fabrication Drawings | SkalaUp](https://skalaup.com/signage-design/) — Explore signage types, uses and design benefits. Remote signage design, 3D concepts, shop drawings and wayfinding detailing for businesses, contractors and fabricators.
 - [Tekla Steel Detailing & Fabrication Drawings | SkalaUp](https://skalaup.com/tekla-steel-detailing/) — Remote Tekla Structures steel detailing, assembly and single-part shop drawings, erection drawings and material schedules for steel fabricators and contractors.
 
 ## Technical workflow

@@ -1,0 +1,298 @@
+{
+  "path": "./signage-design/",
+  "linkLabel": "Explore signage types & uses",
+  "title": "Signage Design, Wayfinding & Fabrication Drawings",
+  "description": "Explore signage types, uses and design benefits. Remote signage design, 3D concepts, shop drawings and wayfinding detailing for businesses, contractors and fabricators.",
+  "eyebrow": "Signage & wayfinding design",
+  "heading": "Signage design that guides, identifies and strengthens your brand",
+  "intro": "From a single shopfront to a coordinated signage system for a commercial development, SkalaUp prepares visual concepts and technical drawings that translate your brand and site requirements into a defined design package.",
+  "audience": "For retailers, property developers, architects, hospitality operators, fit-out contractors, exhibition companies and signage fabricators requiring project-based creative and technical design support.",
+  "illustrationCaption": "Illustrative dimensional brass shopfront lettering from the existing SkalaUp portfolio.",
+  "typesHeading": "Explore signage types, uses and benefits",
+  "typesIntro": "Choose the sign around the audience, viewing distance, location, brand identity, access needs and installation conditions. The following guide covers the principal types used across commercial, hospitality, retail, public and industrial projects.",
+  "categories": [
+    {
+      "id": "building-identity",
+      "title": "Building identity & exterior signage",
+      "text": "Make a business or destination easy to recognise from the street.",
+      "types": [
+        {
+          "name": "Shopfront / fascia signs",
+          "use": "Retail stores, offices, restaurants and commercial entrances.",
+          "benefit": "Identify the tenant and create a consistent first impression."
+        },
+        {
+          "name": "Dimensional letters & logos",
+          "use": "Metal, acrylic or fabricated letters on facades, entrance walls and branded features.",
+          "benefit": "Add depth, material character and a premium architectural finish."
+        },
+        {
+          "name": "Flat cut letters & panels",
+          "use": "Building names, suite numbers, reception walls and simple exterior signs.",
+          "benefit": "Offer clean identification where the design calls for a slim profile."
+        },
+        {
+          "name": "Projecting / blade signs",
+          "use": "Pedestrian streets, mall corridors and shopfronts viewed from the side.",
+          "benefit": "Make entrances easier to identify from approaching foot traffic."
+        },
+        {
+          "name": "Monument signs",
+          "use": "Low freestanding identity signs at campuses, residential developments and hotels.",
+          "benefit": "Create a landmark at ground level and identify the property's entrance."
+        },
+        {
+          "name": "Pylon & pole signs",
+          "use": "Retail parks, roadside businesses, service stations and business complexes.",
+          "benefit": "Improve long-distance recognition and display multiple tenants where required."
+        },
+        {
+          "name": "Rooftop & high-level facade signs",
+          "use": "Large buildings, hospitality venues and prominent commercial properties.",
+          "benefit": "Help identify the building from distant approaches and skyline views."
+        }
+      ]
+    },
+    {
+      "id": "illuminated",
+      "title": "Illuminated & digital signage",
+      "text": "Plan visibility, lighting character and integration with the built environment.",
+      "types": [
+        {
+          "name": "Front-lit channel letters",
+          "use": "Shopfronts, building entrances and commercial brand marks.",
+          "benefit": "Provide an illuminated letter face that can improve recognition after dark."
+        },
+        {
+          "name": "Halo-lit / reverse-lit letters",
+          "use": "Hotels, premium retail, corporate entrances and interior branding.",
+          "benefit": "Create a soft backlit outline for a refined architectural appearance."
+        },
+        {
+          "name": "Face and halo-lit letters",
+          "use": "Prominent retail and hospitality brand lettering.",
+          "benefit": "Combine lit faces with a backlit effect where the design and mounting permit."
+        },
+        {
+          "name": "Lightbox signs",
+          "use": "Shopfront panels, transit advertising frames, directories and menu displays.",
+          "benefit": "Present graphics on an illuminated surface with a defined visual identity."
+        },
+        {
+          "name": "Flexible-face illuminated signs",
+          "use": "Larger illuminated fascia and commercial display panels.",
+          "benefit": "Support broad graphic faces suited to the specified sign construction."
+        },
+        {
+          "name": "Neon-style & LED accent signs",
+          "use": "Restaurants, experiential retail, entertainment venues and feature walls.",
+          "benefit": "Create distinctive accent lighting and character."
+        },
+        {
+          "name": "Digital screens & LED display signs",
+          "use": "Retail promotions, lobby information and changeable commercial displays.",
+          "benefit": "Enable changing content. Design detailing can coordinate the display surround and mounting with a specialist supplier."
+        }
+      ],
+      "visual": {
+        "projectTitle": "Shopfront Sign Concept",
+        "width": 1312,
+        "height": 1199
+      }
+    },
+    {
+      "id": "wayfinding",
+      "title": "Wayfinding & destination signage",
+      "text": "Help visitors understand where they are and where they need to go.",
+      "types": [
+        {
+          "name": "Directional signs",
+          "use": "Hospitals, airports, malls, offices, campuses and public destinations.",
+          "benefit": "Reduce confusion by placing clear directions at decision points."
+        },
+        {
+          "name": "Freestanding wayfinding totems",
+          "use": "Outdoor walkways, public spaces, resorts and mixed-use developments.",
+          "benefit": "Organise multiple destinations into a visible, recognisable information point."
+        },
+        {
+          "name": "Directories & map signs",
+          "use": "Building lobbies, mall entrances, healthcare facilities and business parks.",
+          "benefit": "Help visitors plan routes and locate tenants or services."
+        },
+        {
+          "name": "Room, door & identification signs",
+          "use": "Hotels, clinics, offices, meeting rooms and residential buildings.",
+          "benefit": "Confirm destinations and create a consistent identification system."
+        },
+        {
+          "name": "Suspended directional signs",
+          "use": "Long corridors, concourses, airports and shopping centres.",
+          "benefit": "Support visibility above crowds or where wall space is limited."
+        },
+        {
+          "name": "Accessible & tactile signs",
+          "use": "Public-facing buildings, lifts, rooms and designated accessible routes.",
+          "benefit": "Support inclusive navigation when designed to the applicable accessibility requirements."
+        },
+        {
+          "name": "Interpretive & heritage signs",
+          "use": "Museums, parks, cultural attractions and visitor destinations.",
+          "benefit": "Communicate stories and contextual information while supporting the place identity."
+        }
+      ],
+      "visual": {
+        "projectTitle": "Wayfinding Totem",
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "interior-retail",
+      "title": "Interior, hospitality & retail signage",
+      "text": "Carry the brand into the customer journey and help people make decisions.",
+      "types": [
+        {
+          "name": "Reception & lobby identity signs",
+          "use": "Office receptions, hotels, clinics and corporate headquarters.",
+          "benefit": "Reinforce brand identity at the visitor's arrival point."
+        },
+        {
+          "name": "Wall-mounted graphic panels",
+          "use": "Feature walls, corporate interiors, museums and branded environments.",
+          "benefit": "Communicate messages or narratives through an integrated interior design."
+        },
+        {
+          "name": "Window graphics & decorative films",
+          "use": "Retail glazing, office partitions and hospitality interiors.",
+          "benefit": "Display promotions, add visual privacy or mark transparent surfaces where required."
+        },
+        {
+          "name": "Point-of-sale & product display signs",
+          "use": "Retail shelves, counters, product displays and promotional zones.",
+          "benefit": "Highlight products and organise information near purchase decisions."
+        },
+        {
+          "name": "Menu boards & food-service displays",
+          "use": "Cafes, restaurants, food courts and takeaway counters.",
+          "benefit": "Present clear product and price information while supporting the brand."
+        },
+        {
+          "name": "Hotel & guest-service signs",
+          "use": "Guest rooms, lifts, amenities, dining areas and reception points.",
+          "benefit": "Create a coherent guest journey and identify services consistently."
+        },
+        {
+          "name": "Decorative floor graphics",
+          "use": "Exhibitions, retail displays and branded circulation routes.",
+          "benefit": "Guide attention or reinforce a campaign, with surface suitability reviewed for the site."
+        }
+      ]
+    },
+    {
+      "id": "safety-parking",
+      "title": "Parking, safety & operational signage",
+      "text": "Communicate essential information clearly within the project's approved system.",
+      "types": [
+        {
+          "name": "Parking identification & bay signs",
+          "use": "Car parks, offices, hotels, residential sites and visitor parking.",
+          "benefit": "Help users identify entrances, zones, bays and designated areas."
+        },
+        {
+          "name": "Vehicular directional & site circulation signs",
+          "use": "Business parks, campuses, service areas and private development roads.",
+          "benefit": "Support organised movement using the approved site routing and sign schedule."
+        },
+        {
+          "name": "Safety, warning & prohibition signs",
+          "use": "Industrial facilities, workshops, construction sites and operational areas.",
+          "benefit": "Communicate the specified hazard, restriction or safety instruction clearly."
+        },
+        {
+          "name": "Emergency & evacuation identification",
+          "use": "Commercial and institutional buildings as part of an approved life-safety system.",
+          "benefit": "Support recognition of emergency information using the responsible specialist's requirements."
+        },
+        {
+          "name": "Industrial asset & equipment signs",
+          "use": "Factories, plant rooms, warehouses and service installations.",
+          "benefit": "Identify equipment, operational zones and maintenance information."
+        },
+        {
+          "name": "Regulatory & informational signs",
+          "use": "Managed public and commercial environments where instructions or restrictions apply.",
+          "benefit": "Present approved site rules and information consistently."
+        }
+      ]
+    },
+    {
+      "id": "exhibition-promotional",
+      "title": "Exhibition, event & temporary signage",
+      "text": "Build a temporary visual identity around event requirements and assembly.",
+      "types": [
+        {
+          "name": "Exhibition stand fascia & branding",
+          "use": "Trade show stands, exhibition booths and branded displays.",
+          "benefit": "Make exhibitor identity easy to recognise while coordinating with stand construction."
+        },
+        {
+          "name": "Event directional & sponsor signs",
+          "use": "Conferences, festivals, launches and temporary venues.",
+          "benefit": "Help guests find event spaces and provide consistent sponsor visibility."
+        },
+        {
+          "name": "Banner, fabric & tension-frame signage",
+          "use": "Temporary displays, exhibitions, promotional campaigns and interior features.",
+          "benefit": "Support projected brand graphics in a format chosen for the agreed display system."
+        },
+        {
+          "name": "Hoarding & construction graphics",
+          "use": "Development perimeters, project launches and worksite branding.",
+          "benefit": "Communicate approved information and improve the visual presentation of temporary boundaries."
+        },
+        {
+          "name": "Portable & A-frame signs",
+          "use": "Retail entrances, pop-ups and temporary information points.",
+          "benefit": "Provide flexible short-term identification where placement is permitted."
+        },
+        {
+          "name": "Vehicle & fleet graphics",
+          "use": "Commercial vehicles, service fleets and promotional vehicles.",
+          "benefit": "Extend brand recognition through coordinated artwork and vehicle-specific layouts."
+        }
+      ]
+    }
+  ],
+  "scopeTitle": "How we turn a signage concept into a drawing package",
+  "scopeText": "For a single sign or coordinated signage programme, we can develop visual options, dimensioned sign layouts, elevations, sections, finishes and fixing details to the agreed technical brief. For bilingual projects, we can coordinate the approved English and Arabic artwork supplied by your team. Each package is scoped to the location, sign type, quantity and fabrication method.",
+  "stages": [
+    {
+      "title": "Concept & sign schedule",
+      "text": "Review the site plan, brand guidelines, sign types, quantities, viewing positions and intended visitor journeys."
+    },
+    {
+      "title": "Technical drawings for approval",
+      "text": "Coordinate dimensions, typography, materials, colours, lighting concept and proposed mounting details for review."
+    },
+    {
+      "title": "Fabrication drawing package",
+      "text": "Prepare the agreed sections, assembly information, component details and installation coordination drawings for the appointed fabricator."
+    }
+  ],
+  "boundary": "SkalaUp provides design and technical detailing services. Fabrication, installation, structural and electrical engineering, authority approvals and compliance verification remain with the appropriately appointed suppliers and qualified specialists. Requirements depend on the specific site and jurisdiction.",
+  "markets": "We support remote signage design and detailing for businesses across the GCC, including UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. International project briefs are welcome from the United Kingdom, Switzerland, Germany, Netherlands, France, Nordic countries, the United States, Canada and Australia.",
+  "quoteTitle": "Discuss your signage project",
+  "quoteIntro": "Send your project brief so we can recommend suitable signage options and prepare a quotation for the design and drawing scope.",
+  "quoteItems": [
+    "Project type, country and site location",
+    "Sign types, estimated quantities and approximate dimensions",
+    "Brand artwork, site photos or architectural drawings",
+    "Required 3D concepts, sign schedules, technical or fabrication drawings",
+    "Project deadline, review stages and indicative budget"
+  ],
+  "ctaLabel": "Request a signage design quotation",
+  "secondaryLabel": "Explore all SkalaUp services",
+  "illustrationWidth": 1216,
+  "illustrationHeight": 912
+}
