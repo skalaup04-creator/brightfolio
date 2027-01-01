@@ -3,6 +3,7 @@
  * src/assets with the same file name, or change the import below.
  */
 import { siteConfig } from "./site-config";
+import teklaGuide from "./tekla-guide.json";
 import logo from "@/assets/skalaup-logo.png";
 import logoReveal from "@/assets/skalaup-gold-reveal.webp";
 import heroImage from "@/assets/gallery.webp";
@@ -99,6 +100,7 @@ export type Service = {
   };
   /** True when the three-stage drawing process applies to this service. */
   usesProcess: boolean;
+  guide?: { path: string; linkLabel: string };
 };
 
 export const teklaService: Service = {
@@ -113,6 +115,7 @@ export const teklaService: Service = {
     "Assembly and single-part fabrication drawings",
     "Material lists and bolt schedules",
   ],
+  guide: { path: teklaGuide.path, linkLabel: teklaGuide.linkLabel },
   image: steelImage,
   imageAlt: "Steel workshop frame with open bays and roof beams against the Dubai skyline",
   usesProcess: false,

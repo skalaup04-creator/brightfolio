@@ -46,6 +46,15 @@ export function SiteFooter() {
                 <a href={`#${service.id}`} className={linkClass}>
                   {service.title}
                 </a>
+                {service.guide && (
+                  <a
+                    href={service.guide.path}
+                    className={linkClass + " text-gold"}
+                    data-service-guide={service.id}
+                  >
+                    {service.guide.linkLabel}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

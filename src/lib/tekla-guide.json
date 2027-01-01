@@ -1,0 +1,41 @@
+{
+  "path": "./tekla-steel-detailing/",
+  "linkLabel": "Tekla steel detailing guide",
+  "title": "Tekla Steel Detailing & Fabrication Drawings",
+  "description": "Remote Tekla Structures steel detailing, assembly and single-part shop drawings, erection drawings and material schedules for steel fabricators and contractors.",
+  "heading": "Tekla steel detailing for fabrication teams",
+  "intro": "Outsource structural steel modelling and shop drawing production to a Dubai-based remote design team. We work from your approved engineering drawings and agreed fabrication standards to prepare a coordinated drawing package your workshop can review.",
+  "audience": "For structural steel fabricators, metalwork contractors, engineering consultancies and manufacturers seeking project-based drafting capacity.",
+  "illustrationCaption": "Illustrative steel frame showing a typical detailing scope. This is a design illustration, not a completed client project.",
+  "scopeTitle": "From approved steel plans to workshop drawings",
+  "scopeText": "A typical medium-sized frame may contain columns, rafters, beams, bracing, connection plates and bolted assemblies. Depending on the agreed package, we can model these members, prepare drawing views with dimensions and member marks, and organise the associated material and bolt schedules. The scope is confirmed against your drawings and fabrication requirements before work starts.",
+  "stages": [
+    {
+      "title": "Review your project brief",
+      "text": "Confirm engineering drawing revision, steel member schedule, approved connection information, fabrication standard, units and drawing conventions."
+    },
+    {
+      "title": "Model and detail",
+      "text": "Prepare the Tekla model, assembly marks and drawing views, and identify missing information for clarification before issuing drawings."
+    },
+    {
+      "title": "Issue for review",
+      "text": "Coordinate review comments and revisions. Deliver the agreed modelling files, drawings and schedules in the formats confirmed at quotation."
+    }
+  ],
+  "boundary": "Structural calculations, connection design and engineering approval remain with the appointed qualified engineer. Fabrication should proceed only after the required project approvals.",
+  "markets": "Remote support is available across the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. We also welcome projects in the United States, Canada, United Kingdom, Switzerland, Germany, Netherlands, France, Denmark, Finland, Norway, Sweden and Australia. We confirm your project’s local drawing requirements and applicable standards with your team before accepting the work.",
+  "quoteTitle": "Request a project quotation",
+  "quoteIntro": "To assess the drawing workload and provide a project-specific quotation, share the following information with us:",
+  "quoteItems": [
+    "Project location and fabrication company or contractor name",
+    "Approved design drawings and current revision",
+    "Approximate steel tonnage, number of assemblies or drawing count",
+    "Required outputs, file formats and fabrication drawing standards",
+    "Delivery schedule, review stages and indicative budget"
+  ],
+  "ctaLabel": "Discuss your detailing package",
+  "secondaryLabel": "Explore all SkalaUp services",
+  "illustrationWidth": 1672,
+  "illustrationHeight": 941
+}

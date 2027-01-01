@@ -64,6 +64,7 @@ function generated(folder, previous = {}, date = today()) {
   const org = graph(home).find((item) => item.hasOfferCatalog);
   if (!org || org.url !== base) throw Error("Missing organisation data or canonical mismatch");
   const pages = {};
+  const guides = [];
   const img = digest(fs.readFileSync(path.join(folder, "og-image.jpg")));
   for (const file of fs
     .readdirSync(folder, { recursive: true })
@@ -75,6 +76,8 @@ function generated(folder, previous = {}, date = today()) {
     if (!url || pages[url]) continue;
     const hash = fingerprint(doc, img);
     pages[url] = { hash, lastmod: previous[url]?.hash === hash ? previous[url].lastmod : date };
+    if (url !== base)
+      guides.push({ url, title: doc.title, description: urlFor(doc, "meta[name=description]") });
   }
   if (!pages[base]) throw Error("Homepage is excluded from indexing");
   const sitemap = lines([
@@ -122,6 +125,14 @@ function generated(folder, previous = {}, date = today()) {
         "- " + link(s.name, s.url) + " — " + s.description + " " + s.serviceType.join(" · ") + ".",
     ),
     "",
+    ...(guides.length
+      ? [
+          "## Dedicated service guides",
+          "",
+          ...guides.map((g) => "- " + link(g.title, g.url) + " — " + g.description),
+          "",
+        ]
+      : []),
     "## Technical workflow",
     "",
     ...Array.from(home.querySelectorAll(".workflow-card")).map(

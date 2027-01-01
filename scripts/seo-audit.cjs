@@ -176,60 +176,74 @@ function analyze(doc, url, seen) {
   }
   return meta;
 }
-async function browserCheck() {
+async function browserCheck(urls) {
   const executablePath =
     process.env.CHROME_PATH ||
     execFileSync("which", ["google-chrome"], { encoding: "utf8" }).trim();
   const browser = await chromium.launch({ executablePath, headless: true, args: ["--no-sandbox"] });
   try {
-    for (const width of [390, 1366]) {
-      const page = await browser.newPage({
-        viewport: { width, height: 860 },
-        hasTouch: width < 500,
-        isMobile: width < 500,
-        reducedMotion: "reduce",
-      });
-      await page.route("**/*", (route) =>
-        new URL(route.request().url()).origin === new URL(root).origin
-          ? route.continue()
-          : route.abort(),
-      );
-      page.on("pageerror", () => issue("Runtime error at " + width + " px"));
-      page.on("response", (res) => {
-        if (res.status() >= 400)
-          issue("HTTP " + res.status() + " on " + new URL(res.url()).pathname);
-      });
-      await page.goto(root, { waitUntil: "load", timeout: 45000 });
-      await page.evaluate(() => document.fonts.ready);
-      const info = await page.evaluate(() => {
-        const nav = performance.getEntriesByType("navigation")[0];
-        return {
-          overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-          ms: Math.round(nav.loadEventEnd),
-          ttfb: Math.round(nav.responseStart),
-          h1: document.querySelectorAll("h1").length,
-        };
-      });
-      if (info.overflow || info.h1 !== 1) issue("Layout or heading issue at " + width + " px");
-      log(width + " px · load " + info.ms + " ms · TTFB " + info.ttfb + " ms (lab sample)");
-      if (width === 390) {
-        const size = await page.evaluate(async () => {
-          const img = new Image();
-          img.src = document
-            .querySelector('meta[property="og:image"]')
-            .content.replace(/^https?:\/\/[^/]+\//, location.origin + "/");
-          await img.decode();
-          return [img.naturalWidth, img.naturalHeight].join("x");
+    for (const url of urls) {
+      const routeUrl = urlFor(url);
+      const pathname = new URL(url).pathname;
+      for (const width of [390, 1366]) {
+        const page = await browser.newPage({
+          viewport: { width, height: 860 },
+          hasTouch: width < 500,
+          isMobile: width < 500,
+          reducedMotion: "reduce",
         });
-        const expected = await page.evaluate(() =>
-          ["width", "height"]
-            .map((k) => document.querySelector('meta[property="og:image:' + k + '"]').content)
-            .join("x"),
+        await page.route("**/*", (route) =>
+          new URL(route.request().url()).origin === new URL(root).origin
+            ? route.continue()
+            : route.abort(),
         );
-        if (size !== expected) issue("Open Graph dimensions are incorrect");
-        log("Decoded social image " + size);
+        page.on("pageerror", () => issue("Runtime error on " + pathname + " at " + width + " px"));
+        page.on("response", (res) => {
+          if (res.status() >= 400)
+            issue("HTTP " + res.status() + " on " + new URL(res.url()).pathname);
+        });
+        await page.goto(routeUrl.href, { waitUntil: "load", timeout: 45000 });
+        await page.evaluate(() => document.fonts.ready);
+        const info = await page.evaluate(() => {
+          const nav = performance.getEntriesByType("navigation")[0];
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            ms: Math.round(nav.loadEventEnd),
+            ttfb: Math.round(nav.responseStart),
+            h1: document.querySelectorAll("h1").length,
+          };
+        });
+        if (info.overflow || info.h1 !== 1)
+          issue("Layout or heading issue on " + pathname + " at " + width + " px");
+        log(
+          pathname +
+            " · " +
+            width +
+            " px · load " +
+            info.ms +
+            " ms · TTFB " +
+            info.ttfb +
+            " ms (lab sample)",
+        );
+        if (width === 390) {
+          const size = await page.evaluate(async () => {
+            const img = new Image();
+            img.src = document
+              .querySelector('meta[property="og:image"]')
+              .content.replace(/^https?:\/\/[^/]+\//, location.origin + "/");
+            await img.decode();
+            return [img.naturalWidth, img.naturalHeight].join("x");
+          });
+          const expected = await page.evaluate(() =>
+            ["width", "height"]
+              .map((k) => document.querySelector('meta[property="og:image:' + k + '"]').content)
+              .join("x"),
+          );
+          if (size !== expected) issue("Open Graph dimensions are incorrect");
+          log("Decoded social image " + size);
+        }
+        await page.close();
       }
-      await page.close();
     }
   } finally {
     await browser.close();
@@ -386,7 +400,7 @@ async function audit() {
       }),
     );
   log("Checked " + assets.size + " internal resources and links");
-  await browserCheck();
+  await browserCheck(urls);
   if (
     !local &&
     !errors.length &&
