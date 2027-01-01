@@ -21,6 +21,10 @@ We design exhibition stands and shopfronts across the UAE and prepare AutoCAD sh
 - [Graphic Design](https://skalaup.com/#graphic-design) — We design logos, brand identities and print artwork, then adapt them for digital campaigns and social media. Posters and social media advertisements · Promotional graphics and print artwork · Short advertising videos for social media.
 - [Website Development](https://skalaup.com/#website-development) — We build responsive business websites and landing pages with clear navigation, mobile-friendly UI/UX design and on-page SEO. Responsive website design and development · Static business websites and campaign landing pages · Website maintenance and updates.
 
+## Dedicated service guides
+
+- [Tekla Steel Detailing & Fabrication Drawings | SkalaUp](https://skalaup.com/tekla-steel-detailing/) — Remote Tekla Structures steel detailing, assembly and single-part shop drawings, erection drawings and material schedules for steel fabricators and contractors.
+
 ## Technical workflow
 
 - Concept 3D Drawing — We turn your ideas into a 3D model so you can see the layout, compare finishes and check how people will move through the space.

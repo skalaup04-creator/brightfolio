@@ -60,6 +60,14 @@ export default function ServiceDialog({
               Enquire on WhatsApp
             </a>
           </Button>
+          {active.guide && (
+            <a
+              href={active.guide.path}
+              className="mt-4 block text-sm font-semibold text-gold-deep underline underline-offset-4"
+            >
+              {active.guide.linkLabel}
+            </a>
+          )}
           <ServiceShare service={active} />
         </div>
       </DialogContent>

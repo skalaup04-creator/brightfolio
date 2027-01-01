@@ -50,3 +50,35 @@ test("IndexNow includes changed, deleted and newly added URLs, skipping unchange
   );
   assert.deepEqual(changedURLs({ first: 1 }, { first: 1 }), []);
 });
+
+test("Tekla guide is a standalone, linked indexable page with genuine service scope", () => {
+  const url = base + "tekla-steel-detailing/";
+  const doc = parse(fs.readFileSync("docs/tekla-steel-detailing/index.html", "utf8"));
+  const home = parse(fs.readFileSync("docs/index.html", "utf8"));
+  const state = JSON.parse(fs.readFileSync("seo-pages.json", "utf8"));
+  assert.equal(indexable("tekla-steel-detailing/index.html", doc, base), url);
+  assert.ok(state[url]);
+  assert.equal(doc.querySelectorAll("h1").length, 1);
+  assert.match(doc.querySelector("h1").textContent, /Tekla steel detailing/);
+  assert.match(doc.querySelector("figcaption").textContent, /illustration/);
+  assert.equal(
+    new URL(
+      home.querySelector('[data-service-guide="tekla-structures"]').getAttribute("href"),
+      base,
+    ).href,
+    url,
+  );
+  assert.notEqual(doc.title, home.title);
+  assert.ok(doc.body.textContent.includes("Approximate steel tonnage"));
+  assert.ok(doc.body.textContent.includes("Umm Al Quwain"));
+  assert.ok(doc.body.textContent.includes("Saudi Arabia"));
+  assert.ok(doc.body.textContent.includes("Switzerland"));
+  assert.ok(doc.body.textContent.includes("Australia"));
+  assert.ok(fs.readFileSync("docs/llms.txt", "utf8").includes(url));
+  assert.ok(fs.readFileSync("docs/sitemap.xml", "utf8").includes(url));
+  const homeEnquiry = home.querySelector('#tekla-structures a[aria-label^="Enquire Now"]');
+  assert.equal(
+    doc.querySelector("#quote a.cta").getAttribute("href"),
+    homeEnquiry.getAttribute("href"),
+  );
+});
