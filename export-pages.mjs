@@ -6,6 +6,9 @@ import { join } from 'node:path'
 import seo from './scripts/seo-files.cjs'
 import guide from './scripts/tekla-guide.cjs'
 import signageGuide from './scripts/signage-guide.cjs'
+import serviceGuide from './scripts/service-guide.cjs'
+import { createRequire } from 'node:module'
+const require = createRequire(import.meta.url)
 
 const source = '.output/public'
 const staging = '.output/pages'
@@ -45,6 +48,8 @@ if (!routerFound) throw new Error('Review the router base path before publishing
 await writeFile(join(staging, '.nojekyll'), '\n')
 guide.render(staging)
 signageGuide.render(staging)
+serviceGuide.renderGuide(staging, 'exhibition', require('./src/lib/exhibition-guide.json'))
+serviceGuide.renderGuide(staging, 'joinery', require('./src/lib/joinery-guide.json'))
 seo.generate(staging)
 await rm('docs', { recursive: true, force: true })
 await rename(staging, 'docs')

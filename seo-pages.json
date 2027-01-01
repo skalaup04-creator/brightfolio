@@ -1,14 +1,22 @@
 {
+  "https://skalaup.com/exhibition-stand-design/": {
+    "hash": "14dcef1501316cfd8860794a7ee998a8b54f2bbab68ab1fb1327d46c06e5b6cd",
+    "lastmod": "2027-01-01"
+  },
   "https://skalaup.com/": {
     "hash": "c68a55d7ff55eba4074f2278464da049946ac8a0c7abc84f8b2a860c7ead3c3a",
     "lastmod": "2027-01-01"
   },
+  "https://skalaup.com/joinery-shop-drawings/": {
+    "hash": "7f9c852d853fe147b4220c36997851a926ff30a308aa2603e7aeaa912ec92905",
+    "lastmod": "2027-01-01"
+  },
   "https://skalaup.com/signage-design/": {
-    "hash": "0eb84ea5e5c5bf2471e2f38da327f5b8563b8f7f40e8d576549911bde5ed2248",
+    "hash": "8392b2b00b718d7e77726f19f21129a37d8d8470ba730498f236cb3d0993ed2d",
     "lastmod": "2027-01-01"
   },
   "https://skalaup.com/tekla-steel-detailing/": {
-    "hash": "78beff33331e6a3b884a2f394a961f16348b6c2f213effa5a28d932247050dda",
+    "hash": "ba612b6d0106880372c0987fbb2491af290f10fec43f55627b0c325c63f1eeb3",
     "lastmod": "2027-01-01"
   }
 }

@@ -140,6 +140,14 @@ function renderGuide(folder, serviceId, guide) {
     .filter((area) => area["@type"] === "AdministrativeArea")
     .map((area) => area.name);
   const catalog = guide.categories ? renderCatalog(guide, ctaHref) : "";
+  const questions = guide.questions?.length
+    ? `<section aria-labelledby="client-questions"><p class="eyebrow">Project questions</p><h2 id="client-questions">${esc(guide.qaTitle)}</h2><div class="question-list">${guide.questions.map((item) => '<article class="panel"><h3>' + esc(item.question) + '</h3><p>' + esc(item.answer) + '</p></article>').join("\n")}</div></section>`
+    : "";
+  const relatedGuides = [...new Map([...home.querySelectorAll("footer a[data-service-guide]")].map((link) => [absolute(link.getAttribute("href"), base), link.textContent.trim()])).entries()]
+    .filter(([href]) => href !== url);
+  const related = relatedGuides.length
+    ? `<section aria-labelledby="related-guides"><h2 id="related-guides">Related SkalaUp services</h2><ul>${relatedGuides.map(([href, label]) => '<li><a href="' + esc(relative(href)) + '">' + esc(label) + '</a></li>').join("\n")}</ul></section>`
+    : "";
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -196,11 +204,11 @@ ${catalog}  <section aria-labelledby="deliverables">
     <h2 id="markets">Remote project support</h2><p>${esc(guide.markets)}</p>
     <p>UAE service coverage includes ${esc(emirates.join(", "))}.</p>
   </section>
-  <section class="quote" id="quote" aria-labelledby="quote-heading">
+${questions}\n  <section class="quote" id="quote" aria-labelledby="quote-heading">
     <h2 id="quote-heading">${esc(guide.quoteTitle)}</h2><p>${esc(guide.quoteIntro)}</p>
     <ul>${list(guide.quoteItems)}</ul>${cta}
   </section>
-</main>
+${related}\n</main>
 <footer><div class="wrap"><span>${esc(org.name)} · Technical design &amp; digital services</span><a href="../#services">${esc(guide.secondaryLabel)}</a></div></footer>
 ${catalog ? '<script defer src="../signage-catalog/tabs.js"></script>\n' : ""}</body>
 </html>

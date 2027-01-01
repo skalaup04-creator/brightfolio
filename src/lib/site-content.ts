@@ -4,6 +4,8 @@
  */
 import { siteConfig } from "./site-config";
 import teklaGuide from "./tekla-guide.json";
+import { path as exhibitionGuidePath, linkLabel as exhibitionGuideLabel } from "./exhibition-guide.json";
+import { path as joineryGuidePath, linkLabel as joineryGuideLabel } from "./joinery-guide.json";
 import { path as signageGuidePath, linkLabel as signageGuideLabel } from "./signage-guide.json";
 import logo from "@/assets/skalaup-logo.png";
 import logoReveal from "@/assets/skalaup-gold-reveal.webp";
@@ -125,6 +127,7 @@ export const teklaService: Service = {
 export const services: Service[] = [
   {
     id: "exhibition",
+    guide: { path: exhibitionGuidePath, linkLabel: exhibitionGuideLabel },
     formerId: "visual-merchandising",
     number: "01",
     title: "Exhibitions & Retail Displays",
@@ -178,6 +181,7 @@ export const services: Service[] = [
   },
   {
     id: "joinery",
+    guide: { path: joineryGuidePath, linkLabel: joineryGuideLabel },
     formerId: "custom-furniture",
     number: "05",
     title: "Joinery & Custom Furniture",

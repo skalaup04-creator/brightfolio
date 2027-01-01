@@ -1,0 +1,61 @@
+{
+  "path": "./exhibition-stand-design/",
+  "linkLabel": "Exhibition stand technical design guide",
+  "title": "Exhibition Stand Design & Production Drawings",
+  "description": "Dubai-based remote exhibition technical design for stand builders and event agencies: 3D concepts, approval plans, elevations and production drawings.",
+  "eyebrow": "Exhibition technical design",
+  "heading": "Exhibition stand technical drawings for builders and agencies",
+  "intro": "SkalaUp provides remote project-based exhibition design and technical drawing support for stand contractors, event production companies and design agencies. We develop a concept or work from your approved design to help the production team understand dimensions, materials and assembly requirements.",
+  "audience": "Suitable for island, peninsula and inline stands, retail displays and branded environments where the agency or contractor needs additional design capacity without hiring a permanent team.",
+  "illustrationCaption": "Trade Show Stand from the SkalaUp design gallery, shown as a concept illustration rather than a completed client installation.",
+  "scopeTitle": "An example: from stand concept to workshop package",
+  "scopeText": "For an illustrative trade show stand with lit display walls, a charcoal frame and a timber reception counter, the drawing brief would establish the booth footprint, visitor entrances, graphic panel locations, counter dimensions and interfaces between lighting, cladding and structure. A concept image is not a fabrication instruction; an agreed drawing package records the dimensions, finishes and assembly information that the appointed contractor needs to review.",
+  "stages": [
+    {
+      "title": "Confirm the brief",
+      "text": "Collect approved brand artwork, floor allocation, booth dimensions, organiser manual, maximum build height, required access and the event deadline."
+    },
+    {
+      "title": "Prepare drawings for approval",
+      "text": "Develop the 3D concept or approved design into dimensioned floor plans, elevations and sections. Identify any conflicts in the layout, graphics or material information and request decisions."
+    },
+    {
+      "title": "Detail for production",
+      "text": "Organise workshop drawings for stand elements, counters and display units, with agreed material information and assembly views. Coordinate revisions with the client's production team."
+    }
+  ],
+  "boundary": "We provide design and drawing support. The appointed contractor and qualified specialists remain responsible for site measurements, engineering checks, rigging, electrical safety, venue submissions and approval before fabrication or installation.",
+  "markets": "SkalaUp is based in Dubai and supports project-based remote design and detailing across the UAE, GCC, Europe, United States, Canada and Australia. Before accepting a package, we agree on the client's drawing conventions, applicable project requirements and review schedule. Remote support does not imply an office in each market.",
+  "quoteTitle": "Request a stand design and detailing quotation",
+  "quoteIntro": "Send your project information so we can agree the drawing scope, milestones and fee before starting.",
+  "quoteItems": [
+    "Event location, date and exhibitor brief",
+    "Booth footprint, organiser manual and access constraints",
+    "Approved concept or reference images; brand and artwork requirements",
+    "Required drawing formats, deliverables and approval stages",
+    "Fabrication schedule and budget range"
+  ],
+  "qaTitle": "Questions from exhibition contractors",
+  "questions": [
+    {
+      "question": "Can SkalaUp work from an existing 3D stand design?",
+      "answer": "Yes. Share the latest approved concept, dimensions and finish information. We can agree a technical drawing package and clarify incomplete information before detailing."
+    },
+    {
+      "question": "What is the difference between approval drawings and production drawings?",
+      "answer": "Approval drawings communicate layout, dimensions and design intent for client review. Production drawings add the information needed by the workshop, such as detailed parts, material and assembly information within the agreed scope."
+    },
+    {
+      "question": "Can agencies outsource only part of a project?",
+      "answer": "Yes. A stand builder can request a concept, approval package or production drawing assistance for a defined scope. We agree file formats, review responsibilities and programme in the quotation."
+    },
+    {
+      "question": "Can you support international exhibitions remotely?",
+      "answer": "Yes, subject to the brief and schedule. Provide the venue manual and local requirements; your appointed local specialists and contractor retain responsibility for approvals and installation."
+    }
+  ],
+  "ctaLabel": "Discuss your exhibition project",
+  "secondaryLabel": "Explore all SkalaUp services",
+  "illustrationWidth": 1216,
+  "illustrationHeight": 912
+}

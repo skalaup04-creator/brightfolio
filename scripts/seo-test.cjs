@@ -146,3 +146,38 @@ test("signage guide includes the complete catalogue, uses, benefits and quotatio
     homeEnquiry.getAttribute("href"),
   );
 });
+
+test("new exhibition and joinery guides have standalone canonical pages and genuine scope", () => {
+  const home = parse(fs.readFileSync("docs/index.html", "utf8"));
+  const state = JSON.parse(fs.readFileSync("seo-pages.json", "utf8"));
+  for (const [service, slug, source] of [
+    ["exhibition", "exhibition-stand-design", "../src/lib/exhibition-guide.json"],
+    ["joinery", "joinery-shop-drawings", "../src/lib/joinery-guide.json"],
+  ]) {
+    const url = base + slug + "/";
+    const doc = parse(fs.readFileSync("docs/" + slug + "/index.html", "utf8"));
+    const guide = require(source);
+    assert.equal(indexable(slug + "/index.html", doc, base), url);
+    assert.ok(state[url]);
+    assert.equal(doc.querySelectorAll("h1").length, 1);
+    assert.equal(doc.querySelector("h1").textContent, guide.heading);
+    assert.match(doc.querySelector("figcaption").textContent, /concept illustration/);
+    assert.equal(new URL(home.querySelector('footer a[data-service-guide="' + service + '"]').getAttribute("href"), base).href, url);
+    assert.equal(doc.querySelector("#quote a.cta").getAttribute("href"), home.querySelector('#' + service + ' a[aria-label^="Enquire Now"]').getAttribute("href"));
+    assert.equal(doc.querySelectorAll(".question-list article").length, guide.questions.length);
+    assert.ok(doc.querySelector('nav a[href="../#services"]'));
+    assert.ok(fs.readFileSync("docs/sitemap.xml", "utf8").includes(url));
+    assert.ok(fs.readFileSync("docs/llms.txt", "utf8").includes(url));
+    for (const link of doc.querySelectorAll("section[aria-labelledby='related-guides'] a")) {
+      const href = new URL(link.getAttribute("href"), url).href;
+      assert.ok(state[href] && href !== url);
+    }
+  }
+});
+test("Tekla buyer questions and related service destinations are public, not hidden", () => {
+  const doc = parse(fs.readFileSync("docs/tekla-steel-detailing/index.html", "utf8"));
+  assert.equal(doc.querySelectorAll(".question-list article").length, 4);
+  assert.match(doc.querySelector(".question-list").textContent, /appointed engineer/);
+  assert.ok(doc.querySelector('a[href="../exhibition-stand-design/"]'));
+  assert.ok(doc.querySelector('a[href="../joinery-shop-drawings/"]'));
+});
