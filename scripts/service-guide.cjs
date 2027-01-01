@@ -139,7 +139,7 @@ function renderGuide(folder, serviceId, guide) {
   const emirates = org.areaServed
     .filter((area) => area["@type"] === "AdministrativeArea")
     .map((area) => area.name);
-  const catalog = guide.categories ? renderCatalog(guide, home, relative, srcset) : "";
+  const catalog = guide.categories ? renderCatalog(guide, ctaHref) : "";
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -162,12 +162,12 @@ function renderGuide(folder, serviceId, guide) {
   ${css}</style>
   <script type="application/ld+json">${json}</script>
 </head>
-<body>
+<body${catalog ? ' class="catalog-page"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header${catalog ? ' class="catalog-header"' : ""}>
   <div class="wrap">
     <a href="../" aria-label="${esc(org.name)} home"><img class="logo" src="${esc(logoHref)}" srcset="${esc(logoSet)}" sizes="(max-width: 760px) 138px, 174px" width="1024" height="367" alt="${esc(org.name)}"></a>
-    <nav aria-label="Main navigation"><a href="../#services">All services</a><a href="#quote">Project enquiry</a></nav>
+    <nav aria-label="Main navigation">${catalog ? '<a href="../">Home</a>' : ""}<a href="../#services">All services</a><a href="#quote">Project enquiry</a></nav>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -201,7 +201,7 @@ ${catalog}  <section aria-labelledby="deliverables">
   </section>
 </main>
 <footer><div class="wrap"><span>${esc(org.name)} · Technical design &amp; digital services</span><a href="../#services">${esc(guide.secondaryLabel)}</a></div></footer>
-</body>
+${catalog ? '<script defer src="../signage-catalog/tabs.js"></script>\n' : ""}</body>
 </html>
 `;
   const destination = path.join(folder, rootPath, "index.html");
@@ -209,36 +209,46 @@ ${catalog}  <section aria-labelledby="deliverables">
   fs.writeFileSync(destination, html);
 }
 
-function renderCatalog(guide, home, relative, srcset) {
-  const visual = (category) => {
-    if (!category.visual) return "";
-    const { projectTitle, width, height } = category.visual;
-    const title = [...home.querySelectorAll(".project-title")].find(
-      (e) => e.textContent.trim() === projectTitle,
-    );
-    const img = title?.closest(".project-tile")?.querySelector("img");
-    if (!img) throw Error("Missing signage portfolio reference: " + projectTitle);
-    const candidates = srcset(img);
-    return `<figure class="signage-example"><img loading="lazy" decoding="async" src="${esc(relative(img.getAttribute("src")))}"${candidates ? ` srcset="${esc(candidates)}" sizes="(max-width:760px) calc(100vw - 32px), 300px"` : ""} width="${width}" height="${height}" alt="${esc(img.alt)}"><figcaption>${esc(projectTitle)} · Design concept</figcaption></figure>`;
-  };
-
+function renderCatalog(guide, ctaHref) {
   const jump = guide.categories
-    .map((category) => '<a href="#' + esc(category.id) + '">' + esc(category.title) + "</a>")
-    .join("\n");
-  const groups = guide.categories
     .map(
       (category) =>
-        `<section class="signage-group" id="${esc(category.id)}" aria-labelledby="${esc(category.id)}-heading">
-      <div class="signage-group-intro${category.visual ? " with-example" : ""}">
-        <div><h3 id="${esc(category.id)}-heading">${esc(category.title)}</h3>
-        <p>${esc(category.text)}</p></div>
-        ${visual(category)}
+        `<a id="tab-${esc(category.id)}" href="#${esc(category.id)}" data-tab="${esc(category.id)}">${esc(category.tabLabel)}</a>`,
+    )
+    .join("\n");
+  const fields = [
+    ["Typical use", "use"],
+    ["Why it matters", "benefit"],
+    ["Material options", "material"],
+    ["Illumination", "lighting"],
+    ["Mounting concept", "mounting"],
+    ["Example size", "example"],
+  ];
+  const groups = guide.categories
+    .map(
+      (
+        category,
+      ) => `<section class="signage-group" id="${esc(category.id)}" aria-labelledby="${esc(category.id)}-heading" data-tab-panel>
+      <div class="signage-group-intro">
+        <h3 id="${esc(category.id)}-heading">${esc(category.title)}</h3>
+        <p>${esc(category.text)}</p>
       </div>
       <ul class="signage-types">${category.types
-        .map(
-          (item) =>
-            `<li data-signage-type><h4>${esc(item.name)}</h4><dl><dt>Typical use</dt><dd>${esc(item.use)}</dd><dt>Why it matters</dt><dd>${esc(item.benefit)}</dd></dl></li>`,
-        )
+        .map((item, i) => {
+          const enquiry = new URL(ctaHref);
+          enquiry.searchParams.set(
+            "text",
+            "Hello SkalaUp, I am interested in " +
+              item.name +
+              " design and detailing. Please share a quotation for my project. Location: | Quantity: | Approximate size: ",
+          );
+          return `<li data-signage-type>
+          <div class="signage-render" style="--col:${i % 3};--row:${Math.floor(i / 3)}"><img src="../signage-catalog/${esc(category.board)}.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="${esc("Illustrative render of " + item.name)}"></div>
+          <div class="signage-detail"><h4>${esc(item.name)}</h4>
+          <dl>${fields.map(([label, key]) => `<dt>${label}</dt><dd>${esc(item[key])}</dd>`).join("")}</dl>
+          <a class="type-enquiry" href="${esc(enquiry.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc("Enquire about " + item.name)}">Enquire about this type <span aria-hidden="true">↗</span></a></div>
+        </li>`;
+        })
         .join("\n")}</ul>
     </section>`,
     )
@@ -247,7 +257,8 @@ function renderCatalog(guide, home, relative, srcset) {
     <p class="eyebrow">Signage selection guide</p>
     <h2 id="signage-types-heading">${esc(guide.typesHeading)}</h2>
     <p>${esc(guide.typesIntro)}</p>
-    <nav class="signage-jump" aria-label="Signage categories">${jump}</nav>
+    <p class="catalog-disclaimer">Concept renders and example dimensions are illustrative, not completed projects, brand affiliations or approved fabrication specifications. Final materials, lighting, fixing, accessibility and safety requirements depend on the project and specialist review.</p>
+    <nav class="signage-jump" data-signage-tabs aria-label="Signage categories">${jump}</nav>
     ${groups}
     <div class="catalog-callout"><p>Planning a signage programme? Share your drawings, site details and required sign types so we can define your design package.</p><a class="cta" href="#quote">Discuss your project</a></div>
   </section>\n`;

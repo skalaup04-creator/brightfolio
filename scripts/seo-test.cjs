@@ -103,15 +103,41 @@ test("signage guide includes the complete catalogue, uses, benefits and quotatio
     assert.equal(element.querySelector("h4").textContent, expected[i].name);
     assert.deepEqual(
       [...element.querySelectorAll("dd")].map((dd) => dd.textContent),
-      [expected[i].use, expected[i].benefit],
+      [
+        expected[i].use,
+        expected[i].benefit,
+        expected[i].material,
+        expected[i].lighting,
+        expected[i].mounting,
+        expected[i].example,
+      ],
     );
     assert.ok(expected[i].use && expected[i].benefit);
   });
   assert.equal(doc.querySelectorAll(".signage-jump a").length, guide.categories.length);
-  assert.equal(
-    doc.querySelectorAll(".signage-example img[alt]").length,
-    guide.categories.filter((category) => category.visual).length,
-  );
+  assert.equal(guide.categories.length, 8);
+  assert.equal(items.length, 48);
+  const panels = [...doc.querySelectorAll("[data-tab-panel]")];
+  assert.equal(panels.length, 8);
+  assert.equal(doc.querySelectorAll(".signage-render img[alt]").length, 48);
+  panels.forEach((panel, i) => {
+    assert.equal(panel.id, guide.categories[i].id);
+    assert.equal(panel.querySelectorAll("[data-signage-type]").length, 6);
+    const image = panel.querySelector(".signage-render img");
+    assert.equal(
+      image.getAttribute("src"),
+      "../signage-catalog/" + guide.categories[i].board + ".webp",
+    );
+    assert.ok(fs.existsSync("docs/signage-catalog/" + guide.categories[i].board + ".webp"));
+  });
+  assert.equal(doc.querySelector("header a").getAttribute("href"), "../");
+  assert.ok(doc.querySelector('script[src="../signage-catalog/tabs.js"]'));
+  assert.ok(fs.existsSync("docs/signage-catalog/tabs.js"));
+  for (const item of items) {
+    const enquiry = new URL(item.querySelector("a.type-enquiry").href);
+    assert.equal(enquiry.origin, "https://wa.me");
+    assert.ok(enquiry.searchParams.get("text").includes(item.querySelector("h4").textContent));
+  }
   assert.ok(fs.readFileSync("docs/llms.txt", "utf8").includes(url));
   assert.ok(fs.readFileSync("docs/sitemap.xml", "utf8").includes(url));
   const homeEnquiry = home.querySelector('#signage a[aria-label^="Enquire Now"]');

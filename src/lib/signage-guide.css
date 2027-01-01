@@ -1,74 +1,167 @@
-/* The signage taxonomy shares the guide's existing typography and palette. */
-.signage-catalog {
-  scroll-margin-top: 1rem;
+/* Catalogue only: retain the existing logo and guide palette. */
+.catalog-page {
+  --catalog-header: 66px;
+}
+.catalog-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #191815;
+  box-shadow: 0 4px 18px #0003;
+}
+.catalog-header .wrap {
+  min-height: var(--catalog-header);
+  gap: 14px;
+}
+.catalog-header .logo {
+  width: 150px;
+}
+.catalog-page .skip:focus {
+  position: fixed;
+  z-index: 40;
+}
+.catalog-page #main,
+.catalog-page #quote,
+.signage-catalog,
+.signage-group {
+  scroll-margin-top: calc(var(--catalog-header) + 18px);
+}
+.catalog-disclaimer {
+  font-size: 0.82rem;
+  max-width: 92ch;
 }
 .signage-jump {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  margin: 24px 0 36px;
+  margin: 24px 0 30px;
+  padding: 10px 6px;
+  overflow-x: auto;
+  position: sticky;
+  top: var(--catalog-header);
+  z-index: 20;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--card);
 }
 .signage-jump a {
+  flex: 0 0 auto;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 9px 12px;
+  border-radius: 7px;
+  padding: 10px 13px;
   color: var(--gold-light);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 .signage-jump a:hover {
   border-color: var(--gold);
   color: var(--text);
 }
+.signage-jump a[aria-selected="true"] {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--ink);
+}
+.signage-jump a:focus-visible {
+  outline-offset: 2px;
+}
 .signage-group {
-  margin-top: 36px;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(var(--catalog-header) + 82px);
+  margin-top: 32px;
+}
+.signage-group[hidden] {
+  display: none !important;
 }
 .signage-group h3 {
   color: var(--gold-light);
-  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
 }
-.signage-group > p {
+.signage-group-intro {
   margin-bottom: 20px;
 }
 .signage-types {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 .signage-types li {
   min-width: 0;
-  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--card);
 }
+.signage-render {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #28241f;
+}
+/* Six equally sized square renders share one optimized WebP request per category. */
+.signage-render img {
+  position: absolute;
+  width: 300%;
+  max-width: none;
+  height: 200%;
+  left: calc(-100% * var(--col));
+  top: calc(-100% * var(--row));
+  object-fit: fill;
+}
+.signage-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
 .signage-types h4 {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   line-height: 1.35;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   color: var(--text);
 }
 .signage-types dl {
-  margin: 0;
+  margin: 0 0 18px;
 }
 .signage-types dt {
   color: var(--gold-light);
-  font-size: 0.73rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 750;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.075em;
 }
 .signage-types dd {
   margin: 2px 0 12px;
   color: var(--muted);
-  font-size: 0.91rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .signage-types dd:last-child {
   margin-bottom: 0;
+}
+.type-enquiry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.type-enquiry:hover {
+  background: var(--gold-light);
+  color: var(--ink);
 }
 .catalog-callout {
   display: flex;
@@ -85,39 +178,36 @@
   margin: 0;
   max-width: 65ch;
 }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
+  .signage-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .catalog-page {
+    --catalog-header: 62px;
+  }
+  .catalog-header .logo {
+    width: 114px;
+  }
+  .catalog-header nav {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .catalog-header nav a {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .catalog-header nav a:first-child {
+    display: none;
+  }
   .signage-types {
     grid-template-columns: minmax(0, 1fr);
   }
-  .signage-types li {
+  .signage-detail {
     padding: 18px;
   }
-}
-
-.signage-group-intro {
-  margin-bottom: 20px;
-}
-.signage-group-intro.with-example {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
-  align-items: center;
-  gap: 24px;
-}
-.signage-example img {
-  border-radius: 8px;
-  max-height: 210px;
-  width: 100%;
-  object-fit: contain;
-  background: var(--card);
-}
-.signage-example figcaption {
-  margin-top: 7px;
-}
-@media (max-width: 760px) {
-  .signage-group-intro.with-example {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .signage-example img {
-    max-height: 280px;
+  .signage-jump {
+    margin-inline: -4px;
   }
 }
