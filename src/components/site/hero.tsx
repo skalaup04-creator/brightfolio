@@ -170,7 +170,7 @@ export function Hero() {
         }
       }}
     >
-      <div className="hero-scene">
+      <div className="hero-scene" data-study={service?.id ?? "studio"}>
         <img
           {...responsiveImage(study.image, "100vw")}
           data-secondary={active !== 0}

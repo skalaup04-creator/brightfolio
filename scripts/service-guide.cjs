@@ -158,6 +158,7 @@ function renderGuide(folder, serviceId, guide) {
     .map(([name, value]) => '<meta name="' + name + '" content="' + esc(value) + '">')
     .join("\n  ")}
   <link rel="preload" as="font" href="${esc(fontHref)}" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem("skalaup-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
   <style>@font-face {font-family:Manrope;src:url("${esc(fontHref)}") format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
   ${css}</style>
   <script type="application/ld+json">${json}</script>

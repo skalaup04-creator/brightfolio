@@ -1,0 +1,720 @@
+/* Day Mode tokens. Keep the night ink colours for overlays, logo art and footer. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #faf8f4;
+  --foreground: #211f1c;
+  --surface: #f2efe9;
+  --card: #fff;
+  --primary: var(--ink);
+  --primary-foreground: var(--background);
+  --secondary: #eee9e0;
+  --muted-foreground: #514c45;
+  --gold: #d6af66;
+  --gold-light: #e7c982;
+  --gold-deep: #795514;
+  --border: #e3dbce;
+  --input: #998563;
+  --ring: var(--gold-deep);
+  --day-brass: #907140;
+  --day-shadow: 0 2px 4px #34220006, 0 12px 32px #3422000c;
+  --day-press: inset 0 1px #fffb, 0 4px 12px #4a2c0012;
+  --day-radius: 0.65rem;
+  --header-height: clamp(76px, 6vw, 96px);
+}
+
+/* Header and contrast plate for the unaltered logo. */
+:root[data-theme="light"] .studio-header:not(.showing-artwork) {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+:root[data-theme="light"] .studio-header[data-scrolled]:not(.showing-artwork) {
+  background: #faf8f4f5;
+  box-shadow: 0 4px 20px #41300c0a;
+}
+:root[data-theme="light"] .logo-trigger {
+  background: #232220;
+  border-radius: 7px;
+  padding: 3px 12px;
+}
+:root[data-theme="light"] .studio-header:not([data-scrolled]) .studio-logo {
+  width: clamp(134px, 11.2vw, 176px);
+}
+:root[data-theme="light"] .studio-nav-links {
+  gap: clamp(1.6rem, 3.15vw, 3.8rem);
+}
+:root[data-theme="light"]
+  .studio-header:not(.showing-artwork)
+  :is(
+    .studio-nav-links a[aria-current],
+    .studio-nav-links a:hover,
+    .studio-mobile-links a[aria-current],
+    .studio-mobile-links li span,
+    .theme-toggle
+  ) {
+  color: var(--gold-deep);
+}
+:root[data-theme="light"] .studio-nav-links a:after {
+  background: var(--gold);
+  bottom: 0.4rem;
+}
+:root[data-theme="light"] .studio-nav-links a[aria-current]:after {
+  background: currentColor;
+}
+:root[data-theme="light"] .theme-toggle {
+  border: 1px solid var(--input);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+:root[data-theme="light"]
+  .studio-header:not(.showing-artwork)
+  .theme-toggle:is(:hover, :focus-visible) {
+  background: var(--gold-light);
+  color: var(--foreground);
+  border-color: var(--day-brass);
+}
+:root[data-theme="light"] .studio-mobile-menu {
+  color: var(--foreground);
+  background: var(--background);
+}
+:root[data-theme="light"] .studio-mobile-links li a {
+  border-color: var(--border);
+}
+:root[data-theme="light"] .studio-mobile-links {
+  padding-block: 0.25rem 1rem;
+}
+
+/* Art direction for the five photographs. Only the edge behind the text fades. */
+:root[data-theme="light"] .studio-menu-toggle {
+  margin-right: 0;
+}
+:root[data-theme="light"] #home {
+  --rail: clamp(128px, 15svh, 160px);
+  --scene-height: clamp(168px, 49vw, 340px);
+  background: var(--background);
+  color: var(--foreground);
+}
+:root[data-theme="light"] .hero-scene {
+  inset: var(--header-height) 0 var(--rail) auto;
+  --subject: 72% 50%;
+  width: 58%;
+  height: auto;
+}
+:root[data-theme="light"] .hero-scene[data-study="tekla-structures"] {
+  --subject: 54% 43%;
+}
+:root[data-theme="light"] .hero-scene[data-study="signage"] {
+  --subject: 48% 50%;
+}
+:root[data-theme="light"] .hero-scene[data-study="joinery"] {
+  --subject: 58% 50%;
+}
+:root[data-theme="light"] .hero-scene[data-study="website-development"] {
+  --subject: 65% 50%;
+}
+:root[data-theme="light"] .hero-scene img {
+  object-position: var(--subject);
+}
+:root[data-theme="light"] .hero-scene:after {
+  background: linear-gradient(
+    90deg,
+    var(--background) 2%,
+    #faf8f4f5 12%,
+    #faf8f49c 21%,
+    transparent 35%
+  );
+}
+:root[data-theme="light"] .hero-stage {
+  --hero-heading-size: clamp(2.65rem, min(4.24vw, 7.8svh), 5.4rem);
+  --hero-description-size: clamp(1rem, 1.22vw, 1.36rem);
+  grid-template-rows: minmax(min-content, 1fr) minmax(var(--rail), auto);
+  gap: 0;
+  padding-bottom: 0;
+}
+:root[data-theme="light"] .hero-copy {
+  max-width: 45vw;
+  padding-block: clamp(2.75rem, 6svh, 5rem);
+}
+:root[data-theme="light"] #studio-title {
+  color: var(--foreground);
+  text-shadow: none;
+  letter-spacing: -0.046em;
+  line-height: 1.055;
+}
+:root[data-theme="light"] #studio-title em,
+:root[data-theme="light"] .hero-title b {
+  color: var(--gold-deep);
+}
+:root[data-theme="light"] .hero-copy p {
+  color: #403b34;
+  max-width: min(41vw, 33em);
+  text-shadow: none;
+  margin-top: clamp(1rem, 2.6svh, 2rem);
+  line-height: 1.62;
+}
+:root[data-theme="light"] .hero-message {
+  min-block-size: 0;
+}
+:root[data-theme="light"] .hero-copy .hero-actions {
+  gap: clamp(0.625rem, 1vw, 1rem);
+  margin-top: clamp(1.3rem, 3.6svh, 2.75rem);
+}
+:root[data-theme="light"] .hero-actions .hero-action {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  min-height: clamp(48px, 6svh, 62px);
+  padding-inline: clamp(0.875rem, 1.5vw, 2rem);
+  font-size: clamp(0.94rem, 1.1vw, 1.2rem);
+  line-height: 1.25;
+}
+:root[data-theme="light"] .study-controls {
+  width: clamp(25rem, 30vw, 30rem);
+  max-width: 42vw;
+  right: var(--side);
+  bottom: calc(var(--rail) + clamp(1rem, 3.5svh, 2.5rem));
+  color: var(--foreground);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: #fffdf7f2;
+  border: 1px solid #fff9;
+  border-radius: 2.25rem;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.1vw, 1.25rem);
+  margin: 0;
+  padding: 0.35rem;
+  position: absolute;
+  box-shadow: 0 6px 20px #180c0026;
+}
+:root[data-theme="light"] .study-controls .study-caption {
+  flex-direction: row;
+  gap: 0.85rem;
+  font-weight: 650;
+  line-height: 1.25;
+  position: static;
+}
+:root[data-theme="light"] #home .study-caption {
+  font-size: clamp(0.875rem, 1vw, 1rem);
+}
+:root[data-theme="light"] .study-count {
+  color: var(--muted-foreground);
+  gap: 0.45rem;
+}
+:root[data-theme="light"] .study-count b {
+  color: var(--gold-deep);
+}
+:root[data-theme="light"] .study-count span[aria-hidden] {
+  background: var(--day-brass);
+  width: 1.65rem;
+}
+:root[data-theme="light"] .study-controls button {
+  width: 44px;
+  color: var(--gold-deep);
+  background: var(--card);
+  border-color: var(--input);
+  position: static;
+  translate: none;
+}
+:root[data-theme="light"] .study-controls button:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--gold-light);
+  border-color: var(--day-brass);
+}
+:root[data-theme="light"] .hero-shortcuts {
+  align-self: center;
+  padding-block: 1rem;
+}
+:root[data-theme="light"] .hero-shortcut {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--day-radius);
+  color: var(--foreground);
+  box-shadow: 0 3px 14px #32230108;
+}
+:root[data-theme="light"] .hero-shortcut:before,
+:root[data-theme="light"] .hero-shortcut:after {
+  content: none;
+}
+:root[data-theme="light"] .hero-pict {
+  stroke: var(--foreground);
+}
+:root[data-theme="light"] .hero-g {
+  stroke: var(--gold-deep);
+}
+:root[data-theme="light"] .hero-title {
+  border-color: var(--border);
+}
+:root[data-theme="light"] .hero-go {
+  border-color: var(--input);
+  color: var(--gold-deep);
+}
+:root[data-theme="light"] .hero-shortcut:is(:hover, :focus-visible) {
+  border-color: var(--gold);
+  box-shadow: var(--day-shadow);
+}
+:root[data-theme="light"] .hero-shortcut:is(:hover, :focus-visible) .hero-go {
+  color: var(--ink);
+  background: var(--gold-light);
+}
+
+/* Enquiry and secondary actions. */
+:root[data-theme="light"]
+  :is(
+    .hero-gold,
+    .service-links a,
+    .about-actions .bg-ink,
+    #contact a.bg-gold,
+    [role="dialog"] a.bg-gold
+  ) {
+  background: linear-gradient(115deg, #ffefc663, transparent 80%), var(--gold);
+  color: var(--ink);
+  border-radius: var(--day-radius);
+  box-shadow: var(--day-press);
+  border: 1px solid #c59b51;
+}
+:root[data-theme="light"] :is(.service-links a, .about-actions .bg-ink, .service-share-badge) svg {
+  color: inherit;
+}
+:root[data-theme="light"]
+  :is(
+    .hero-outline,
+    #contact a.text-ink-foreground,
+    #portfolio button[aria-controls="projects"],
+    .service-share-badge
+  ) {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  border-radius: var(--day-radius);
+  box-shadow: var(--day-press);
+}
+:root[data-theme="light"]
+  :is(
+    .hero-action,
+    .service-links a,
+    .about-actions .bg-ink,
+    #contact a.rounded-full,
+    [role="dialog"] a.bg-gold,
+    #portfolio button[aria-controls="projects"],
+    .service-share
+  ) {
+  transition:
+    background-color 0.22s,
+    border-color 0.22s,
+    color 0.22s,
+    box-shadow 0.22s,
+    scale 0.18s;
+}
+:root[data-theme="light"]
+  :is(
+    .hero-gold,
+    .service-links a,
+    .about-actions .bg-ink,
+    #contact a.bg-gold,
+    [role="dialog"] a.bg-gold
+  ):is(:hover, :focus-visible) {
+  background-color: var(--gold-light);
+  box-shadow:
+    inset 0 1px #fffc,
+    0 5px 14px #7f540021;
+}
+:root[data-theme="light"]
+  :is(
+    .hero-outline,
+    #contact a.text-ink-foreground,
+    #portfolio button[aria-controls="projects"],
+    .service-share
+  ):is(:hover, :focus-visible) {
+  color: var(--gold-deep);
+  border-color: var(--day-brass);
+  background: #f9efd9;
+}
+:root[data-theme="light"]
+  :is(
+    .service-links a,
+    .about-actions .bg-ink,
+    #contact a.rounded-full,
+    #portfolio button[aria-controls="projects"],
+    .service-share,
+    .theme-toggle,
+    [role="dialog"] :is(a.bg-gold, button)
+  ):active {
+  scale: 0.975;
+}
+:root[data-theme="light"] :is(a, button, select):focus-visible {
+  outline: 3px solid var(--gold-deep);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+:root[data-theme="light"] :is(footer, .showing-artwork) :is(a, button):focus-visible {
+  outline-color: var(--gold-light);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* Service cards, filters, contact and dialog controls. */
+:root[data-theme="light"] :is(#services, #why-us, #contact) {
+  border-color: var(--border);
+}
+:root[data-theme="light"] .workflow {
+  --workflow-gold: var(--gold-deep);
+  color: var(--foreground);
+  background: var(--background);
+  padding-block: var(--section-space);
+}
+:root[data-theme="light"] .workflow .container-site {
+  padding-inline: var(--gutter);
+}
+:root[data-theme="light"] .workflow:before {
+  opacity: 0.07;
+}
+:root[data-theme="light"] :is(.workflow-card, .service-card) {
+  background: var(--card);
+  box-shadow: var(--day-shadow);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    translate 0.22s;
+}
+:root[data-theme="light"] .service-card:is(:hover, :focus-within) {
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px #49310918;
+}
+:root[data-theme="light"] :is(.workflow-body > p, .service-body p) {
+  font-size: 1rem;
+}
+:root[data-theme="light"] .workflow-icon {
+  background: #fbf4e6;
+}
+:root[data-theme="light"] .service-share-badge {
+  background: #fffdf7f5;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+}
+:root[data-theme="light"] :is(.service-links button, .steel-link, [data-service-guide]):hover {
+  text-underline-offset: 0.32em;
+  text-decoration: underline;
+}
+:root[data-theme="light"] .service-links {
+  gap: 0.6rem;
+}
+:root[data-theme="light"] .service-links a {
+  padding-inline: 0.8rem;
+}
+:root[data-theme="light"] #portfolio {
+  background: var(--card);
+}
+:root[data-theme="light"] .project-filters button {
+  font-size: 0.9rem;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+:root[data-theme="light"] .project-filters button[aria-pressed="true"] {
+  font-weight: 800;
+}
+:root[data-theme="light"] .project-filters button[aria-pressed="false"]:hover {
+  border-color: var(--gold);
+}
+:root[data-theme="light"] .project-tile .project-media {
+  outline-color: var(--border);
+  box-shadow: var(--day-shadow);
+  border-radius: 0.875rem;
+}
+:root[data-theme="light"] #why-us li {
+  border-color: #cab898;
+}
+:root[data-theme="light"] #contact {
+  background: var(--background);
+  color: var(--foreground);
+}
+:root[data-theme="light"] #contact :is(.accent-type, .label-tech, li a:hover),
+:root[data-theme="light"] [role="dialog"].bg-ink .text-gold {
+  color: var(--gold-deep);
+}
+:root[data-theme="light"] :is(#contact, [role="dialog"]) .text-ink-muted {
+  color: var(--muted-foreground);
+}
+:root[data-theme="light"] [role="dialog"]:not(.logo-reveal) {
+  background: var(--card);
+  color: var(--foreground);
+  scrollbar-color: var(--day-brass) var(--surface);
+  box-shadow: 0 20px 80px #231b0d40;
+}
+:root[data-theme="light"] [role="dialog"].bg-ink img {
+  background: var(--surface);
+}
+:root[data-theme="light"] [role="dialog"]:not(.logo-reveal) button {
+  background: var(--card);
+  border: 1px solid var(--input);
+  color: var(--gold-deep);
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  display: grid;
+}
+:root[data-theme="light"] [role="dialog"]:not(.logo-reveal) button:hover {
+  background: var(--gold-light);
+  color: var(--ink);
+}
+:root[data-theme="light"] .pointer-current {
+  color: #ae721b;
+  filter: blur(0.35px) drop-shadow(0 0 2px #ffcd6d85) drop-shadow(0 0 5px #e6ae5933);
+}
+:root[data-theme="light"] .pointer-halo {
+  fill: #fffbee;
+  stroke: #694511;
+  filter: drop-shadow(1px 2px 1px #d99c3870);
+}
+:root[data-theme="light"] .floating-chat a {
+  border-color: var(--day-brass);
+  box-shadow: 0 3px 14px #3d2a0f20;
+}
+:root[data-theme="light"] .floating-chat a.back-top {
+  background: var(--card);
+  color: var(--gold-deep);
+}
+:root[data-theme="light"] .floating-chat a:hover {
+  background: var(--gold-light);
+}
+
+/* Motion and responsive layouts. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-theme="light"] :is(.hero-shortcut, .service-card):hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme="light"] .studio-header[data-scrolled]:not(.showing-artwork),
+  :root[data-theme="light"] .study-controls {
+    background: var(--background);
+  }
+}
+@media (width>=1151px) {
+  :root[data-theme="light"] .floating-chat {
+    right: 1vw;
+  }
+  :root[data-theme="light"] .floating-chat a {
+    width: clamp(44px, 3.7vw, 62px);
+  }
+}
+@media (width<=1150px) {
+  :root[data-theme="light"] #home {
+    --rail: 128px;
+  }
+  :root[data-theme="light"] .hero-actions .hero-action {
+    min-inline-size: 0;
+    padding-inline: 0.9rem;
+  }
+  :root[data-theme="light"] .study-controls .study-caption {
+    text-align: center;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  :root[data-theme="light"] .floating-chat {
+    display: none;
+  }
+  :root[data-theme="light"] .studio-header[data-scrolled]:not(.showing-artwork) ~ .floating-chat {
+    top: calc((var(--scrolled-height) - 44px) / 2);
+    bottom: auto;
+    right: calc(var(--side) + 98px);
+    z-index: 41;
+    gap: 4px;
+    display: flex;
+    position: fixed;
+  }
+  :root[data-theme="light"] .floating-chat a {
+    width: 44px;
+    box-shadow: none;
+  }
+  :root[data-theme="light"] .floating-chat a svg {
+    width: 23px;
+  }
+}
+@media (width>=1024px) and (width<=1150px) {
+  :root[data-theme="light"] .studio-header[data-scrolled] .header-tools {
+    padding-left: 100px;
+  }
+  :root[data-theme="light"] .studio-header[data-scrolled]:not(.showing-artwork) ~ .floating-chat {
+    right: calc(var(--side) + 52px);
+  }
+}
+@media (width<=940px) {
+  :root[data-theme="light"] #home {
+    --rail: 172px;
+    --scene-height: clamp(275px, 40svh, 440px);
+  }
+  :root[data-theme="light"] .hero-scene {
+    width: 100%;
+    height: var(--scene-height);
+    inset: var(--header-height) 0 auto;
+  }
+  :root[data-theme="light"] .hero-scene:after {
+    background: linear-gradient(0deg, var(--background), transparent 19%);
+  }
+  :root[data-theme="light"] .hero-stage {
+    --hero-heading-size: clamp(2.4rem, 6.8vw, 3.7rem);
+    padding-top: calc(var(--scene-height) + var(--header-height) - 1.375rem);
+    min-height: 0;
+    padding-bottom: 1rem;
+    display: block;
+  }
+  :root[data-theme="light"] .hero-copy {
+    flex-direction: column;
+    max-width: none;
+    padding-block: 0 0.75rem;
+    display: flex;
+  }
+  :root[data-theme="light"] .study-controls {
+    border: 1px solid var(--border);
+    background: var(--card);
+    width: min(100%, 27rem);
+    max-width: 100%;
+    box-shadow: var(--day-shadow);
+    order: -1;
+    justify-content: space-between;
+    margin: 0 auto 1.25rem;
+    padding: 4px;
+    position: relative;
+    bottom: auto;
+    right: auto;
+  }
+  :root[data-theme="light"] .hero-copy p {
+    max-width: 42rem;
+  }
+  :root[data-theme="light"] .hero-shortcut {
+    padding: 1rem;
+  }
+}
+@media (width<=680px) {
+  :root[data-theme="light"] {
+    --header-height: 68px;
+  }
+  :root[data-theme="light"] #home {
+    --scene-height: clamp(146px, min(52vw, 28svh), 310px);
+  }
+  :root[data-theme="light"] .studio-header:not([data-scrolled]) .studio-logo {
+    width: 126px;
+  }
+  :root[data-theme="light"] .logo-trigger {
+    padding: 2px 8px;
+  }
+  :root[data-theme="light"] .studio-header[data-scrolled] .studio-logo {
+    width: clamp(84px, 27vw, 112px);
+  }
+  :root[data-theme="light"] .hero-stage {
+    --hero-heading-size: clamp(1.7rem, 8.1vw, 2.95rem);
+    --hero-description-size: 1rem;
+  }
+  :root[data-theme="light"] .hero-copy p {
+    margin-top: 0.85rem;
+    line-height: 1.5;
+  }
+  :root[data-theme="light"] .hero-copy .hero-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+  :root[data-theme="light"] .hero-actions .hero-action {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.9rem;
+  }
+  :root[data-theme="light"] .hero-shortcut {
+    padding: 0.75rem;
+  }
+  :root[data-theme="light"] .hero-shortcuts {
+    gap: 0.65rem;
+  }
+  :root[data-theme="light"] .study-controls {
+    margin-bottom: 1.1rem;
+  }
+  :root[data-theme="light"] .studio-header[data-scrolled]:not(.showing-artwork) ~ .floating-chat {
+    right: calc(var(--side) + 95px);
+  }
+  :root[data-theme="light"] .service-body {
+    padding: 1.125rem;
+  }
+  :root[data-theme="light"] .hero-scene[data-study="studio"] {
+    --subject: 77% 54%;
+  }
+}
+@media (width<=350px) {
+  :root[data-theme="light"] .studio-header[data-scrolled] .logo-trigger {
+    padding-inline: 4px;
+  }
+  :root[data-theme="light"] .studio-header[data-scrolled] .studio-logo {
+    width: 80px;
+  }
+  :root[data-theme="light"] .header-tools {
+    gap: 0;
+  }
+  :root[data-theme="light"] .studio-header[data-scrolled]:not(.showing-artwork) ~ .floating-chat {
+    right: calc(var(--side) + 90px);
+  }
+  :root[data-theme="light"] .service-links a {
+    padding-inline: 0.6rem;
+  }
+}
+@media (height<=500px) and (width>=681px) {
+  :root[data-theme="light"] #home {
+    --scene-height: 175px;
+  }
+  :root[data-theme="light"] .hero-stage {
+    --hero-heading-size: 2.2rem;
+  }
+}
+
+/* Scroll service details separately from the enquiry and close controls. */
+:root[data-theme="light"] .service-dialog {
+  grid-template-rows: minmax(0, 1fr);
+  padding-bottom: 4.75rem;
+  overflow: hidden;
+}
+:root[data-theme="light"] .service-viewport {
+  grid-column: 1/-1;
+  grid-template-columns: subgrid;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  overflow: auto;
+}
+:root[data-theme="light"] .service-copy {
+  padding-block: 1.5rem;
+}
+:root[data-theme="light"] .service-copy a.bg-gold {
+  white-space: normal;
+  text-align: center;
+  width: calc(100% - 2rem);
+  height: 3rem;
+  margin: 0;
+  line-height: 1.2;
+  position: absolute;
+  bottom: 0.875rem;
+  left: 1rem;
+}
+:root[data-theme="light"] .service-copy .service-share {
+  border: 1px solid var(--border);
+  border-radius: var(--day-radius);
+  margin: 1rem 0 0;
+}
+@media (width>=768px) {
+  :root[data-theme="light"] .service-viewport > img + .service-copy {
+    padding-top: 3rem;
+  }
+}
+@media (width<=767px) {
+  :root[data-theme="light"] .service-copy {
+    padding: 1.25rem;
+  }
+  :root[data-theme="light"] .service-copy h2 {
+    font-size: 1.6rem;
+  }
+  :root[data-theme="light"] .service-copy .label-tech {
+    margin-top: 1rem;
+  }
+  :root[data-theme="light"] .service-copy .label-tech:first-child {
+    margin-top: 0;
+  }
+}

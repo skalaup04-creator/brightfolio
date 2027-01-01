@@ -19,6 +19,14 @@ import {
 } from "@/lib/site-content";
 
 describe("Homepage", () => {
+  it("omits the old talk links in both menus and keeps contact navigation", () => {
+    render(<SiteHeader />);
+    const header = screen.getByRole("banner");
+    expect(header).not.toHaveTextContent(/let[’']s talk/i);
+    expect(header.querySelectorAll('a[href="#contact"]')).toHaveLength(2);
+    expect(within(header).getByRole("button", { name: /switch to light mode/i })).toBeInTheDocument();
+  });
+
   it("links directly from the signage service card to the signage selection guide", () => {
     render(<Services />);
     const signage = screen.getByText("Signage Design", { selector: "h3" }).closest("article")!;

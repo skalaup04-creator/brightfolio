@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./daylight.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -133,23 +134,6 @@
   --scrolled-height: 64px;
   --gutter: clamp(1.25rem, 6.25vw, 7.5rem);
   --section-space: clamp(4.25rem, 7.8vw, 8rem);
-}
-
-/* Both palettes use the same charcoal and gold logo lockup. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --background: oklch(0.98 0.006 85);
-  --foreground: oklch(0.228 0.006 75);
-  --surface: oklch(0.946 0.009 85);
-  --card: oklch(0.996 0.002 85);
-  --primary: var(--ink);
-  --primary-foreground: var(--background);
-  --secondary: oklch(0.936 0.009 85);
-  --muted-foreground: oklch(0.445 0.01 75);
-  --gold-deep: oklch(0.465 0.092 74);
-  --border: oklch(0.25 0.015 75 / 0.18);
-  --input: oklch(0.25 0.015 75 / 0.35);
-  --ring: var(--gold-deep);
 }
 
 @layer base {
@@ -281,12 +265,6 @@
 .studio-header[data-scrolled] .studio-logo {
   width: 134px;
 }
-.studio-header[data-scrolled] .studio-nav-cta {
-  min-height: 40px;
-  height: 40px;
-  font-size: min(0.875rem, 1.25vw);
-  border-radius: 10px;
-}
 @media (width < 64rem) {
   :root {
     --scrolled-height: 56px;
@@ -298,10 +276,6 @@
     display: grid;
     align-items: center;
     min-height: 44px;
-  }
-  .studio-header[data-scrolled] .studio-nav-cta {
-    height: 44px;
-    font-size: 0.77rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -350,17 +324,6 @@
 .studio-nav-links a:hover::after {
   transform: scaleX(1);
 }
-.studio-nav-cta {
-  height: 2.875rem;
-  padding-inline: 1.4rem;
-  border-color: var(--gold);
-  color: var(--gold-light);
-  gap: 1.125rem;
-}
-.studio-nav-cta:hover {
-  color: var(--ink);
-  background-color: var(--gold-light);
-}
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -376,30 +339,20 @@
   background: oklch(1 0 0 / 0.1);
 }
 .theme-toggle .lucide-moon,
-[data-theme="light"] .theme-toggle .lucide-sun {
+:root[data-theme="light"] .theme-toggle .lucide-sun {
   display: none;
 }
-[data-theme="light"] .theme-toggle .lucide-moon {
+:root[data-theme="light"] .theme-toggle .lucide-moon {
   display: block;
 }
 @media (max-width: 430px) {
   .header-tools {
     gap: 3px;
   }
-  .studio-nav-cta svg {
-    display: none;
-  }
-  .studio-header .studio-nav-cta {
-    padding-inline: 9px;
-    font-size: 0.72rem;
-  }
 }
 @media (max-width: 359px) {
   .studio-header:not(.studio-header-scrolled) .header-mark .studio-logo {
     width: 110px;
-  }
-  .studio-header .studio-nav-cta {
-    padding-inline: 7px;
   }
 }
 .studio-menu-toggle {
@@ -478,17 +431,6 @@
 .studio-header .studio-logo {
   transition: width 0.25s;
 }
-.studio-nav-cta {
-  background-color: var(--gold);
-  color: var(--ink);
-  text-transform: uppercase;
-  border-radius: var(--edge);
-  font-size: clamp(0.875rem, 1.085vw, 1.32rem);
-  font-weight: 700;
-}
-.studio-nav-cta:hover {
-  background-color: var(--gold-light);
-}
 #home:focus {
   outline: none;
 }
@@ -534,11 +476,6 @@
 .hero-action .hero-wa {
   width: 1.76em;
   height: 1.76em;
-}
-.studio-nav-cta {
-  min-height: clamp(46px, 3.58vw, 70px);
-  padding-inline: 1.47em;
-  gap: 0.48em;
 }
 .hero-gold {
   background: linear-gradient(112deg, #ffdf9a70, transparent 63%), var(--gold);
@@ -771,9 +708,6 @@
     --side: 5%;
     --header-height: 92px;
   }
-  .studio-nav-cta {
-    font-size: 0.8rem;
-  }
   .hero-title {
     font-size: 1.39vw;
   }
@@ -841,11 +775,6 @@
   }
   .studio-header .studio-logo {
     width: clamp(128px, 37vw, 165px);
-  }
-  .studio-nav-cta {
-    font-size: 0.77rem;
-    min-height: 39px;
-    padding-inline: 13px;
   }
   #home {
     background: #202021;
@@ -936,10 +865,6 @@
   .hero-actions .hero-action {
     font-size: 0.93rem;
   }
-  .studio-nav-cta {
-    padding-inline: 11px;
-    font-size: 0.73rem;
-  }
   .hero-shortcut {
     gap: 11px;
   }
@@ -951,12 +876,6 @@
 @media (max-width: 350px) {
   .studio-header .studio-logo {
     width: 122px;
-  }
-  .studio-nav-cta svg {
-    display: none;
-  }
-  .studio-nav-cta {
-    font-size: 0.72rem;
   }
   .hero-shortcut {
     padding-inline: 12px;
@@ -1060,110 +979,6 @@
   .floating-chat {
     display: flex;
   }
-}
-
-/* A warm paper wash keeps the same photography in the light version. */
-[data-theme="light"] #home {
-  color: var(--foreground);
-  background: var(--background);
-}
-[data-theme="light"] .studio-header:not(.studio-header-scrolled):not(.showing-artwork) {
-  background: oklch(0.24 0.006 75 / 0.94);
-}
-[data-theme="light"] .hero-scene:after {
-  background: linear-gradient(90deg, oklch(0.976 0.009 85) 2%, oklch(0.976 0.009 85 / 0.97) 26%,
-    oklch(0.976 0.009 85 / 0.83) 49%, oklch(0.976 0.009 85 / 0.58) 61%, transparent 78%);
-}
-[data-theme="light"] #studio-title,
-[data-theme="light"] .hero-copy p {
-  text-shadow: none;
-  color: var(--foreground);
-}
-[data-theme="light"] #studio-title em,
-[data-theme="light"] .hero-title b {
-  color: var(--gold-deep);
-}
-[data-theme="light"] .hero-g {
-  stroke: var(--gold-deep);
-}
-[data-theme="light"] .hero-outline,
-[data-theme="light"] .hero-shortcut {
-  color: var(--foreground);
-  background: oklch(0.994 0.005 85 / 0.87);
-  border-color: var(--border);
-  box-shadow: 0 6px 20px oklch(0.22 0.01 75 / 0.06);
-}
-[data-theme="light"] .hero-outline:hover,
-[data-theme="light"] .hero-shortcut:hover {
-  border-color: var(--gold);
-  background: var(--card);
-}
-[data-theme="light"] .hero-go,
-[data-theme="light"] .hero-title {
-  border-color: var(--border);
-}
-@media (max-width: 940px) {
-  [data-theme="light"] .hero-scene:after {
-    background: linear-gradient(90deg, var(--background), oklch(0.98 0.006 85 / 0.82) 59%, oklch(0.98 0.006 85 / 0.32));
-  }
-}
-@media (max-width: 680px) {
-  [data-theme="light"] .hero-scene:after {
-    background: linear-gradient(0deg, var(--background) 0%, oklch(0.98 0.006 85 / 0.93) 26%, transparent 50%);
-  }
-}
-[data-theme="light"] .workflow {
-  --workflow-gold: var(--gold-deep);
-  color: var(--foreground);
-  background-color: var(--background);
-}
-[data-theme="light"] .workflow-card {
-  background: var(--card);
-  box-shadow: 0 8px 22px oklch(0.21 0.01 70 / 0.06);
-}
-[data-theme="light"] .service-card {
-  box-shadow: 0 0 0 1px oklch(0.21 0.01 70 / 0.09), 0 6px 18px oklch(0.21 0.01 70 / 0.04);
-}
-[data-theme="light"] #contact {
-  color: var(--foreground);
-}
-[data-theme="light"] #contact .accent-type,
-[data-theme="light"] #contact .label-tech {
-  color: var(--gold-deep);
-}
-[data-theme="light"] #contact .text-ink-muted {
-  color: var(--muted-foreground);
-}
-[data-theme="light"] #contact a.text-ink-foreground {
-  color: var(--foreground);
-  border-color: var(--border);
-}
-[data-theme="light"] #contact a.text-ink-foreground:hover {
-  border-color: var(--gold-deep);
-}
-[data-theme="light"] #contact li a:hover {
-  color: var(--gold-deep);
-}
-[data-theme="light"] [role="dialog"].bg-ink {
-  background: var(--background);
-  color: var(--foreground);
-}
-[data-theme="light"] [role="dialog"].bg-ink .text-ink-muted {
-  color: var(--muted-foreground);
-}
-[data-theme="light"] [role="dialog"].bg-ink .text-gold {
-  color: var(--gold-deep);
-}
-[data-theme="light"] [role="dialog"].bg-ink button[aria-label$="image"] {
-  border-color: var(--border);
-  color: var(--gold-deep);
-}
-[data-theme="light"] .pointer-layer {
-  color: var(--gold-deep);
-}
-[data-theme="light"] .pointer-halo {
-  fill: oklch(0.99 0.004 85);
-  stroke: oklch(0.24 0.013 75);
 }
 
 /* Studio sections */
@@ -1932,10 +1747,6 @@
   filter: blur(0.45px) drop-shadow(0 0 2.5px oklch(0.9 0.15 85 / 0.95)) drop-shadow(0 0 8px oklch(0.81 0.17 74 / 0.64));
   mask-image: radial-gradient(circle, transparent 8px, black 14px, black 75px, transparent 128px);
 }
-[data-theme="light"] .pointer-current {
-  color: oklch(0.72 0.16 73);
-  filter: blur(0.4px) drop-shadow(0 0 2px oklch(0.88 0.15 85 / 0.92)) drop-shadow(0 0 7px oklch(0.78 0.15 74 / 0.48));
-}
 .pointer-halo {
   width: 24px;
   height: 24px;
@@ -1965,14 +1776,11 @@
   position: relative;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-go svg, .talk-effect svg {
+  .hero-go svg {
     transition: transform 180ms ease-out;
   }
   .hero-shortcut:is(:hover, :focus-visible) .hero-go svg {
     transform: translateX(2px);
-  }
-  .talk-effect:is(:hover, :focus-visible) svg {
-    transform: translate(1px,-1px);
   }
 }
 
@@ -2227,21 +2035,6 @@
   .hero-scene img[data-secondary="true"] {
     object-position: 60% 50%;
   }
-}
-[data-theme="light"] .study-count {
-  color: var(--muted-foreground);
-}
-[data-theme="light"] .study-count b {
-  color: var(--gold-deep);
-}
-[data-theme="light"] .study-controls button {
-  color: var(--gold-deep);
-  background: var(--card);
-  border-color: var(--gold);
-}
-[data-theme="light"] .study-controls button:is(:hover, :focus-visible) {
-  color: var(--ink);
-  background: var(--gold-light);
 }
 @media (prefers-reduced-motion: reduce) {
   .study-controls button {
