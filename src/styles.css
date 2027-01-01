@@ -1417,6 +1417,10 @@
   font-weight: 800;
   letter-spacing: 0.08em;
 }
+/* Leave the total area along the lower edge of the plan readable. */
+.service-card .plan-view span {
+  bottom: 9%;
+}
 .plan-drawing span {
   left: 0.75rem;
   background: var(--ink);
@@ -2161,6 +2165,69 @@
 @media (max-width: 350px) {
   .hero-message {
     min-block-size: calc(4.28 * var(--hero-heading-size) + var(--hero-description-gap) + 13.5 * var(--hero-description-size));
+  }
+}
+
+/* A live comparison belongs in the foreground, clear of the carousel arrows. */
+#home .hero-stage[data-comparison] {
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  column-gap: clamp(1.5rem, 3vw, 4rem);
+}
+#home [data-comparison] .hero-copy {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+#home [data-comparison] .hero-message {
+  min-block-size: 0;
+}
+#home [data-comparison] .hero-shortcuts {
+  grid-column: 1 / -1;
+}
+#home .plan-comparison {
+  grid-area: 1 / 2;
+  align-self: center;
+  min-width: 0;
+  margin-block: 1.5rem;
+}
+#home .plan-stage {
+  border-radius: var(--edge);
+  outline: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
+  box-shadow: 0 12px 35px #0002;
+}
+#home .plan-comparison figcaption {
+  background: transparent;
+  padding: 0.85rem 0 0;
+  font-size: clamp(0.8rem, 1vw, 1rem);
+}
+#home .plan-comparison figcaption svg {
+  flex: none;
+}
+@media (width >= 941px) {
+  #home [data-comparison] #studio-title {
+    font-size: min(var(--hero-heading-size), 4.6vw);
+  }
+  /* The Day Mode navigation capsule sits below the artwork. */
+  :root[data-theme="light"] #home .plan-comparison {
+    margin-bottom: calc(5.5rem + clamp(1rem, 3.5svh, 2.5rem));
+  }
+}
+@media (width < 941px) {
+  #home .hero-stage[data-comparison] {
+    display: block;
+    min-height: 0;
+    padding-top: calc(var(--header-height) + 0.75rem);
+  }
+  #home .plan-comparison {
+    max-width: clamp(17rem, 107svh, 38rem);
+    margin: 0 auto 1.25rem;
+  }
+  #home [data-comparison] .hero-copy {
+    max-width: none;
+    padding-top: 0;
+  }
+  #home .plan-comparison figcaption {
+    padding-top: 0.65rem;
+    gap: 0.45rem;
   }
 }
 
