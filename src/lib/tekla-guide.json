@@ -37,5 +37,24 @@
   "ctaLabel": "Discuss your detailing package",
   "secondaryLabel": "Explore all SkalaUp services",
   "illustrationWidth": 1672,
-  "illustrationHeight": 941
+  "illustrationHeight": 941,
+  "qaTitle": "Questions from steel fabricators",
+  "questions": [
+    {
+      "question": "Can I outsource only the Tekla detailing, without structural design?",
+      "answer": "Yes. SkalaUp prepares models and agreed drawings from your approved engineering information. Structural calculations, connection design and approvals remain with your appointed engineer."
+    },
+    {
+      "question": "What information is needed to quote a steel detailing package?",
+      "answer": "Share the latest drawings, approximate tonnage or assembly count, approved connection information, required drawing formats and project programme. We quote for the agreed workload rather than a generic tonnage rate."
+    },
+    {
+      "question": "What happens when the engineering drawings change?",
+      "answer": "Confirm the new revision and affected members. We review the changed scope, coordinate necessary revisions with your team and agree any impact on the drawing package and schedule."
+    },
+    {
+      "question": "Can a fabricator outside the UAE use remote detailing support?",
+      "answer": "Yes, subject to scope and schedule. We agree your project drawing conventions, units, applicable standards and review process before starting."
+    }
+  ]
 }

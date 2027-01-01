@@ -1,0 +1,61 @@
+{
+  "path": "./joinery-shop-drawings/",
+  "linkLabel": "Joinery shop drawing guide",
+  "title": "Joinery Shop Drawings & Custom Furniture Detailing",
+  "description": "Remote joinery CAD drafting and furniture detailing from Dubai: dimensioned plans, sections, materials, hardware and assembly information for fit-out contractors.",
+  "eyebrow": "Joinery & fit-out technical design",
+  "heading": "Joinery shop drawings for fit-out and furniture workshops",
+  "intro": "SkalaUp provides project-based remote joinery detailing for interior fit-out contractors, cabinetmakers, furniture manufacturers and designers. We develop technical plans and shop drawings from approved interior layouts and specifications so the workshop can review the proposed construction and interfaces.",
+  "audience": "For reception counters, built-in cabinetry, display units, wall panelling and bespoke freestanding furniture.",
+  "illustrationCaption": "Reception Wall Joinery from the SkalaUp design gallery, a concept illustration and not a claim of completed installation.",
+  "scopeTitle": "An example: fitted cabinetry and a reception counter",
+  "scopeText": "An illustrative reception with oak wall cabinetry, integrated shelf lighting and a stone-faced counter needs more than an attractive render. The technical package would define elevations, clear internal dimensions, carcass and finish information, hardware locations and interfaces with stone, lighting and the surrounding walls. The fabrication details are developed against confirmed site dimensions and the workshop's construction method.",
+  "stages": [
+    {
+      "title": "Review approved design",
+      "text": "Confirm the latest plan or concept, site survey dimensions, finishes, hardware requirements, accessories and interfaces with other trades."
+    },
+    {
+      "title": "Develop approval drawings",
+      "text": "Document joinery layouts, elevations, sections and key dimensions for review. Resolve clashes and clarify uncertain finish or hardware information before workshop detailing."
+    },
+    {
+      "title": "Prepare shop drawings",
+      "text": "Detail panels, assemblies, hardware and material notes to the agreed workshop conventions. Where included, organise cutting lists and drawing revisions for production review."
+    }
+  ],
+  "boundary": "Final dimensions, finish samples, hardware suitability, structural or electrical approvals and fabrication release remain the responsibility of the appointed contractor and relevant specialists. Drawings should not be used for production until the required reviews are complete.",
+  "markets": "SkalaUp is based in Dubai and supports project-based remote design and detailing across the UAE, GCC, Europe, United States, Canada and Australia. Before accepting a package, we agree on the client's drawing conventions, applicable project requirements and review schedule. Remote support does not imply an office in each market.",
+  "quoteTitle": "Request a joinery detailing quotation",
+  "quoteIntro": "Share the approved design and production requirements so we can assess the number of units, drawing complexity and required outputs.",
+  "quoteItems": [
+    "Project location, joinery schedule and quantities",
+    "Approved architectural or interior layouts and confirmed dimensions",
+    "Material and finish specifications, hardware and appliances",
+    "Required AutoCAD or other agreed file formats and drawing numbering",
+    "Review milestones, workshop deadline and expected budget"
+  ],
+  "qaTitle": "Questions from fit-out contractors and cabinetmakers",
+  "questions": [
+    {
+      "question": "Can SkalaUp prepare drawings for an existing interior design?",
+      "answer": "Yes. We work from your approved concept or design information and confirmed measurements. The package can include dimensioned plans, elevations, sections, and assembly details as agreed."
+    },
+    {
+      "question": "Do you prepare cutting lists?",
+      "answer": "Cutting lists can be included when agreed and when material, thickness, machining and assembly requirements are confirmed by the workshop. We do not substitute for the workshop's final production checks."
+    },
+    {
+      "question": "Can you handle only overflow drafting?",
+      "answer": "Yes. We accept defined project-based drawing support, whether a single reception unit or a larger joinery schedule. The scope and expected turnaround are agreed before work begins."
+    },
+    {
+      "question": "Can you work with fit-out teams outside the UAE?",
+      "answer": "Yes, subject to project scope and schedule. Share your drawing standard, units, finish schedules and approval responsibilities so we can coordinate remotely."
+    }
+  ],
+  "ctaLabel": "Discuss your joinery package",
+  "secondaryLabel": "Explore all SkalaUp services",
+  "illustrationWidth": 1216,
+  "illustrationHeight": 912
+}
