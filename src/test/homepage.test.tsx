@@ -73,38 +73,21 @@ describe("Homepage", () => {
     );
   });
 
-  it("compares the apartment on the final slide without turning a drag into a swipe", () => {
+  it("keeps the five studio slides separate from the architectural comparison", () => {
     render(<Hero />);
-    const apartment = services.find((item) => item.id === "civil-architectural-2d-to-3d")!;
     const next = screen.getByRole("button", { name: "Next design study" });
-    for (let i = 1; i < designStudies.length; i++) {
+    for (const title of [
+      "Studio overview",
+      "Structural steel detailing",
+      "Signage design",
+      "Joinery & custom furniture",
+      "Website development",
+    ]) {
+      expect(screen.getByText(title)).toBeVisible();
       expect(screen.queryByRole("slider")).not.toBeInTheDocument();
       fireEvent.click(next);
     }
-    const slider = screen.getByRole("slider", { name: "Compare 2D floor plan and 3D view" });
-    expect(screen.getByAltText(apartment.comparison!.planAlt)).toHaveAttribute(
-      "src",
-      apartment.comparison!.plan,
-    );
-    expect(screen.getByAltText(apartment.imageAlt)).toHaveAttribute("src", apartment.image);
-    expect(slider).toHaveValue("50");
-    const drag = (type: string, x: number) => {
-      const event = new MouseEvent(type, { clientX: x, clientY: 150, bubbles: true });
-      Object.defineProperties(event, {
-        pointerType: { value: "touch" },
-        isPrimary: { value: true },
-        pointerId: { value: 1 },
-      });
-      fireEvent(slider, event);
-    };
-    drag("pointerdown", 150);
-    fireEvent.change(slider, { target: { value: "85" } });
-    drag("pointerup", 255);
-    expect(slider).toHaveAttribute("aria-valuetext", "85% 2D plan, 15% 3D view");
-    expect(slider).toBeInTheDocument();
-    fireEvent.click(next);
-    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
-    expect(screen.getByAltText(designStudies[0].alt)).toBeVisible();
+    expect(screen.getByText("Studio overview")).toBeVisible();
   });
 
   it("keeps the hero still on scroll and over time until a visitor changes the slide", () => {
