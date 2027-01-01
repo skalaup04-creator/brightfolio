@@ -19,6 +19,17 @@ import {
 } from "@/lib/site-content";
 
 describe("Homepage", () => {
+  it("links directly from the signage service card to the signage selection guide", () => {
+    render(<Services />);
+    const signage = screen.getByText("Signage Design", { selector: "h3" }).closest("article")!;
+    expect(
+      within(signage).getByRole("link", { name: "Explore signage types & uses" }),
+    ).toHaveAttribute("href", "./signage-design/");
+    expect(
+      within(signage).getByRole("button", { name: "View details: Signage Design" }),
+    ).toBeInTheDocument();
+  });
+
   it("presents the workflow as three illustrated steps at the existing process anchor", () => {
     render(<Process />);
     const workflow = screen.getByRole("region", { name: "How We Bring Spaces to Life" });

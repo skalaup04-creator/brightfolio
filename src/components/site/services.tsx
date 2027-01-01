@@ -36,7 +36,18 @@ export function Services() {
                   <ServiceShare service={service} compact />
                   <div className="service-body">
                     <h3>{service.title}</h3>
-                    <p>{service.description}</p>
+                    <p>
+                      {service.description}
+                      {service.guide?.showOnCard && (
+                        <a
+                          href={service.guide.path}
+                          className="relative z-[1] mt-2 flex min-h-11 items-center gap-1 font-semibold text-gold-deep underline underline-offset-4"
+                          data-service-guide={service.id}
+                        >
+                          {service.guide.linkLabel} <ArrowUpRight size={16} aria-hidden="true" />
+                        </a>
+                      )}
+                    </p>
                     <div className="service-links">
                       <button
                         type="button"

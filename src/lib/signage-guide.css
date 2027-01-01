@@ -1,0 +1,123 @@
+/* The signage taxonomy shares the guide's existing typography and palette. */
+.signage-catalog {
+  scroll-margin-top: 1rem;
+}
+.signage-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 36px;
+}
+.signage-jump a {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 9px 12px;
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.signage-jump a:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+.signage-group {
+  margin-top: 36px;
+  scroll-margin-top: 1rem;
+}
+.signage-group h3 {
+  color: var(--gold-light);
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+}
+.signage-group > p {
+  margin-bottom: 20px;
+}
+.signage-types {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.signage-types li {
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+.signage-types h4 {
+  margin: 0 0 12px;
+  line-height: 1.35;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.signage-types dl {
+  margin: 0;
+}
+.signage-types dt {
+  color: var(--gold-light);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.signage-types dd {
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+.signage-types dd:last-child {
+  margin-bottom: 0;
+}
+.catalog-callout {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px;
+  background: var(--card);
+  border-left: 2px solid var(--gold);
+  margin-top: 30px;
+}
+.catalog-callout p {
+  margin: 0;
+  max-width: 65ch;
+}
+@media (max-width: 760px) {
+  .signage-types {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .signage-types li {
+    padding: 18px;
+  }
+}
+
+.signage-group-intro {
+  margin-bottom: 20px;
+}
+.signage-group-intro.with-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  align-items: center;
+  gap: 24px;
+}
+.signage-example img {
+  border-radius: 8px;
+  max-height: 210px;
+  width: 100%;
+  object-fit: contain;
+  background: var(--card);
+}
+.signage-example figcaption {
+  margin-top: 7px;
+}
+@media (max-width: 760px) {
+  .signage-group-intro.with-example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .signage-example img {
+    max-height: 280px;
+  }
+}
