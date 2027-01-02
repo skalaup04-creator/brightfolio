@@ -34,3 +34,14 @@ dist-ssr
 # Local audit output
 .indexnow-sent.json
 seo-report.md
+
+# Local environment credentials and private-key exports
+.env
+.env.*
+.dev.vars.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
